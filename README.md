@@ -1,18 +1,22 @@
 # 节制天下兵马：封臣与国库管理
 
-**当前公开版本 0.1.4。可向指定封臣设置每月拨款，也可调整全国预算。威尼斯俸禄与拜占庭军费已经在 CK3 1.21.0.3 实机对账。**
+**当前版本 0.1.4，可独立启用。** 哪位封臣兵多，哪位边将的国库入不敷出，都能在同一处查看。你可以给一名边将追加两年军费，也可以调整全国的军事预算、朝臣预算和俸禄。
 
-本次更新版本标识与说明，并校正一条固定拨款旧提示。玩法脚本与 0.1.3-dev 一致，沿用该版本系列的实测记录。 [实机截图和核对数据](docs/tests/0.1.3-dev/README.md) · [下载 0.1.4](https://github.com/apo-so/ck3-vassal-treasury-manager/releases/tag/v0.1.4)
+**游戏入口**　从领地决议或自己的肖像菜单打开「节制天下兵马:封臣与国库管理」。
 
-适用于《十字军之王 III》的独立 Mod。查看领内头衔、封臣军力和收支，为指定封臣设置有期限的固定款或追加款，也可以调整全国预算。当前公开版本为 **0.1.4**。
+[下载安装包](https://github.com/apo-so/ck3-vassal-treasury-manager/releases/download/v0.1.4/jiezhi_tianxia_vassal_treasury-v0.1.4.zip) · [浏览 Mod 源码和资源](jiezhi_tianxia_vassal_treasury/) · [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3843507378)
 
-[下载安装包](https://github.com/apo-so/ck3-vassal-treasury-manager/releases/download/v0.1.4/jiezhi_tianxia_vassal_treasury-v0.1.4.zip) · [浏览 Mod 源码和资源](jiezhi_tianxia_vassal_treasury/) · [查看实机截图、预算账本与回归测试](docs/tests/0.1.3-dev/README.md) · [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3843507378)
+## 领内的兵和账
+头衔总表与封臣总表可以筛选、排序。国库页并列显示封臣的私库和国库，军费页分别列出个人兵士开销、头衔兵开销和军费拨款。
 
-## 安装和打开方式
+## 给封臣拨款
+固定款从该类预算中优先预留，追加款在普通分配之外另付。军费和朝臣预算进入封臣国库，俸禄进入个人私库。拨款可以设期限，也可以提前停拨。
+
+[使用说明](docs/usage.md) · [实机测试记录](docs/tests/0.1.3-dev/README.md)
+
+## 安装
 
 下载发行版附件 `jiezhi_tianxia_vassal_treasury-v0.1.4.zip`。将其中同名的文件夹和外置 `.mod` 描述文件一起解压到 CK3 用户目录的 `mod` 目录。在启动器中将本地 Mod 加入播放集并启用。也可以直接在 Steam 工坊订阅，同一播放集选择一种安装来源。
-
-进入游戏后，从决议的「领地」分组打开「节制天下兵马:封臣与国库管理」，或右键自己的肖像打开同名互动。给单个封臣拨款时，可以直接右键对方，选择「封臣国库与每月拨款」。
 
 ## 项目与贡献来源
 
