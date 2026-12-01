@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ rule_stv_imported_cmm_compat_rit_rules_realm_manager_cost:0 "头衔管理费用"
+ rule_stv_imported_cmm_compat_rit_rules_realm_manager_cost_desc:0 "选择是否收取创建头衔的原有费用。"
+ setting_stv_imported_cmm_compat_rit_rules_realm_manager_cost_on:0 "收取费用"
+ setting_stv_imported_cmm_compat_rit_rules_realm_manager_cost_on_desc:0 "使用头衔管理中的原有费用。"
+ setting_stv_imported_cmm_compat_rit_rules_realm_manager_cost_off:0 "免除费用"
+ setting_stv_imported_cmm_compat_rit_rules_realm_manager_cost_off_desc:0 "不收取由本规则控制的头衔管理费用。"

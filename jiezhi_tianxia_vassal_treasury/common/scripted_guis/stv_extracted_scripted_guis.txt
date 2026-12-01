@@ -1,0 +1,1149 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_lvm_act_create_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        var:stv_lvm_selected_title = { tier >= tier_county }
+    }
+    effect = { stv_lvm_title_create_current_effect = yes }
+}
+
+stv_lvm_act_destroy_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        var:stv_lvm_selected_title = { stv_lvm_may_destroy_title_trigger = yes }
+    }
+    effect = { stv_lvm_title_destroy_current_effect = yes }
+}
+
+stv_lvm_act_grant_marked_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        exists = var:stv_legacy_designee_title
+        var:stv_lvm_selected_title = {
+            exists = holder
+            NOT = { holder = root }
+        }
+    }
+    effect = { stv_lvm_title_grant_marked_current_effect = yes }
+}
+
+stv_lvm_act_mark_gui = {
+    scope = character
+    is_shown = { exists = var:stv_lvm_selected_title }
+    effect = { stv_lvm_title_mark_current_effect = yes }
+}
+
+stv_lvm_act_move_capital_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        exists = var:stv_legacy_designee_title
+        var:stv_lvm_selected_title = {
+            exists = holder
+            tier >= tier_county
+        }
+    }
+    effect = { stv_lvm_title_move_marked_capital_current_effect = yes }
+}
+
+stv_lvm_act_move_domicile_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        exists = var:stv_legacy_designee_title
+        var:stv_legacy_designee_title = {
+            exists = holder
+            holder = { has_domicile = yes }
+        }
+    }
+    effect = { stv_lvm_title_move_marked_domicile_current_effect = yes }
+}
+
+stv_lvm_act_revoke_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        var:stv_lvm_selected_title = {
+            exists = holder
+            NOT = { holder = root }
+        }
+    }
+    effect = { stv_lvm_title_revoke_current_effect = yes }
+}
+
+stv_lvm_act_transfer_de_jure_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_lvm_selected_title
+        exists = var:stv_legacy_designee_title
+        var:stv_lvm_selected_title = {
+            exists = holder
+            NOT = { this = root.var:stv_legacy_designee_title }
+            tier < root.var:stv_legacy_designee_title.tier
+            NOT = { target_is_de_jure_liege_or_above = root.var:stv_legacy_designee_title }
+        }
+    }
+    effect = { stv_lvm_title_transfer_de_jure_current_effect = yes }
+}
+
+stv_lvm_clear_designee_title_gui = {
+    scope = character
+    is_shown = {
+        exists = var:stv_legacy_designee_title
+    }
+    effect = {
+        remove_variable = stv_legacy_designee_title
+    }
+}
+
+stv_lvm_close_gui = {
+    scope = character
+
+    effect = {
+        # 批次 2/9：关闭仅隐藏窗口，保留全部筛选/排序/预设/token/选中条件与缓存。
+        remove_variable = stv_lvm_open
+    }
+}
+
+stv_lvm_prepare_holder_filter_gui = {
+    scope = character
+    effect = {
+        stv_lvm_ensure_filter_state_effect = yes
+    }
+}
+
+stv_lvm_prepare_title_multiselect_gui = {
+    scope = character
+    effect = { stv_lvm_ensure_title_multiselect_state_effect = yes }
+}
+
+stv_lvm_refresh_gui = {
+    scope = character
+
+    is_shown = {
+        is_ai = no
+    }
+
+    effect = {
+        stv_lvm_refresh_manager_effect = yes
+    }
+}
+
+stv_lvm_select_character_gui = {
+    scope = character
+    saved_scopes = {
+        player
+    }
+
+    effect = {
+        save_scope_as = stv_lvm_clicked_character
+        scope:player = {
+            set_variable = {
+                name = stv_lvm_selected_character
+                value = scope:stv_lvm_clicked_character
+            }
+            remove_variable = stv_lvm_selected_title
+            stv_lvm_rebuild_selected_holder_titles_effect = yes
+        }
+    }
+}
+
+stv_lvm_select_title_gui = {
+    scope = landed_title
+    saved_scopes = {
+        player
+    }
+
+    effect = {
+        save_scope_as = stv_lvm_clicked_title
+        scope:player = {
+            set_variable = {
+                name = stv_lvm_selected_title
+                value = scope:stv_lvm_clicked_title
+            }
+            # 2026-07-18（V3.3-D）切换选中头衔即解除剥夺/销毁的“确认”待触发状态
+            remove_variable = stv_lvm_arm_revoke
+            remove_variable = stv_lvm_arm_destroy
+            remove_variable = stv_lvm_selected_character
+            clear_variable_list = stv_lvm_selected_holder_titles
+            set_variable = { name = stv_lvm_selected_holder_title_count value = 0 }
+            # 2026-07-18（V3.3-F）重建选中头衔持有者的“全部头衔”列表
+            stv_lvm_rebuild_selected_title_holder_all_titles_effect = yes
+        }
+    }
+}
+
+stv_lvm_select_treasury_character_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        save_scope_as = stv_lvm_clicked_treasury_character
+        scope:player = { set_variable = { name = stv_lvm_treasury_selected_character value = scope:stv_lvm_clicked_treasury_character } }
+        # R8-B2P3F1：独立保存预算 Probe 目标，不受管理器选择校验/重开清理影响。
+        scope:player = { set_variable = { name = stv_lvm_budget_probe_target value = scope:stv_lvm_clicked_treasury_character } }
+        # 恢复逐团兵士费用明细列表；不恢复任何当前实际总额数值回写/聚合测试。
+        stv_lvm_treasury_rebuild_maa_expense_probe_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_age_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:age }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_atwar_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:atwar }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_blocked_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:blocked }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_count_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:managed_count }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_diplomacy_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:diplomacy }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_efficiency_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:efficiency }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_intrigue_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:intrigue }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_learning_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:learning }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_martial_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:martial }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_merit_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:merit }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_pending_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:pending }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_prowess_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:prowess }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_rank_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:rank }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_stewardship_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:stewardship }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_strength_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:strength }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_treasury_balance_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:treasury_balance }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_holders_treasury_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_holder_sort value = flag:treasury }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_sort_titles_role_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_title_sort value = flag:role }
+        stv_lvm_recompute_title_view_effect = yes
+    }
+}
+
+stv_lvm_sort_titles_status_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_title_sort value = flag:status }
+        stv_lvm_recompute_title_view_effect = yes
+    }
+}
+
+stv_lvm_sort_titles_tier_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_title_sort value = flag:tier }
+        stv_lvm_recompute_title_view_effect = yes
+    }
+}
+
+stv_lvm_sort_titles_type_gui = {
+    scope = character
+    effect = {
+        set_variable = { name = stv_lvm_title_sort value = flag:type }
+        stv_lvm_recompute_title_view_effect = yes
+    }
+}
+
+stv_lvm_tf_ms_creation_all_checked_gui = { scope = character is_shown = { NOR = { has_variable = stv_lvm_tf_creation_created_selected has_variable = stv_lvm_tf_creation_uncreated_selected } } }
+
+stv_lvm_tf_ms_creation_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_creation_effect = yes } }
+
+stv_lvm_tf_ms_creation_created_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_creation_created_selected } }
+
+stv_lvm_tf_ms_creation_created_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_creation_created_selected } } }
+
+stv_lvm_tf_ms_creation_uncreated_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_creation_uncreated_selected } }
+
+stv_lvm_tf_ms_creation_uncreated_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_creation_uncreated_selected } } }
+
+stv_lvm_tf_ms_has_maa_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_has_maa_selected } }
+
+stv_lvm_tf_ms_has_maa_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_has_maa_selected } } }
+
+stv_lvm_tf_ms_holder_all_checked_gui = { scope = character is_shown = { NOT = { has_variable = stv_lvm_tf_holder_courtier_selected } } }
+
+stv_lvm_tf_ms_holder_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_holder_effect = yes } }
+
+stv_lvm_tf_ms_holder_courtier_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_holder_courtier_selected } }
+
+stv_lvm_tf_ms_holder_courtier_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_holder_courtier_selected } } }
+
+stv_lvm_tf_ms_role_all_checked_gui = { scope = character is_shown = { NOR = { has_variable = stv_lvm_tf_role_primary_selected has_variable = stv_lvm_tf_role_concurrent_selected } } }
+
+stv_lvm_tf_ms_role_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_role_effect = yes } }
+
+stv_lvm_tf_ms_role_concurrent_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_role_concurrent_selected } }
+
+stv_lvm_tf_ms_role_concurrent_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_role_concurrent_selected } } }
+
+stv_lvm_tf_ms_role_primary_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_role_primary_selected } }
+
+stv_lvm_tf_ms_role_primary_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_role_primary_selected } } }
+
+stv_lvm_tf_ms_status_all_checked_gui = { scope = character is_shown = { NOR = { has_variable = stv_lvm_tf_status_normal_selected has_variable = stv_lvm_tf_status_pending_selected has_variable = stv_lvm_tf_status_blocked_selected } } }
+
+stv_lvm_tf_ms_status_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_status_effect = yes } }
+
+stv_lvm_tf_ms_status_blocked_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_status_blocked_selected } }
+
+stv_lvm_tf_ms_status_blocked_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_status_blocked_selected } } }
+
+stv_lvm_tf_ms_status_normal_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_status_normal_selected } }
+
+stv_lvm_tf_ms_status_normal_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_status_normal_selected } } }
+
+stv_lvm_tf_ms_status_pending_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_status_pending_selected } }
+
+stv_lvm_tf_ms_status_pending_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_status_pending_selected } } }
+
+stv_lvm_tf_ms_tier_all_checked_gui = { scope = character is_shown = { NOR = { has_variable = stv_lvm_tf_tier_barony_selected has_variable = stv_lvm_tf_tier_county_selected has_variable = stv_lvm_tf_tier_duchy_selected has_variable = stv_lvm_tf_tier_kingdom_selected has_variable = stv_lvm_tf_tier_empire_selected
+has_variable = stv_lvm_tf_tier_hegemony_selected } } }
+
+stv_lvm_tf_ms_tier_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_tier_effect = yes } }
+
+stv_lvm_tf_ms_tier_barony_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_barony_selected } }
+
+stv_lvm_tf_ms_tier_barony_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_barony_selected } } }
+
+stv_lvm_tf_ms_tier_county_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_county_selected } }
+
+stv_lvm_tf_ms_tier_county_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_county_selected } } }
+
+stv_lvm_tf_ms_tier_duchy_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_duchy_selected } }
+
+stv_lvm_tf_ms_tier_duchy_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_duchy_selected } } }
+
+stv_lvm_tf_ms_tier_empire_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_empire_selected } }
+stv_lvm_tf_ms_tier_hegemony_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_hegemony_selected } }
+
+stv_lvm_tf_ms_tier_empire_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_empire_selected } } }
+stv_lvm_tf_ms_tier_hegemony_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_hegemony_selected } } }
+
+stv_lvm_tf_ms_tier_kingdom_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_tier_kingdom_selected } }
+
+stv_lvm_tf_ms_tier_kingdom_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_tier_kingdom_selected } } }
+
+stv_lvm_tf_ms_type_all_checked_gui = { scope = character is_shown = { NOR = { has_variable = stv_lvm_tf_type_junfu_selected has_variable = stv_lvm_tf_type_chaochen_selected has_variable = stv_lvm_tf_type_noble_selected has_variable = stv_lvm_tf_type_holy_order_selected has_variable = stv_lvm_tf_type_mercenary_selected
+has_variable = stv_lvm_tf_type_landed_selected
+has_variable = stv_lvm_tf_type_adventurer_selected
+has_variable = stv_lvm_tf_type_company_selected
+has_variable = stv_lvm_tf_type_nomad_selected has_variable = stv_lvm_tf_type_religious_head_selected has_variable = stv_lvm_tf_type_other_selected } } }
+
+stv_lvm_tf_ms_type_all_gui = { scope = character effect = { stv_lvm_title_multiselect_clear_type_effect = yes } }
+
+stv_lvm_tf_ms_type_chaochen_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_chaochen_selected } }
+
+stv_lvm_tf_ms_type_chaochen_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_chaochen_selected } } }
+
+stv_lvm_tf_ms_type_holy_order_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_holy_order_selected } }
+
+stv_lvm_tf_ms_type_holy_order_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_holy_order_selected } } }
+
+stv_lvm_tf_ms_type_junfu_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_junfu_selected } }
+
+stv_lvm_tf_ms_type_junfu_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_junfu_selected } } }
+
+stv_lvm_tf_ms_type_mercenary_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_mercenary_selected } }
+stv_lvm_tf_ms_type_landed_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_landed_selected } }
+stv_lvm_tf_ms_type_adventurer_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_adventurer_selected } }
+stv_lvm_tf_ms_type_nomad_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_nomad_selected } }
+stv_lvm_tf_ms_type_company_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_company_selected } }
+
+stv_lvm_tf_ms_type_mercenary_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_mercenary_selected } } }
+stv_lvm_tf_ms_type_landed_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_landed_selected } } }
+stv_lvm_tf_ms_type_adventurer_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_adventurer_selected } } }
+stv_lvm_tf_ms_type_nomad_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_nomad_selected } } }
+stv_lvm_tf_ms_type_company_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_company_selected } } }
+
+stv_lvm_tf_ms_type_noble_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_noble_selected } }
+
+stv_lvm_tf_ms_type_noble_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_noble_selected } } }
+
+stv_lvm_tf_ms_type_other_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_other_selected } }
+
+stv_lvm_tf_ms_type_other_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_other_selected } } }
+
+stv_lvm_tf_ms_type_religious_head_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_tf_type_religious_head_selected } }
+
+stv_lvm_tf_ms_type_religious_head_gui = { scope = character effect = { stv_lvm_title_multiselect_toggle_effect = { MARKER = stv_lvm_tf_type_religious_head_selected } } }
+
+stv_lvm_title_multiselect_active_gui = {
+    scope = character
+    is_shown = {
+        OR = {
+            has_variable = stv_lvm_tf_type_junfu_selected
+            has_variable = stv_lvm_tf_type_chaochen_selected
+            has_variable = stv_lvm_tf_type_noble_selected
+            has_variable = stv_lvm_tf_type_holy_order_selected
+            has_variable = stv_lvm_tf_type_mercenary_selected
+has_variable = stv_lvm_tf_type_landed_selected
+has_variable = stv_lvm_tf_type_adventurer_selected
+has_variable = stv_lvm_tf_type_company_selected
+has_variable = stv_lvm_tf_type_nomad_selected
+            has_variable = stv_lvm_tf_type_religious_head_selected
+            has_variable = stv_lvm_tf_type_other_selected
+            has_variable = stv_lvm_tf_creation_created_selected
+            has_variable = stv_lvm_tf_creation_uncreated_selected
+            has_variable = stv_lvm_tf_tier_barony_selected
+            has_variable = stv_lvm_tf_tier_county_selected
+            has_variable = stv_lvm_tf_tier_duchy_selected
+            has_variable = stv_lvm_tf_tier_kingdom_selected
+            has_variable = stv_lvm_tf_tier_empire_selected
+has_variable = stv_lvm_tf_tier_hegemony_selected
+            has_variable = stv_lvm_tf_status_normal_selected
+            has_variable = stv_lvm_tf_status_pending_selected
+            has_variable = stv_lvm_tf_status_blocked_selected
+            has_variable = stv_lvm_tf_role_primary_selected
+            has_variable = stv_lvm_tf_role_concurrent_selected
+            has_variable = stv_lvm_tf_holder_courtier_selected
+            has_variable = stv_lvm_tf_has_maa_selected
+        }
+    }
+}
+
+stv_lvm_title_multiselect_reset_gui = {
+    scope = character
+    effect = { stv_lvm_reset_title_multiselect_filters_effect = yes }
+}
+
+stv_lvm_title_multiselect_undo_gui = {
+    scope = character
+    is_shown = {
+        AND = {
+            has_variable = stv_lvm_title_multiselect_undo_valid
+            var:stv_lvm_title_multiselect_undo_schema = flag:v30
+        }
+    }
+    effect = { stv_lvm_restore_title_multiselect_undo_effect = yes }
+}
+
+stv_lvm_title_pick_preset_slot_1_gui = { scope = character effect = { set_variable = { name = stv_lvm_title_preset_slot value = 1 } } }
+
+stv_lvm_title_pick_preset_slot_2_gui = { scope = character effect = { set_variable = { name = stv_lvm_title_preset_slot value = 2 } } }
+
+stv_lvm_title_pick_preset_slot_3_gui = { scope = character effect = { set_variable = { name = stv_lvm_title_preset_slot value = 3 } } }
+
+stv_lvm_title_pick_preset_slot_4_gui = { scope = character effect = { set_variable = { name = stv_lvm_title_preset_slot value = 4 } } }
+
+stv_lvm_title_preset_1_load_gui = {
+    scope = character
+    is_shown = {
+        AND = {
+            has_variable = stv_lvm_title_ms_preset_1_valid
+            var:stv_lvm_title_ms_preset_1_schema = flag:v30
+        }
+    }
+    effect = { stv_lvm_title_multiselect_preset_load_effect = { SLOT = 1 } }
+}
+
+stv_lvm_title_preset_1_save_gui = { scope = character effect = { stv_lvm_title_multiselect_preset_save_effect = { SLOT = 1 } } }
+
+stv_lvm_title_preset_2_load_gui = {
+    scope = character
+    is_shown = {
+        AND = {
+            has_variable = stv_lvm_title_ms_preset_2_valid
+            var:stv_lvm_title_ms_preset_2_schema = flag:v30
+        }
+    }
+    effect = { stv_lvm_title_multiselect_preset_load_effect = { SLOT = 2 } }
+}
+
+stv_lvm_title_preset_2_save_gui = { scope = character effect = { stv_lvm_title_multiselect_preset_save_effect = { SLOT = 2 } } }
+
+stv_lvm_title_preset_3_load_gui = {
+    scope = character
+    is_shown = {
+        AND = {
+            has_variable = stv_lvm_title_ms_preset_3_valid
+            var:stv_lvm_title_ms_preset_3_schema = flag:v30
+        }
+    }
+    effect = { stv_lvm_title_multiselect_preset_load_effect = { SLOT = 3 } }
+}
+
+stv_lvm_title_preset_3_save_gui = { scope = character effect = { stv_lvm_title_multiselect_preset_save_effect = { SLOT = 3 } } }
+
+stv_lvm_title_preset_load_current_gui = {
+    scope = character
+    is_shown = {
+        OR = {
+            AND = { var:stv_lvm_title_preset_slot = 1 has_variable = stv_lvm_title_ms_preset_1_valid var:stv_lvm_title_ms_preset_1_schema = flag:v30 }
+            AND = { var:stv_lvm_title_preset_slot = 2 has_variable = stv_lvm_title_ms_preset_2_valid var:stv_lvm_title_ms_preset_2_schema = flag:v30 }
+            AND = { var:stv_lvm_title_preset_slot = 3 has_variable = stv_lvm_title_ms_preset_3_valid var:stv_lvm_title_ms_preset_3_schema = flag:v30 }
+            AND = { var:stv_lvm_title_preset_slot = 4 has_variable = stv_lvm_title_ms_preset_4_valid var:stv_lvm_title_ms_preset_4_schema = flag:v30 }
+        }
+    }
+    effect = { stv_lvm_title_preset_load_current_effect = yes }
+}
+
+stv_lvm_title_preset_save_current_gui = { scope = character effect = { stv_lvm_title_preset_save_current_effect = yes } }
+
+stv_lvm_toggle_holder_sort_order_gui = {
+    scope = character
+    effect = {
+        if = { limit = { var:stv_lvm_holder_sort_desc = flag:yes } set_variable = { name = stv_lvm_holder_sort_desc value = flag:no } }
+        else = { set_variable = { name = stv_lvm_holder_sort_desc value = flag:yes } }
+        stv_lvm_recompute_holder_view_effect = yes
+    }
+}
+
+stv_lvm_toggle_title_sort_order_gui = {
+    scope = character
+    effect = {
+        if = { limit = { var:stv_lvm_title_sort_desc = flag:yes } set_variable = { name = stv_lvm_title_sort_desc value = flag:no } }
+        else = { set_variable = { name = stv_lvm_title_sort_desc value = flag:yes } }
+        stv_lvm_recompute_title_view_effect = yes
+    }
+}
+
+stv_lvm_treasury_can_next_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page < var:stv_lvm_treasury_page_count } }
+
+stv_lvm_treasury_can_prev_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page > 1 } }
+
+stv_lvm_treasury_filters_active_gui = {
+    scope = character
+    is_shown = {
+        OR = {
+            NOT = { var:stv_lvm_treasury_filter_scope = flag:all }
+            NOT = { var:stv_lvm_treasury_filter_type = flag:all }
+            NOT = { var:stv_lvm_treasury_filter_finance = flag:all }
+        }
+    }
+}
+
+stv_lvm_treasury_finance_all_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_finance value = flag:all } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_finance_debt_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_finance value = flag:debt } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_finance_deficit_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_finance value = flag:deficit } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_finance_has_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_finance value = flag:has_treasury } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_finance_none_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_finance value = flag:no_treasury } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_first_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page > 1 } effect = { set_variable = { name = stv_lvm_treasury_page value = 1 } stv_lvm_treasury_build_page_effect = yes } }
+
+stv_lvm_treasury_has_treasury_gui = { scope = character is_shown = { has_treasury = yes } }
+
+stv_lvm_treasury_is_junfu_gui = { scope = character is_shown = { stv_lvm_treasury_is_junfu_character_trigger = yes } }
+
+stv_lvm_treasury_is_military_gui = { scope = character is_shown = { stv_lvm_treasury_is_military_character_trigger = yes } }
+
+stv_lvm_treasury_last_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page < var:stv_lvm_treasury_page_count } effect = { set_variable = { name = stv_lvm_treasury_page value = var:stv_lvm_treasury_page_count } stv_lvm_treasury_build_page_effect = yes } }
+
+stv_lvm_treasury_next_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page < var:stv_lvm_treasury_page_count } effect = { change_variable = { name = stv_lvm_treasury_page add = 1 } stv_lvm_treasury_build_page_effect = yes } }
+
+stv_lvm_treasury_prev_page_gui = { scope = character is_shown = { var:stv_lvm_treasury_page > 1 } effect = { change_variable = { name = stv_lvm_treasury_page subtract = 1 } stv_lvm_treasury_build_page_effect = yes } }
+
+stv_lvm_treasury_probe_10_gui = {
+    scope = character
+    is_shown = { has_character_modifier = stv_legacy34_junfu_stipend_10_probe_modifier }
+}
+
+stv_lvm_treasury_probe_20_gui = {
+    scope = character
+    is_shown = { has_character_modifier = stv_legacy34_junfu_stipend_20_probe_modifier }
+}
+
+stv_lvm_treasury_refresh_maa_expense_probe_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        stv_lvm_treasury_rebuild_maa_expense_probe_effect = yes
+    }
+}
+
+stv_lvm_treasury_reset_filters_gui = { scope = character effect = { stv_lvm_treasury_reset_filters_effect = yes } }
+
+stv_lvm_treasury_scope_all_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_scope value = flag:all } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_scope_direct_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_scope value = flag:direct } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_scope_indirect_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_scope value = flag:indirect } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_type_all_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_type value = flag:all } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_type_junfu_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_type value = flag:junfu } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_type_military_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_type value = flag:military } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_treasury_type_other_gui = { scope = character effect = { set_variable = { name = stv_lvm_treasury_filter_type value = flag:other } stv_lvm_treasury_filter_changed_effect = yes } }
+
+stv_lvm_v36_age_0_15_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_age_0_15_selected } }
+
+stv_lvm_v36_age_0_15_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_age_0_15_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_age_16_29_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_age_16_29_selected } }
+
+stv_lvm_v36_age_16_29_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_age_16_29_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_age_30_49_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_age_30_49_selected } }
+
+stv_lvm_v36_age_30_49_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_age_30_49_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_age_50_64_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_age_50_64_selected } }
+
+stv_lvm_v36_age_50_64_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_age_50_64_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_age_65_plus_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_age_65_plus_selected } }
+
+stv_lvm_v36_age_65_plus_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_age_65_plus_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_blocked_one_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_blocked_one_selected } }
+
+stv_lvm_v36_blocked_one_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_blocked_one_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_blocked_two_plus_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_blocked_two_plus_selected } }
+
+stv_lvm_v36_blocked_two_plus_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_blocked_two_plus_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_blocked_zero_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_blocked_zero_selected } }
+
+stv_lvm_v36_blocked_zero_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_blocked_zero_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_0_9_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_0_9_selected } }
+
+stv_lvm_v36_eff_0_9_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_0_9_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_10_24_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_10_24_selected } }
+
+stv_lvm_v36_eff_10_24_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_10_24_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_25_39_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_25_39_selected } }
+
+stv_lvm_v36_eff_25_39_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_25_39_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_40_50_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_40_50_selected } }
+
+stv_lvm_v36_eff_40_50_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_40_50_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_na_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_na_selected } }
+
+stv_lvm_v36_eff_na_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_na_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_eff_negative_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_eff_negative_selected } }
+
+stv_lvm_v36_eff_negative_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_eff_negative_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_filters_active_gui = { scope = character is_shown = { var:stv_lvm_holder_active_filter_count > 0 } }
+
+stv_lvm_v36_free_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_free_selected } }
+
+stv_lvm_v36_free_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_free_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gender_female_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gender_female_selected } }
+
+stv_lvm_v36_gender_female_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gender_female_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gender_male_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gender_male_selected } }
+
+stv_lvm_v36_gender_male_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gender_male_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_administrative_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_administrative_selected } }
+
+stv_lvm_v36_gov_administrative_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_administrative_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_adventurer_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_adventurer_selected } }
+
+stv_lvm_v36_gov_adventurer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_adventurer_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_celestial_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_celestial_selected } }
+
+stv_lvm_v36_gov_celestial_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_celestial_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_clan_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_clan_selected } }
+
+stv_lvm_v36_gov_clan_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_clan_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_feudal_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_feudal_selected } }
+
+stv_lvm_v36_gov_feudal_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_feudal_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_herder_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_herder_selected } }
+
+stv_lvm_v36_gov_herder_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_herder_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_holy_order_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_holy_order_selected } }
+
+stv_lvm_v36_gov_holy_order_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_holy_order_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_japan_administrative_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_japan_administrative_selected } }
+
+stv_lvm_v36_gov_japan_administrative_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_japan_administrative_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_japan_feudal_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_japan_feudal_selected } }
+
+stv_lvm_v36_gov_japan_feudal_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_japan_feudal_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_mandala_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_mandala_selected } }
+
+stv_lvm_v36_gov_mandala_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_mandala_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_mercenary_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_mercenary_selected } }
+
+stv_lvm_v36_gov_mercenary_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_mercenary_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_meritocratic_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_meritocratic_selected } }
+
+stv_lvm_v36_gov_meritocratic_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_meritocratic_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_nomad_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_nomad_selected } }
+
+stv_lvm_v36_gov_nomad_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_nomad_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_republic_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_republic_selected } }
+stv_lvm_v36_gov_merchant_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_merchant_selected } }
+
+stv_lvm_v36_gov_republic_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_republic_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+stv_lvm_v36_gov_merchant_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_merchant_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_steppe_admin_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_steppe_admin_selected } }
+
+stv_lvm_v36_gov_steppe_admin_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_steppe_admin_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_theocracy_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_theocracy_selected } }
+
+stv_lvm_v36_gov_theocracy_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_theocracy_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_tribal_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_tribal_selected } }
+
+stv_lvm_v36_gov_tribal_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_tribal_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_gov_wanua_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_gov_wanua_selected } }
+
+stv_lvm_v36_gov_wanua_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_gov_wanua_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_imprisoned_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_imprisoned_selected } }
+
+stv_lvm_v36_imprisoned_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_imprisoned_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_managed_four_plus_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_managed_four_plus_selected } }
+
+stv_lvm_v36_managed_four_plus_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_managed_four_plus_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_managed_one_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_managed_one_selected } }
+
+stv_lvm_v36_managed_one_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_managed_one_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_managed_two_three_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_managed_two_three_selected } }
+
+stv_lvm_v36_managed_two_three_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_managed_two_three_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_managed_zero_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_managed_zero_selected } }
+
+stv_lvm_v36_managed_zero_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_managed_zero_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_0_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_0_selected } }
+
+stv_lvm_v36_merit_0_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_0_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_1_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_1_selected } }
+
+stv_lvm_v36_merit_1_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_1_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_2_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_2_selected } }
+
+stv_lvm_v36_merit_2_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_2_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_3_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_3_selected } }
+
+stv_lvm_v36_merit_3_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_3_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_4_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_4_selected } }
+
+stv_lvm_v36_merit_4_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_4_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_5_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_5_selected } }
+
+stv_lvm_v36_merit_5_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_5_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_6_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_6_selected } }
+
+stv_lvm_v36_merit_6_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_6_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_7_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_7_selected } }
+
+stv_lvm_v36_merit_7_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_7_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_8_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_8_selected } }
+
+stv_lvm_v36_merit_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_8_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_merit_9_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_merit_9_selected } }
+
+stv_lvm_v36_merit_9_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_merit_9_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_pending_one_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_pending_one_selected } }
+
+stv_lvm_v36_pending_one_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_pending_one_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_pending_two_plus_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_pending_two_plus_selected } }
+
+stv_lvm_v36_pending_two_plus_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_pending_two_plus_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_pending_zero_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_pending_zero_selected } }
+
+stv_lvm_v36_pending_zero_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_pending_zero_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_pick_slot_1_gui = { scope = character effect = { set_variable = { name = stv_lvm_holder_preset_slot value = 1 } } }
+
+stv_lvm_v36_pick_slot_2_gui = { scope = character effect = { set_variable = { name = stv_lvm_holder_preset_slot value = 2 } } }
+
+stv_lvm_v36_pick_slot_3_gui = { scope = character effect = { set_variable = { name = stv_lvm_holder_preset_slot value = 3 } } }
+
+stv_lvm_v36_pick_slot_4_gui = { scope = character effect = { set_variable = { name = stv_lvm_holder_preset_slot value = 4 } } }
+
+stv_lvm_v36_preset_clear_current_gui = { scope = character is_shown = { OR = {
+    AND = { var:stv_lvm_holder_preset_slot = 1 has_variable = stv_lvm_v36_preset_1_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 2 has_variable = stv_lvm_v36_preset_2_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 3 has_variable = stv_lvm_v36_preset_3_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 4 has_variable = stv_lvm_v36_preset_4_valid }
+} } effect = { stv_lvm_v36_clear_current_preset_effect = yes } }
+
+stv_lvm_v36_preset_load_current_gui = { scope = character is_shown = { OR = {
+    AND = { var:stv_lvm_holder_preset_slot = 1 has_variable = stv_lvm_v36_preset_1_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 2 has_variable = stv_lvm_v36_preset_2_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 3 has_variable = stv_lvm_v36_preset_3_valid }
+    AND = { var:stv_lvm_holder_preset_slot = 4 has_variable = stv_lvm_v36_preset_4_valid }
+} } effect = { stv_lvm_v36_load_current_preset_effect = yes } }
+
+stv_lvm_v36_preset_save_current_gui = { scope = character effect = { stv_lvm_v36_save_current_preset_effect = yes } }
+
+stv_lvm_v36_reset_gui = { scope = character effect = { stv_lvm_v36_reset_effect = yes } }
+
+stv_lvm_v36_skill_diplomacy_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_diplomacy_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_diplomacy_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_diplomacy_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_diplomacy_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_diplomacy_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_diplomacy_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_diplomacy_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_diplomacy_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_diplomacy_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_intrigue_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_intrigue_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_intrigue_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_intrigue_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_intrigue_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_intrigue_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_intrigue_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_intrigue_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_intrigue_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_intrigue_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_learning_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_learning_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_learning_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_learning_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_learning_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_learning_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_learning_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_learning_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_learning_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_learning_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_martial_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_martial_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_martial_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_martial_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_martial_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_martial_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_martial_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_martial_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_martial_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_martial_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_prowess_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_prowess_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_prowess_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_prowess_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_prowess_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_prowess_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_prowess_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_prowess_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_prowess_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_prowess_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_stewardship_12_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_stewardship_band value = flag:12 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_stewardship_16_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_stewardship_band value = flag:16 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_stewardship_20_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_stewardship_band value = flag:20 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_stewardship_8_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_stewardship_band value = flag:8 } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_skill_stewardship_all_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes set_variable = { name = stv_lvm_hf_stewardship_band value = flag:all } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_administrator_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_administrator } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_aggressive_attacker_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_aggressive_attacker } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_ambitious_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_ambitious } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_arbitrary_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_arbitrary } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_architect_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_architect } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_august_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_august } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_avaricious_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_avaricious } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_bad_genetic_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_bad_genetic } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_brave_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_brave } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_calm_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_calm } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_cautious_leader_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_cautious_leader } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_content_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_content } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_cowardly_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_cowardly } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_deceitful_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_deceitful } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_desert_warrior_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_desert_warrior } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_diligent_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_diligent } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_diplomat_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_diplomat } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_family_first_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_family_first } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_flexible_leader_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_flexible_leader } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_forder_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_forder } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_forest_fighter_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_forest_fighter } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_gallant_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_gallant } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_good_genetic_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_good_genetic } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_governor_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_governor } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_holy_warrior_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_holy_warrior } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_honest_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_honest } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_impatient_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_impatient } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_jungle_stalker_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_jungle_stalker } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_just_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_just } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lazy_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lazy } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_blademaster_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_blademaster } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_herbalist_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_herbalist } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_hunter_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_hunter } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_mystic_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_mystic } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_physician_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_physician } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_reveler_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_reveler } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_surveyor_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_surveyor } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_traveler_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_traveler } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_voyager_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_voyager } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_lifestyle_wayfarer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_lifestyle_wayfarer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_logistician_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_logistician } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_martial_edu_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_martial_edu } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_military_engineer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_military_engineer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_open_terrain_expert_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_open_terrain_expert } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_organizer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_organizer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_overseer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_overseer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_patient_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_patient } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_reaver_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_reaver } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_reckless_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_reckless } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_rough_terrain_expert_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_rough_terrain_expert } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_schemer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_schemer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_scholar_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_scholar } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_seducer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_seducer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_steward_edu_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_steward_edu } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_strategist_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_strategist } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_theologian_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_theologian } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_torturer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_torturer } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_tourney_participant_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_tourney_participant } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_unyielding_defender_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_unyielding_defender } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_whole_of_body_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_whole_of_body } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_winter_soldier_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_winter_soldier } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_token_wrathful_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_cycle_trait_effect = { TOKEN = stv_lvm_hf_tok_wrathful } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_chaochen_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_chaochen_selected } }
+
+stv_lvm_v36_type_chaochen_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_chaochen_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_holy_order_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_holy_order_selected } }
+
+stv_lvm_v36_type_holy_order_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_holy_order_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_junfu_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_junfu_selected } }
+
+stv_lvm_v36_type_junfu_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_junfu_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_mercenary_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_mercenary_selected } }
+stv_lvm_v36_type_landed_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_landed_selected } }
+stv_lvm_v36_type_adventurer_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_adventurer_selected } }
+stv_lvm_v36_type_nomad_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_nomad_selected } }
+stv_lvm_v36_type_company_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_company_selected } }
+
+stv_lvm_v36_type_mercenary_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_mercenary_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+stv_lvm_v36_type_landed_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_landed_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+stv_lvm_v36_type_adventurer_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_adventurer_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+stv_lvm_v36_type_nomad_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_nomad_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+stv_lvm_v36_type_company_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_company_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_noble_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_noble_selected } }
+
+stv_lvm_v36_type_noble_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_noble_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_other_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_other_selected } }
+
+stv_lvm_v36_type_other_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_other_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_type_religious_head_checked_gui = { scope = character is_shown = { has_variable = stv_lvm_hf_type_religious_head_selected } }
+
+stv_lvm_v36_type_religious_head_gui = { scope = character effect = { stv_lvm_v36_save_undo_effect = yes stv_lvm_v36_toggle_marker_effect = { MARKER = stv_lvm_hf_type_religious_head_selected } stv_lvm_v36_update_active_count_effect = yes stv_lvm_recompute_holder_view_effect = yes } }
+
+stv_lvm_v36_undo_gui = { scope = character is_shown = { has_variable = stv_lvm_v36_undo_valid } effect = { stv_lvm_v36_restore_undo_effect = yes } }

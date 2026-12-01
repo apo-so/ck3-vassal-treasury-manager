@@ -1,0 +1,317 @@
+﻿cmmft_development_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_development_native = 0 } } localization_key = CMMFT_DEVELOPMENT_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_development_native_days < 0 } } localization_key = CMMFT_DEVELOPMENT_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_DEVELOPMENT_TERM_FALLBACK }
+}
+
+cmmft_military_reserve_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_military_reserve = 0 } } localization_key = CMMFT_MILITARY_RESERVE_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_military_reserve_days < 0 } } localization_key = CMMFT_MILITARY_RESERVE_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_MILITARY_RESERVE_TERM_FALLBACK }
+}
+
+cmmft_military_add_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_military_add = 0 } } localization_key = CMMFT_MILITARY_ADD_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_military_add_days < 0 } } localization_key = CMMFT_MILITARY_ADD_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_MILITARY_ADD_TERM_FALLBACK }
+}
+
+cmmft_ministry_reserve_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_ministry_reserve = 0 } } localization_key = CMMFT_MINISTRY_RESERVE_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_ministry_reserve_days < 0 } } localization_key = CMMFT_MINISTRY_RESERVE_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_MINISTRY_RESERVE_TERM_FALLBACK }
+}
+
+cmmft_ministry_add_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_ministry_add = 0 } } localization_key = CMMFT_MINISTRY_ADD_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_ministry_add_days < 0 } } localization_key = CMMFT_MINISTRY_ADD_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_MINISTRY_ADD_TERM_FALLBACK }
+}
+
+cmmft_salary_reserve_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_salary_reserve = 0 } } localization_key = CMMFT_SALARY_RESERVE_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_salary_reserve_days < 0 } } localization_key = CMMFT_SALARY_RESERVE_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_SALARY_RESERVE_TERM_FALLBACK }
+}
+
+cmmft_salary_add_term = {
+type = character
+text = { trigger = { var:cmmft_target = { var:cmmft_salary_add = 0 } } localization_key = CMMFT_SALARY_ADD_TERM_0 }
+text = { trigger = { var:cmmft_target = { var:cmmft_salary_add_days < 0 } } localization_key = CMMFT_SALARY_ADD_TERM_1 }
+text = { fallback = yes localization_key = CMMFT_SALARY_ADD_TERM_FALLBACK }
+}
+
+cmmft_budget_title = {
+type = character
+text = { trigger = { var:cmmft_selected = 1 } localization_key = CMMFT_BUDGET_TITLE_0 }
+text = { trigger = { var:cmmft_selected = 2 } localization_key = CMMFT_BUDGET_TITLE_1 }
+text = { trigger = { var:cmmft_selected = 3 } localization_key = CMMFT_BUDGET_TITLE_2 }
+text = { fallback = yes localization_key = CMMFT_BUDGET_TITLE_FALLBACK }
+}
+
+cmmft_budget_formula = {
+type = character
+text = { trigger = { var:cmmft_selected = 1 } localization_key = CMMFT_BUDGET_FORMULA_0 }
+text = { trigger = { var:cmmft_selected = 2 } localization_key = CMMFT_BUDGET_FORMULA_1 }
+text = { trigger = { var:cmmft_selected = 3 } localization_key = CMMFT_BUDGET_FORMULA_2 }
+text = { fallback = yes localization_key = CMMFT_BUDGET_FORMULA_FALLBACK }
+}
+
+cmmft_budget_total = {
+type = character
+text = { trigger = { var:cmmft_selected = 1 } localization_key = CMMFT_BUDGET_TOTAL_0 }
+text = { trigger = { var:cmmft_selected = 2 } localization_key = CMMFT_BUDGET_TOTAL_1 }
+text = { trigger = { var:cmmft_selected = 3 } localization_key = CMMFT_BUDGET_TOTAL_2 }
+text = { fallback = yes localization_key = CMMFT_BUDGET_TOTAL_FALLBACK }
+}
+
+cmmft_budget_meta = {
+type = character
+text = { trigger = { has_variable = cmmft_metrics_ready var:cmmft_target = var:cmmft_payer OR = { var:cmmft_selected = 1 var:cmmft_selected = 2 } } localization_key = CMMFT_BUDGET_SELF_RETENTION_NOTE }
+text = { trigger = { var:cmmft_selected = 1 } localization_key = CMMFT_BUDGET_META_0 }
+text = { trigger = { var:cmmft_selected = 2 } localization_key = CMMFT_BUDGET_META_1 }
+text = { trigger = { var:cmmft_selected = 3 } localization_key = CMMFT_BUDGET_META_2 }
+text = { fallback = yes localization_key = CMMFT_BUDGET_META_FALLBACK }
+}
+
+cmmft_input_title = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_INPUT_TITLE_0 }
+text = { trigger = { var:cmmft_edit = 2 } localization_key = CMMFT_INPUT_TITLE_1 }
+text = { trigger = { var:cmmft_edit = 3 } localization_key = CMMFT_INPUT_TITLE_2 }
+text = { trigger = { var:cmmft_edit = 4 } localization_key = CMMFT_INPUT_TITLE_3 }
+text = { trigger = { var:cmmft_edit = 5 } localization_key = CMMFT_INPUT_TITLE_4 }
+text = { trigger = { var:cmmft_edit = 6 } localization_key = CMMFT_INPUT_TITLE_5 }
+text = { trigger = { var:cmmft_edit = 7 } localization_key = CMMFT_INPUT_TITLE_6 }
+text = { fallback = yes localization_key = CMMFT_INPUT_TITLE_FALLBACK }
+}
+
+cmmft_input_account = {
+type = character
+text = { trigger = { var:cmmft_target = var:cmmft_payer OR = { var:cmmft_edit = 2 var:cmmft_edit = 4 } } localization_key = CMMFT_INPUT_ACCOUNT_SELF_RESERVE }
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_INPUT_ACCOUNT_0 }
+text = { trigger = { var:cmmft_edit = 2 } localization_key = CMMFT_INPUT_ACCOUNT_1 }
+text = { trigger = { var:cmmft_edit = 3 } localization_key = CMMFT_INPUT_ACCOUNT_2 }
+text = { trigger = { var:cmmft_edit = 4 } localization_key = CMMFT_INPUT_ACCOUNT_3 }
+text = { trigger = { var:cmmft_edit = 5 } localization_key = CMMFT_INPUT_ACCOUNT_4 }
+text = { trigger = { var:cmmft_edit = 6 } localization_key = CMMFT_INPUT_ACCOUNT_5 }
+text = { trigger = { var:cmmft_edit = 7 } localization_key = CMMFT_INPUT_ACCOUNT_6 }
+text = { fallback = yes localization_key = CMMFT_INPUT_ACCOUNT_FALLBACK }
+}
+
+cmmft_input_period = {
+type = character
+text = { trigger = { var:cmmft_period = 4 } localization_key = CMMFT_INPUT_PERIOD_365 }
+text = { trigger = { var:cmmft_period = 5 } localization_key = CMMFT_INPUT_PERIOD_1825 }
+text = { trigger = { var:cmmft_period = 6 } localization_key = CMMFT_INPUT_PERIOD_3650 }
+text = { trigger = { var:cmmft_period = 2 } localization_key = CMMFT_INPUT_PERIOD_0 }
+text = { trigger = { var:cmmft_period = 3 } localization_key = CMMFT_INPUT_PERIOD_1 }
+text = { trigger = { var:cmmft_period = 1 var:cmmft_current_days < 0 } localization_key = CMMFT_INPUT_PERIOD_2 }
+text = { fallback = yes localization_key = CMMFT_INPUT_PERIOD_FALLBACK }
+}
+
+cmmft_preview_all_fixed_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_FIXED_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_FIXED_LABEL_FALLBACK }
+}
+
+cmmft_preview_all_fixed_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_FIXED_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_FIXED_BEFORE_FALLBACK }
+}
+
+cmmft_preview_all_fixed_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_FIXED_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_FIXED_AFTER_FALLBACK }
+}
+
+cmmft_preview_all_fixed_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_FIXED_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_FIXED_DELTA_FALLBACK }
+}
+
+cmmft_preview_pool_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_POOL_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_POOL_LABEL_FALLBACK }
+}
+
+cmmft_preview_pool_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_POOL_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_POOL_BEFORE_FALLBACK }
+}
+
+cmmft_preview_pool_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_POOL_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_POOL_AFTER_FALLBACK }
+}
+
+cmmft_preview_pool_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_POOL_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_POOL_DELTA_FALLBACK }
+}
+
+cmmft_preview_all_add_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_ADD_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_ADD_LABEL_FALLBACK }
+}
+
+cmmft_preview_all_add_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_ADD_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_ADD_BEFORE_FALLBACK }
+}
+
+cmmft_preview_all_add_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_ADD_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_ADD_AFTER_FALLBACK }
+}
+
+cmmft_preview_all_add_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ALL_ADD_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ALL_ADD_DELTA_FALLBACK }
+}
+
+cmmft_preview_ordinary_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ORDINARY_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ORDINARY_LABEL_FALLBACK }
+}
+
+cmmft_preview_ordinary_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ORDINARY_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ORDINARY_BEFORE_FALLBACK }
+}
+
+cmmft_preview_ordinary_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ORDINARY_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ORDINARY_AFTER_FALLBACK }
+}
+
+cmmft_preview_ordinary_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ORDINARY_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ORDINARY_DELTA_FALLBACK }
+}
+
+cmmft_preview_reserve_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_RESERVE_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_RESERVE_LABEL_FALLBACK }
+}
+
+cmmft_preview_reserve_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_RESERVE_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_RESERVE_BEFORE_FALLBACK }
+}
+
+cmmft_preview_reserve_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_RESERVE_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_RESERVE_AFTER_FALLBACK }
+}
+
+cmmft_preview_reserve_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_RESERVE_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_RESERVE_DELTA_FALLBACK }
+}
+
+cmmft_preview_add_label = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ADD_LABEL_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ADD_LABEL_FALLBACK }
+}
+
+cmmft_preview_add_before = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ADD_BEFORE_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ADD_BEFORE_FALLBACK }
+}
+
+cmmft_preview_add_after = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ADD_AFTER_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ADD_AFTER_FALLBACK }
+}
+
+cmmft_preview_add_delta = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_PREVIEW_ADD_DELTA_0 }
+text = { fallback = yes localization_key = CMMFT_PREVIEW_ADD_DELTA_FALLBACK }
+}
+
+cmmft_input_help = {
+type = character
+text = { trigger = { var:cmmft_edit = 1 } localization_key = CMMFT_INPUT_HELP_0 }
+text = { trigger = { OR = { var:cmmft_edit = 2 var:cmmft_edit = 4 var:cmmft_edit = 6 } } localization_key = CMMFT_INPUT_HELP_1 }
+text = { fallback = yes localization_key = CMMFT_INPUT_HELP_FALLBACK }
+}
+
+cmmft_input_notice = {
+type = character
+text = { trigger = { var:cmmft_target = { has_variable = cmmft_payment_suspended var:cmmft_payment_suspended = 1 } } localization_key = CMMFT_INPUT_SUSPENDED }
+text = { trigger = { has_variable = cmmft_reading } localization_key = CMMFT_INPUT_NOTICE_READING }
+text = { trigger = { NOT = { has_variable = cmmft_metrics_ready } } localization_key = CMMFT_INPUT_NOTICE_STALE }
+text = { trigger = { NOT = { has_variable = cmmft_entered } } localization_key = CMMFT_INPUT_NOTICE_0 }
+text = { trigger = { var:cmmft_valid = 0 } localization_key = CMMFT_INPUT_NOTICE_1 }
+text = { fallback = yes localization_key = CMMFT_INPUT_NOTICE_FALLBACK }
+}
+
+cmmft_confirm_input = {
+type = character
+text = { trigger = { has_variable = cmmft_entered var:cmmft_input = 0 } localization_key = CMMFT_CONFIRM_INPUT_0 }
+text = { fallback = yes localization_key = CMMFT_CONFIRM_INPUT_FALLBACK }
+}
+
+cmmft_input_amount = {
+type = character
+text = { trigger = { NOT = { has_variable = cmmft_entered } } localization_key = CMMFT_INPUT_AMOUNT_0 }
+text = { trigger = { has_variable = cmmft_decimal var:cmmft_precision = 0 } localization_key = CMMFT_INPUT_AMOUNT_1 }
+text = { trigger = { var:cmmft_precision = 1 } localization_key = CMMFT_INPUT_AMOUNT_2 }
+text = { trigger = { var:cmmft_precision = 2 } localization_key = CMMFT_INPUT_AMOUNT_3 }
+text = { trigger = { var:cmmft_precision = 3 } localization_key = CMMFT_INPUT_AMOUNT_4 }
+text = { trigger = { var:cmmft_precision = 4 } localization_key = CMMFT_INPUT_AMOUNT_5 }
+text = { trigger = { var:cmmft_precision = 5 } localization_key = CMMFT_INPUT_AMOUNT_6 }
+text = { fallback = yes localization_key = CMMFT_INPUT_AMOUNT_FALLBACK }
+}
+cmmft_preview_account_kind = { type = character
+ text = { trigger = { var:cmmft_edit >= 6 } localization_key = CMMFT_PREVIEW_GOLD_NET_LABEL }
+ text = { fallback = yes localization_key = CMMFT_PREVIEW_ACCOUNT_LABEL }
+}
+
+cmmft_military_reserve_display = {
+ type = character
+ text = { trigger = { var:cmmft_target = var:cmmft_payer } localization_key = CMMFT_MILITARY_RESERVE_SELF }
+ text = { fallback = yes localization_key = CMMFT_MILITARY_RESERVE_EXTERNAL }
+}
+
+cmmft_ministry_reserve_display = {
+ type = character
+ text = { trigger = { var:cmmft_target = var:cmmft_payer } localization_key = CMMFT_MINISTRY_RESERVE_SELF }
+ text = { fallback = yes localization_key = CMMFT_MINISTRY_RESERVE_EXTERNAL }
+}
+
+cmmft_funding_status = { type = character
+ text = { trigger = { var:cmmft_target = { has_variable = cmmft_payment_suspended var:cmmft_payment_suspended = 1 } } localization_key = CMMFT_FUNDING_SUSPENDED }
+ text = { fallback = yes localization_key = CMMFT_FUNDING_ACTIVE }
+}

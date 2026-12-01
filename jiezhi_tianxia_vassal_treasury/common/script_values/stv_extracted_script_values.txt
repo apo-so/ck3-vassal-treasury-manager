@@ -1,0 +1,1024 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_lvm_holder_age_sort_value = { value = age }
+
+stv_lvm_holder_atwar_sort_value = {
+    value = 0
+    if = {
+        limit = { stv_lvm_holder_leads_defensive_war_trigger = yes }
+        add = 4000
+    }
+    else_if = {
+        limit = { stv_lvm_holder_leads_offensive_war_trigger = yes }
+        add = 3000
+    }
+    else_if = {
+        limit = { stv_lvm_holder_assists_defensive_war_trigger = yes }
+        add = 2000
+    }
+    else_if = {
+        limit = { stv_lvm_holder_assists_offensive_war_trigger = yes }
+        add = 1000
+    }
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_blocked_sort_value = {
+    value = 0
+    if = { limit = { has_variable = stv_lvm_blocked_title_count } add = var:stv_lvm_blocked_title_count }
+}
+
+stv_lvm_holder_diplomacy_sort_value = {
+    value = diplomacy
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_efficiency_sort_value = {
+    value = 0
+    if = {
+        limit = { stv_lvm_holder_uses_governor_efficiency_trigger = yes }
+        add = governor_efficiency
+    }
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_intrigue_sort_value = {
+    value = intrigue
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_learning_sort_value = {
+    value = learning
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_managed_count_sort_value = {
+    value = 0
+    if = {
+        limit = { has_variable = stv_lvm_total_managed_title_count }
+        add = var:stv_lvm_total_managed_title_count
+    }
+}
+
+stv_lvm_holder_martial_sort_value = {
+    value = martial
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_merit_sort_value = {
+    value = merit_level
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_pending_sort_value = {
+    value = 0
+    if = { limit = { has_variable = stv_lvm_pending_title_count } add = var:stv_lvm_pending_title_count }
+}
+
+stv_lvm_holder_primary_tier_sort_value = {
+    value = 0
+    if = {
+        limit = { exists = primary_title }
+        add = primary_title.tier
+    }
+}
+
+stv_lvm_holder_prowess_sort_value = {
+    value = prowess
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_rank_sort_value = {
+    value = stv_lvm_holder_primary_tier_sort_value
+    multiply = 1000
+    if = {
+        limit = { has_variable = stv_lvm_total_managed_title_count }
+        add = var:stv_lvm_total_managed_title_count
+    }
+}
+
+stv_lvm_holder_sort_value = {
+    value = 0
+    if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:managed_count }
+        add = stv_lvm_holder_managed_count_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:rank }
+        add = stv_lvm_holder_rank_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:age }
+        add = stv_lvm_holder_age_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:diplomacy }
+        add = stv_lvm_holder_diplomacy_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:martial }
+        add = stv_lvm_holder_martial_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:stewardship }
+        add = stv_lvm_holder_stewardship_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:intrigue }
+        add = stv_lvm_holder_intrigue_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:learning }
+        add = stv_lvm_holder_learning_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:prowess }
+        add = stv_lvm_holder_prowess_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:merit }
+        add = stv_lvm_holder_merit_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:efficiency }
+        add = stv_lvm_holder_efficiency_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:treasury_balance }
+        add = stv_lvm_holder_treasury_balance_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:treasury }
+        add = stv_lvm_holder_treasury_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:strength }
+        add = stv_lvm_holder_strength_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:atwar }
+        add = stv_lvm_holder_atwar_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:pending }
+        add = stv_lvm_holder_pending_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort = flag:blocked }
+        add = stv_lvm_holder_blocked_sort_value
+    }
+    else = { add = stv_lvm_holder_rank_sort_value }
+
+    if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_holder_sort_desc = flag:no }
+        multiply = -1
+    }
+}
+
+stv_lvm_holder_stewardship_sort_value = {
+    value = stewardship
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_strength_sort_value = { value = current_military_strength }
+
+stv_lvm_holder_treasury_balance_sort_value = {
+    value = monthly_character_treasury_balance
+    multiply = 1000
+    add = stv_lvm_holder_primary_tier_sort_value
+}
+
+stv_lvm_holder_treasury_sort_value = {
+    value = 0
+    if = {
+        limit = { has_treasury = yes }
+        add = treasury
+    }
+}
+
+stv_lvm_title_role_sort_value = {
+    value = 0
+    if = { limit = { stv_lvm_is_primary_title_trigger = yes } add = 200 }
+    if = { limit = { stv_lvm_is_concurrent_title_trigger = yes } add = 100 }
+}
+
+stv_lvm_title_sort_value = {
+    value = 0
+    if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_title_sort = flag:status }
+        add = stv_lvm_title_status_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_title_sort = flag:type }
+        add = stv_lvm_title_type_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_title_sort = flag:tier }
+        add = stv_lvm_title_tier_sort_value
+    }
+    else_if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_title_sort = flag:role }
+        add = stv_lvm_title_role_sort_value
+    }
+    else = { add = stv_lvm_title_status_sort_value }
+
+    if = {
+        limit = { scope:stv_lvm_sort_player.var:stv_lvm_title_sort_desc = flag:no }
+        multiply = -1
+    }
+}
+
+stv_lvm_title_status_sort_value = {
+    value = 0
+    if = { limit = { stv_lvm_is_concurrent_title_trigger = yes } add = 100 }
+    if = { limit = { stv_lvm_is_primary_title_trigger = yes } add = 200 }
+    if = { limit = { stv_lvm_is_pending_title_trigger = yes } add = 300 }
+    if = { limit = { stv_lvm_is_blocked_title_trigger = yes } add = 400 }
+}
+
+stv_lvm_title_tier_sort_value = {
+    value = tier
+}
+
+stv_lvm_title_type_sort_value = {
+    value = 0
+    if = { limit = { stv_lvm_is_junfu_title_trigger = yes } add = 600 }
+    else_if = { limit = { stv_lvm_is_noble_family_title_trigger = yes } add = 500 }
+    else_if = { limit = { gdp_merchant_company_title_trigger = yes } add = 475 }
+    else_if = { limit = { stv_lvm_is_holy_order_title_trigger = yes } add = 400 }
+    else_if = { limit = { stv_lvm_is_mercenary_title_trigger = yes } add = 300 }
+    else_if = { limit = { stv_lvm_is_religious_head_title_trigger = yes } add = 200 }
+    else = { add = 100 }
+}
+
+stv_lvm_treasury_actual_gold_maa_expense_value = {
+    value = monthly_character_men_at_arms_expense_gold
+    min = 0
+}
+
+stv_lvm_treasury_actual_treasury_maa_expense_value = {
+    value = monthly_character_men_at_arms_expense_treasury
+    min = 0
+}
+
+stv_lvm_treasury_ai_maa_ideal_budget_value = {
+    value = monthly_character_treasury_income
+    min = 0
+    multiply = ai_men_at_arms_expense_treasury_ideal
+}
+
+stv_lvm_treasury_ai_maa_max_budget_value = {
+    value = monthly_character_treasury_income
+    min = 0
+    multiply = ai_men_at_arms_expense_treasury_max
+}
+
+stv_lvm_treasury_ai_maa_min_budget_value = {
+    value = monthly_character_treasury_income
+    min = 0
+    multiply = ai_men_at_arms_expense_treasury_min
+}
+
+stv_lvm_treasury_budget_development_core_mult_probe_value = {
+    value = 0
+
+    if = { limit = { has_government = celestial_government } add = -0.25 }
+    else_if = { limit = { has_government = administrative_government } add = -0.15 }
+    else_if = { limit = { has_government = meritocratic_government } add = -0.40 }
+    else_if = { limit = { has_government = steppe_admin_government } add = -0.40 }
+
+    if = { limit = { highest_held_title_tier = tier_barony } add = -0.60 }
+    else_if = { limit = { highest_held_title_tier = tier_county } add = -0.40 }
+    else_if = { limit = { highest_held_title_tier = tier_duchy } add = -0.30 }
+    else_if = { limit = { highest_held_title_tier = tier_kingdom } add = -0.15 }
+
+    if = {
+        limit = { has_government = meritocratic_government }
+        if = { limit = { vassal_contract_obligation_level:meritocratic_treasury = 0 } add = -0.10 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_treasury = 1 } add = -0.05 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_treasury = 3 } add = 0.05 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_treasury = 4 } add = 0.10 }
+    }
+    else = {
+        if = { limit = { vassal_contract_obligation_level:celestial_treasury = 0 } add = -0.10 }
+        else_if = { limit = { vassal_contract_obligation_level:celestial_treasury = 1 } add = -0.05 }
+        else_if = { limit = { vassal_contract_obligation_level:celestial_treasury = 3 } add = 0.05 }
+        else_if = { limit = { vassal_contract_obligation_level:celestial_treasury = 4 } add = 0.10 }
+    }
+}
+
+stv_lvm_treasury_budget_development_d5_tax_income_probe_value = {
+    value = scriptedtests_gold_income_no_theocracy
+    min = 0
+}
+
+stv_lvm_treasury_budget_development_dynastic_cycle_mult_probe_value = {
+    value = 0
+    if = {
+        limit = {
+            situation:dynastic_cycle ?= {
+                situation_current_phase = situation_dynastic_cycle_phase_instability
+                OR = {
+                    situation_participant_group:pro_hegemon_movement = { participant_group_has_character = root }
+                    situation_participant_group:expansion_movement = { participant_group_has_character = root }
+                    situation_participant_group:advancement_movement = { participant_group_has_character = root }
+                    situation_participant_group:conservative_movement = { participant_group_has_character = root }
+                    situation_participant_group:undecided_movement = { participant_group_has_character = root }
+                }
+            }
+        }
+        add = -0.20
+    }
+}
+
+stv_lvm_treasury_budget_development_house_aspiration_mult_probe_value = {
+    value = 0
+    if = {
+        limit = {
+            house ?= {
+                is_powerful_family = yes
+                has_house_aspiration_parameter = inspection_activity_increases_salary
+            }
+        }
+        if = { limit = { house = { has_house_aspiration_parameter = poet_trait_provides_candidate_score_4 } } add = 0.10 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = poet_trait_provides_candidate_score_3 } } add = 0.08 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = poet_trait_provides_candidate_score_2 } } add = 0.06 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = poet_trait_provides_candidate_score_1 } } add = 0.04 }
+        else = { add = 0.02 }
+    }
+}
+
+stv_lvm_treasury_budget_development_vanilla_factor_probe_value = {
+    value = 1
+    add = stv_lvm_treasury_budget_development_vanilla_mult_probe_value
+    min = 0
+}
+
+stv_lvm_treasury_budget_development_vanilla_mult_probe_value = {
+    value = stv_lvm_treasury_budget_development_core_mult_probe_value
+    add = stv_lvm_treasury_budget_development_dynastic_cycle_mult_probe_value
+    add = stv_lvm_treasury_budget_development_house_aspiration_mult_probe_value
+}
+
+stv_lvm_treasury_budget_military_central_candidate_probe_value = {
+    value = stv_lvm_treasury_budget_military_rate_probe_value
+    multiply = stv_lvm_treasury_budget_military_core_base_probe_value
+    min = 0
+}
+
+stv_lvm_treasury_budget_military_core_base_probe_value = {
+    value = 0
+
+    if = {
+        limit = { stv_cmm_military_role_trigger = yes }
+        add = 1.50
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = celestial_grand_marshal_obligation }
+        add = 2.50
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = celestial_province_protectorate }
+        add = 1.50
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = admin_theme_frontier }
+        add = 1.50
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = celestial_province_military }
+        add = 1.00
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = meritocratic_province_military }
+        add = 1.00
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = admin_theme_military }
+        add = 1.00
+    }
+    else_if = {
+        limit = { vassal_contract_has_flag = admin_theme_naval }
+        add = 1.00
+    }
+
+    if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 1 } add = -0.60 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 2 } add = -0.30 }
+
+    min = 0
+}
+
+stv_lvm_treasury_budget_military_rate_probe_value = {
+    value = 0
+    if = {
+        limit = { exists = liege }
+        add = top_liege.treasury_budget_base_rate_military
+    }
+}
+
+stv_lvm_treasury_budget_military_receipt_value = { value = stv_lvm_treasury_d26_military_receipt_known_candidate }
+
+stv_lvm_treasury_budget_ministry_central_candidate_probe_value = {
+    value = stv_lvm_treasury_budget_ministry_rate_probe_value
+    multiply = stv_lvm_treasury_budget_ministry_core_base_probe_value
+    min = 0
+}
+
+stv_lvm_treasury_budget_ministry_core_base_probe_value = {
+    value = 0
+
+    if = {
+        limit = {
+            OR = {
+                vassal_contract_obligation_level:celestial_ministry_obligations = 1
+                vassal_contract_obligation_level:celestial_ministry_obligations = 2
+            }
+        }
+        add = 1.00
+    }
+
+    if = { limit = { vassal_contract_obligation_level:celestial_ministry_budget = 0 } add = -0.50 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_ministry_budget = 2 } add = 0.50 }
+
+    if = { limit = { has_court_position = favored_minister_court_position } add = 0.50 }
+    if = {
+        limit = {
+            has_court_position = favored_minister_court_position
+            has_council_position = minister_works
+        }
+        add = 0.25
+    }
+
+    min = 0
+}
+
+stv_lvm_treasury_budget_ministry_rate_probe_value = {
+    value = 0
+    if = {
+        limit = { exists = liege }
+        add = top_liege.treasury_budget_base_rate_ministries
+    }
+}
+
+stv_lvm_treasury_budget_ministry_receipt_value = { value = stv_lvm_treasury_d26_ministry_receipt_candidate }
+
+stv_lvm_treasury_budget_salary_central_candidate_probe_value = {
+    value = stv_lvm_treasury_budget_salary_rate_probe_value
+    multiply = stv_lvm_treasury_budget_salary_core_base_probe_value
+    min = 0
+}
+
+stv_lvm_treasury_budget_salary_contract_mult_probe_value = {
+    value = 0
+    if = { limit = { vassal_contract_obligation_level:celestial_salary = 0 } add = -0.50 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary = 1 } add = -0.25 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary = 3 } add = 0.25 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary = 4 } add = 0.50 }
+}
+
+stv_lvm_treasury_budget_salary_core_base_probe_value = {
+    value = 0
+    if = {
+        limit = { exists = liege has_subject_contract_group = republic_vassal }
+        if = { limit = { vassal_contract_obligation_level:republic_government_salaries = 1 } add = 1.00 }
+        else_if = { limit = { vassal_contract_obligation_level:republic_government_salaries = 2 } add = 1.25 }
+        else_if = { limit = { vassal_contract_obligation_level:republic_government_salaries = 3 } add = 1.50 }
+        else_if = { limit = { vassal_contract_obligation_level:republic_government_salaries = 4 } add = 2.00 }
+    }
+
+    if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 1 } add = 0.30 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 2 } add = 0.75 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 3 } add = 1.00 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 4 } add = 2.00 }
+    else_if = { limit = { vassal_contract_obligation_level:celestial_salary_rank = 5 } add = 3.00 }
+
+    if = { limit = { merit_level = 2 } add = 0.05 }
+    else_if = { limit = { merit_level = 3 } add = 0.10 }
+    else_if = { limit = { merit_level = 4 } add = 0.15 }
+    else_if = { limit = { merit_level = 5 } add = 0.20 }
+    else_if = { limit = { merit_level = 6 } add = 0.25 }
+    else_if = { limit = { merit_level = 7 } add = 0.30 }
+    else_if = { limit = { merit_level = 8 } add = 0.50 }
+    else_if = { limit = { merit_level = 9 } add = 0.75 }
+}
+
+stv_lvm_treasury_budget_salary_core_candidate_probe_value = {
+    value = stv_lvm_treasury_budget_salary_rate_probe_value
+    multiply = stv_lvm_treasury_budget_salary_core_base_probe_value
+    multiply = {
+        value = stv_lvm_treasury_budget_salary_contract_mult_probe_value
+        add = 1
+    }
+    min = 0
+}
+
+stv_lvm_treasury_budget_salary_rate_probe_value = {
+    value = 0
+    if = {
+        limit = { exists = liege }
+        add = top_liege.treasury_budget_base_rate_salaries
+    }
+}
+
+stv_lvm_treasury_budget_salary_receipt_value = { value = stv_lvm_treasury_d26_salary_receipt_candidate }
+
+stv_lvm_treasury_d19_salary_recipient_candidate = {
+    value = stv_lvm_treasury_budget_salary_core_candidate_probe_value
+}
+
+stv_lvm_treasury_d20_stewardship_domicile_mult = {
+    value = stewardship
+    add = -8
+    multiply = 0.04
+}
+
+stv_lvm_treasury_d21_east_asian_estate_building_gold_add = {
+    value = 0
+    domicile ?= {
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_03 } add = 0.5 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_04 } add = 0.5 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_05 } add = 0.75 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_taxation_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_taxation_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_taxation_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_taxation_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_block_printing_hall_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_block_printing_hall_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_block_printing_hall_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_block_printing_hall_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_01 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_02 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_03 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_04 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_05 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_field_06 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_05 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_06 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_01 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_02 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_03 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_04 } add = 0.4 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_05 } add = 0.8 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_market_06 } add = 1.6 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_01 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_02 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_03 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_04 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_05 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_health_06 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_01 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_02 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_03 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_04 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_05 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_silk_06 } add = 0.3 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_garden_fruit_04 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_garden_fruit_05 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_garden_fruit_06 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_01 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_02 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_carpenter_03 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_carpenter_04 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_carpenter_05 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_carpenter_06 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_mason_03 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_mason_04 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_mason_05 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_mason_06 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_textile_03 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_textile_04 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_textile_05 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_workshop_textile_06 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_warehouse_03 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_warehouse_04 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_warehouse_05 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_warehouse_06 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surveyors_office_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surveyors_office_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surveyors_office_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surveyors_office_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_cellar_cave_01 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_cellar_cave_02 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_cellar_cave_03 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_cellar_cave_04 } add = 0.2 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_dye_works_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_dye_works_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_dye_works_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_dye_works_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_roasting_house_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_roasting_house_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_roasting_house_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_roasting_house_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_tax_office_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_tax_office_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_tax_office_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_tea_tax_office_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_hot_baths_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_hot_baths_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_hot_baths_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_hot_baths_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_herb_drying_terrace_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_herb_drying_terrace_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_herb_drying_terrace_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_herb_drying_terrace_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_temple_land_office_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_temple_land_office_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_temple_land_office_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_temple_land_office_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ancestral_orchard_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ancestral_orchard_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ancestral_orchard_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ancestral_orchard_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_fruit_trees_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_fruit_trees_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_fruit_trees_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_fruit_trees_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_foaling_pens_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_foaling_pens_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_foaling_pens_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_foaling_pens_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_paper_mill_01 } add = 0.35 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_paper_mill_02 } add = 0.35 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_paper_mill_03 } add = 0.35 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_paper_mill_04 } add = 0.35 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ink_brush_makers_01 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ink_brush_makers_02 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ink_brush_makers_03 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ink_brush_makers_04 } add = 0.15 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_drying_loft_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_drying_loft_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_drying_loft_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_drying_loft_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_salt_lick_terraces_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_salt_lick_terraces_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_salt_lick_terraces_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_salt_lick_terraces_04 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_donation_box_01 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_donation_box_02 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_donation_box_03 } add = 0.25 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_donation_box_04 } add = 0.25 }
+    }
+}
+
+stv_lvm_treasury_d21_east_asian_estate_building_gold_mult = {
+    value = 0
+    domicile ?= {
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_main_05 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_clerks_hall_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_clerks_hall_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_clerks_hall_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_clerks_hall_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_granary_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_granary_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_granary_05 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_storage_granary_06 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_01 } add = 0.1 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_05 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_gate_06 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_fish_duck_ponds_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_fish_duck_ponds_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_fish_duck_ponds_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rice_fish_duck_ponds_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_weighing_house_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_night_watch_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_night_watch_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_night_watch_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_night_watch_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_mulberry_nursery_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_mulberry_nursery_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_mulberry_nursery_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_mulberry_nursery_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_bell_drum_tower_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_bell_drum_tower_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_bell_drum_tower_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_bell_drum_tower_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_regular_patrols_01 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_regular_patrols_02 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_regular_patrols_03 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_regular_patrols_04 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_farriers_office_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_farriers_office_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_farriers_office_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_farriers_office_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ceramics_kiln_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ceramics_kiln_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ceramics_kiln_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ceramics_kiln_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ledger_office_01 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ledger_office_02 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ledger_office_03 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_ledger_office_04 } add = 0.03 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_watering_ditches_01 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_watering_ditches_02 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_watering_ditches_03 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_watering_ditches_04 } add = 0.05 }
+    }
+}
+
+stv_lvm_treasury_d21_estate_income_candidate = {
+    value = stv_lvm_treasury_d21_east_asian_estate_building_gold_add
+    multiply = {
+        value = stv_lvm_treasury_d21_estate_total_known_mult
+        add = 1
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d21_estate_total_known_mult = {
+    value = stv_lvm_treasury_d21_east_asian_estate_building_gold_mult
+    add = stv_lvm_treasury_d20_stewardship_domicile_mult
+}
+
+stv_lvm_treasury_d21_nontax_rebuilt_candidate = {
+    value = stv_lvm_treasury_d21_estate_income_candidate
+    add = stv_lvm_treasury_d19_salary_recipient_candidate
+    min = 0
+}
+
+stv_lvm_treasury_d21_taxable_rebuilt_candidate = {
+    value = stv_lvm_treasury_budget_development_d5_tax_income_probe_value
+    subtract = stv_lvm_treasury_d21_nontax_rebuilt_candidate
+    min = 0
+}
+
+stv_lvm_treasury_d24_military_celestial_house_mult = {
+    value = 0
+    if = {
+        limit = { house ?= { is_powerful_family = yes } }
+        if = { limit = { house = { has_house_aspiration_parameter = movement_power_per_prestige_level_5 } } add = 0.10 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = movement_power_per_prestige_level_4 } } add = 0.08 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = movement_power_per_prestige_level_3 } } add = 0.06 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = movement_power_per_prestige_level_2 } } add = 0.04 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = movement_power_per_prestige_level_1 } } add = 0.02 }
+    }
+}
+
+stv_lvm_treasury_d24_military_dynastic_mult = {
+    value = 0
+    if = { limit = { has_character_modifier = tgp_joined_grand_campaign_modifier } add = 0.20 }
+}
+
+stv_lvm_treasury_d24_military_estate_mult = {
+    value = 0
+    domicile ?= {
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_05 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_barracks_06 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_grand_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_grand_05 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_grand_06 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_kennel_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_kennel_05 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_stable_kennel_06 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_05 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_grazing_land_06 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_horse_pasture_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_horse_pasture_05 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_horse_pasture_06 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_camel_pasture_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_camel_pasture_05 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_camel_pasture_06 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_elephant_pasture_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_elephant_pasture_05 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_elephant_pasture_06 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surgeon_cart_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surgeon_cart_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surgeon_cart_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_field_surgeon_cart_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_sergeants_school_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_sergeants_school_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_sergeants_school_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_sergeants_school_04 } add = 0.02 }
+    }
+}
+
+stv_lvm_treasury_d24_military_known_mult = {
+    value = stv_lvm_treasury_d24_military_estate_mult
+    add = stv_lvm_treasury_d24_military_celestial_house_mult
+    add = stv_lvm_treasury_d24_military_dynastic_mult
+}
+
+stv_lvm_treasury_d24_ministry_bureaucrat_mult = {
+    value = 0
+    every_court_position_holder = {
+        type = minister_bureaucrat_court_position
+        if = { limit = { aptitude:minister_bureaucrat_court_position = 0 } add = 0.01 }
+        else_if = { limit = { aptitude:minister_bureaucrat_court_position = 1 } add = 0.02 }
+        else_if = { limit = { aptitude:minister_bureaucrat_court_position = 2 } add = 0.03 }
+        else_if = { limit = { aptitude:minister_bureaucrat_court_position = 3 } add = 0.04 }
+        else = { add = 0.05 }
+    }
+}
+
+stv_lvm_treasury_d24_ministry_known_mult = {
+    value = stv_lvm_treasury_d24_ministry_bureaucrat_mult
+    add = stv_lvm_treasury_d24_ministry_personal_honors_mult
+}
+
+stv_lvm_treasury_d24_ministry_personal_honors_mult = {
+    value = 0
+    if = { limit = { has_character_modifier = tgp_personal_honors_modifier } add = 2.00 }
+}
+
+stv_lvm_treasury_d26_military_receipt_admin_qm_l1 = {
+    value = stv_lvm_treasury_budget_military_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_military_total_known_mult
+        add = 1.05
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_military_receipt_admin_qm_l2 = {
+    value = stv_lvm_treasury_budget_military_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_military_total_known_mult
+        add = 1.10
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_military_receipt_admin_qm_l3 = {
+    value = stv_lvm_treasury_budget_military_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_military_total_known_mult
+        add = 1.15
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_military_receipt_known_candidate = {
+    value = stv_lvm_treasury_budget_military_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_military_total_known_mult
+        add = 1
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_military_total_known_mult = {
+    value = stv_lvm_treasury_d24_military_known_mult
+}
+
+stv_lvm_treasury_d26_ministry_receipt_candidate = {
+    value = stv_lvm_treasury_budget_ministry_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_ministry_total_mult
+        add = 1
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_ministry_total_mult = {
+    value = stv_lvm_treasury_d24_ministry_known_mult
+}
+
+stv_lvm_treasury_d26_salary_celestial_family_mult = {
+    value = 0
+    if = {
+        limit = { house ?= { is_powerful_family = yes } }
+        if = { limit = { house = { has_house_aspiration_parameter = inspection_activity_merit_bonus_5 } } add = 0.10 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = inspection_activity_merit_bonus_4 } } add = 0.08 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = inspection_activity_merit_bonus_3 } } add = 0.06 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = inspection_activity_merit_bonus_2 } } add = 0.04 }
+        else_if = { limit = { house = { has_house_aspiration_parameter = inspection_activity_merit_bonus_1 } } add = 0.02 }
+    }
+}
+
+stv_lvm_treasury_d26_salary_contract_mult = {
+    value = 0
+    if = {
+        limit = { has_government = meritocratic_government }
+        if = { limit = { vassal_contract_obligation_level:meritocratic_salary = 0 } add = -0.50 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_salary = 1 } add = -0.25 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_salary = 3 } add = 0.25 }
+        else_if = { limit = { vassal_contract_obligation_level:meritocratic_salary = 4 } add = 0.50 }
+    }
+    else_if = {
+        limit = { has_government = celestial_government }
+        add = stv_lvm_treasury_budget_salary_contract_mult_probe_value
+    }
+}
+
+stv_lvm_treasury_d26_salary_detailed_ledgers_mult = {
+    value = 0
+    if = { limit = { has_perk = detailed_ledgers_perk } add = 0.10 }
+}
+
+stv_lvm_treasury_d26_salary_estate_mult = {
+    value = 0
+    domicile ?= {
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_archive_01 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_archive_02 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_archive_03 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_archive_04 } add = 0.05 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_revenue_audit_desk_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_revenue_audit_desk_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_revenue_audit_desk_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_revenue_audit_desk_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_inspection_office_01 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_inspection_office_02 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_inspection_office_03 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_inspection_office_04 } add = 0.01 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rites_office_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rites_office_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rites_office_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_rites_office_04 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_pavilion_01 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_pavilion_02 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_pavilion_03 } add = 0.02 }
+        if = { limit = { has_domicile_building_or_higher = east_asian_estate_pavilion_04 } add = 0.02 }
+    }
+}
+
+stv_lvm_treasury_d26_salary_named_modifier_mult = {
+    value = 0
+    if = { limit = { has_character_modifier = tgp_minister_project_conduct_census_purge_treasury_debt_modifier } add = 0.20 }
+    if = { limit = { has_character_modifier = tgp_aspiration_great_salary_modifier } add = 0.20 }
+    if = { limit = { has_character_modifier = tgp_aspiration_modest_salary_modifier } add = 0.05 }
+}
+
+stv_lvm_treasury_d26_salary_personal_honors_mult = {
+    value = 0
+    if = { limit = { has_character_modifier = tgp_personal_honors_modifier } add = 5.00 }
+}
+
+stv_lvm_treasury_d26_salary_receipt_candidate = {
+    value = stv_lvm_treasury_budget_salary_central_candidate_probe_value
+    multiply = {
+        value = stv_lvm_treasury_d26_salary_total_mult
+        add = 1
+    }
+    min = 0
+}
+
+stv_lvm_treasury_d26_salary_total_mult = {
+    value = stv_lvm_treasury_d26_salary_contract_mult
+    add = stv_lvm_treasury_d26_salary_estate_mult
+    add = stv_lvm_treasury_d26_salary_celestial_family_mult
+    add = stv_lvm_treasury_d26_salary_detailed_ledgers_mult
+    add = stv_lvm_treasury_d26_salary_named_modifier_mult
+    add = stv_lvm_treasury_d26_salary_personal_honors_mult
+}
+
+stv_lvm_treasury_gold_ai_maa_ideal_budget_value = {
+    value = monthly_character_income
+    min = 0
+    multiply = ai_men_at_arms_expense_gold_ideal
+}
+
+stv_lvm_treasury_gold_ai_maa_max_budget_value = {
+    value = monthly_character_income
+    min = 0
+    multiply = ai_men_at_arms_expense_gold_max
+}
+
+stv_lvm_treasury_gold_ai_maa_min_budget_value = {
+    value = monthly_character_income
+    min = 0
+    multiply = ai_men_at_arms_expense_gold_min
+}
+
+stv_lvm_treasury_income_value = { value = monthly_character_treasury_income min = 0 }
+
+stv_lvm_treasury_private_expenses_value = { value = monthly_character_expenses min = 0 }
+
+stv_lvm_treasury_private_income_value = { value = monthly_character_income min = 0 }

@@ -1,0 +1,18 @@
+﻿
+stv_ui15_sync_title_effect = {
+ remove_variable = stv_ui15_title_capital
+ if = { limit = { exists = var:stv_lvm_selected_title.title_capital_county }
+  set_variable = { name = stv_ui15_title_capital value = var:stv_lvm_selected_title.title_capital_county }
+ }
+ if = { limit = { exists = var:stv_lvm_selected_title } stv_lvm_rebuild_selected_title_holder_all_titles_effect = yes }
+}
+stv_ui15_choose_character_effect = {
+ save_scope_as = stv_ui15_character
+ scope:player = {
+  set_variable = { name = stv_lvm_selected_character value = scope:stv_ui15_character }
+  set_variable = { name = stv_lvm_treasury_selected_character value = scope:stv_ui15_character }
+  set_variable = { name = stv_lvm_budget_probe_target value = scope:stv_ui15_character }
+  stv_lvm_rebuild_selected_holder_titles_effect = yes
+ }
+ stv_lvm_treasury_rebuild_maa_expense_probe_effect = yes
+}

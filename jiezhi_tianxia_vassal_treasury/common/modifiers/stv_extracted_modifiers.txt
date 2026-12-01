@@ -1,0 +1,9 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_legacy34_junfu_stipend_10_probe_modifier = {
+	monthly_treasury_from_liege_add = 10
+}
+
+stv_legacy34_junfu_stipend_20_probe_modifier = {
+	monthly_treasury_from_liege_add = 20
+}

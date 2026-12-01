@@ -1,0 +1,56 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_lvm_title_sort_caption = {
+    type = character
+
+    text = {
+        trigger = {
+            has_variable = stv_lvm_title_sort
+            trigger_if = { limit = { has_variable = stv_lvm_title_sort } var:stv_lvm_title_sort = flag:status }
+        }
+        localization_key = STV_LVM_SORT_TITLE_STATUS
+    }
+    text = {
+        trigger = {
+            has_variable = stv_lvm_title_sort
+            trigger_if = { limit = { has_variable = stv_lvm_title_sort } var:stv_lvm_title_sort = flag:type }
+        }
+        localization_key = STV_LVM_SORT_TITLE_TYPE
+    }
+    text = {
+        trigger = {
+            has_variable = stv_lvm_title_sort
+            trigger_if = { limit = { has_variable = stv_lvm_title_sort } var:stv_lvm_title_sort = flag:role }
+        }
+        localization_key = STV_LVM_SORT_TITLE_ROLE
+    }
+    text = {
+        fallback = yes
+        localization_key = STV_LVM_SORT_TITLE_TIER
+    }
+}
+
+stv_lvm_war_role_text = {
+    type = character
+
+    text = {
+        trigger = { stv_lvm_holder_leads_defensive_war_trigger = yes }
+        localization_key = STV_LVM_COLUMN_ATWAR_LEAD_DEFENSE
+    }
+    text = {
+        trigger = { stv_lvm_holder_leads_offensive_war_trigger = yes }
+        localization_key = STV_LVM_COLUMN_ATWAR_LEAD_OFFENSE
+    }
+    text = {
+        trigger = { stv_lvm_holder_assists_defensive_war_trigger = yes }
+        localization_key = STV_LVM_COLUMN_ATWAR_ASSIST_DEFENSE
+    }
+    text = {
+        trigger = { stv_lvm_holder_assists_offensive_war_trigger = yes }
+        localization_key = STV_LVM_COLUMN_ATWAR_ASSIST_OFFENSE
+    }
+    text = {
+        fallback = yes
+        localization_key = STV_LVM_COLUMN_ATWAR_NONE
+    }
+}

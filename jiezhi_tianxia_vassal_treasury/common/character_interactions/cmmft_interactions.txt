@@ -1,0 +1,7 @@
+﻿cmmft_open_treasury_interaction = {
+ category = interaction_category_vassal common_interaction = yes interface_priority = 1001 icon = icon_gold
+ use_diplomatic_range = no auto_accept = yes ignores_pending_interaction_block = yes
+ is_shown = { scope:actor = { is_ai = no } }
+ on_accept = { scope:actor = { set_variable = { name = cmmft_target value = scope:recipient } cmmft_open_effect = yes } }
+ ai_will_do = { base = 0 }
+}

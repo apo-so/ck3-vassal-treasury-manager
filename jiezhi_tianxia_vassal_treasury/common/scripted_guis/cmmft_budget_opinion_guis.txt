@@ -1,0 +1,26 @@
+﻿# Only the native transaction sees zero comparison rates. Its post callback restores payment rates.
+cmmft_budget_opinion_hold_native_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        debug_log = "CMMFT_BUDGET_OPINION_NATIVE"
+        set_treasury_budget_base_rate_military = 0
+        set_treasury_budget_base_rate_ministries = 0
+        set_treasury_budget_base_rate_salaries = 0
+    }
+}
+
+cmmft_budget_opinion_enact_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        save_temporary_scope_as = cmmft_bo_payer
+        scope:player = {
+            if = {
+                limit = { has_variable = cmmft_qf_ready var:cmmft_qf_payer = scope:cmmft_bo_payer }
+                debug_log = "CMMFT_BUDGET_OPINION_COMMIT"
+                cmmft_budget_opinion_apply_effect = yes
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+﻿stv_imported_cmm_compat_rit_rules_realm_manager_cost = {
+    categories = { difficulty multiplayer }
+    default = stv_imported_cmm_compat_rit_rules_realm_manager_cost_on
+    stv_imported_cmm_compat_rit_rules_realm_manager_cost_on = { }
+    stv_imported_cmm_compat_rit_rules_realm_manager_cost_off = { }
+}

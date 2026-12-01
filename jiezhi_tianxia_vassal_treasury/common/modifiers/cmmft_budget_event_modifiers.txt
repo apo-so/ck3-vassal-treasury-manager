@@ -1,0 +1,3 @@
+﻿cmmft_event_military_suppression = { monthly_treasury_from_military_budget_base = -1 scale = { value = var:cmmft_event_suppression } }
+cmmft_event_ministry_suppression = { monthly_treasury_from_ministry_budget_base = -1 scale = { value = var:cmmft_event_suppression } }
+cmmft_event_salary_suppression = { monthly_treasury_from_salary_budget_base = -1 scale = { value = var:cmmft_event_suppression } }

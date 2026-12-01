@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ vtmboc_clear_inbound_budget_opinions: "清除预算好感修正"
+ vtmboc_clear_inbound_budget_opinions_desc: "立即移除所有在世人物对你已有的预算调整好感，包括增益和减益。以后施行预算仍可产生新修正。"
+ vtmboc_clear_inbound_budget_opinions_tooltip: "清除他人对你的现有预算调整好感"
+ vtmboc_clear_inbound_budget_opinions_confirm: "清除好感"

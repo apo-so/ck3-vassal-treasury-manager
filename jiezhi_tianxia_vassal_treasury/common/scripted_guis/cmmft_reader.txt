@@ -1,0 +1,322 @@
+﻿cmmft_read_0_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 0 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_full value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_military_full_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+}
+set_variable = { name = cmmft_read_rate value = scope:cmmft_payer.treasury_budget_base_rate_military }
+set_variable = { name = cmmft_read_channel value = 1 }
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_military_mult_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+
+set_variable = { name = cmmft_read_phase value = 1 }
+} } }
+
+cmmft_read_1_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 1 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_zero value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_military_mult_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+}
+scope:cmmft_target = {
+remove_character_modifier = cmmft_military_mult_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_expected_military value = var:cmmft_read_rate }
+
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_military_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_read_phase value = 2 }
+} } }
+
+cmmft_read_2_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 2 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_unit value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+# Whole-category payer expense is sampled from the native breakdown; this probe is recipient-local.
+scope:cmmft_target = {
+ set_variable = { name = cmmft_military_cost_mult value = 0 }
+ if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+  set_variable = { name = cmmft_military_cost_mult value = { value = scope:cmmft_actor.var:cmmft_read_payer_expense_unit subtract = scope:cmmft_actor.var:cmmft_read_payer_expense_full divide = scope:cmmft_actor.var:cmmft_read_rate } }
+ }
+}
+scope:cmmft_target = {
+set_variable = { name = cmmft_military_unit_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+remove_character_modifier = cmmft_military_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+set_variable = { name = cmmft_military_receipt value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+ set_variable = { name = cmmft_military_receipt value = { value = var:cmmft_military_mult_live subtract = var:cmmft_military_full_live multiply = { value = var:cmmft_military_unit_live subtract = var:cmmft_military_full_live } divide = scope:cmmft_actor.var:cmmft_read_rate min = 0 } }
+}
+set_variable = { name = cmmft_military_mult value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_military_mult value = { value = var:cmmft_military_unit_live subtract = var:cmmft_military_full_live divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+set_variable = { name = cmmft_military_fixed_receipt value = { value = var:cmmft_military_reserve_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_military_mult } }
+set_variable = { name = cmmft_military_extra_receipt value = { value = var:cmmft_military_add_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_military_mult } }
+set_variable = { name = cmmft_military_ordinary value = { value = var:cmmft_military_receipt subtract = var:cmmft_military_fixed_receipt subtract = var:cmmft_military_extra_receipt } }
+set_variable = { name = cmmft_military_effective_weight value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_military_effective_weight value = { value = var:cmmft_military_ordinary divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+}
+set_variable = { name = cmmft_read_channel value = 0 }
+set_variable = { name = cmmft_read_phase value = 3 }
+} } }
+
+cmmft_read_3_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 3 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_full value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_ministry_full_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+}
+set_variable = { name = cmmft_read_rate value = scope:cmmft_payer.treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_read_channel value = 2 }
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_ministry_mult_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+
+set_variable = { name = cmmft_read_phase value = 4 }
+} } }
+
+cmmft_read_4_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 4 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_zero value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_ministry_mult_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+}
+scope:cmmft_target = {
+remove_character_modifier = cmmft_ministry_mult_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_expected_ministry value = var:cmmft_read_rate }
+
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_ministry_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_read_phase value = 5 }
+} } }
+
+cmmft_read_5_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 5 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_unit value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+# Whole-category payer expense is sampled from the native breakdown; this probe is recipient-local.
+scope:cmmft_target = {
+ set_variable = { name = cmmft_ministry_cost_mult value = 0 }
+ if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+  set_variable = { name = cmmft_ministry_cost_mult value = { value = scope:cmmft_actor.var:cmmft_read_payer_expense_unit subtract = scope:cmmft_actor.var:cmmft_read_payer_expense_full divide = scope:cmmft_actor.var:cmmft_read_rate } }
+ }
+}
+scope:cmmft_target = {
+set_variable = { name = cmmft_ministry_unit_live value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+remove_character_modifier = cmmft_ministry_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+set_variable = { name = cmmft_ministry_receipt value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+ set_variable = { name = cmmft_ministry_receipt value = { value = var:cmmft_ministry_mult_live subtract = var:cmmft_ministry_full_live multiply = { value = var:cmmft_ministry_unit_live subtract = var:cmmft_ministry_full_live } divide = scope:cmmft_actor.var:cmmft_read_rate min = 0 } }
+}
+set_variable = { name = cmmft_ministry_mult value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_ministry_mult value = { value = var:cmmft_ministry_unit_live subtract = var:cmmft_ministry_full_live divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+set_variable = { name = cmmft_ministry_fixed_receipt value = { value = var:cmmft_ministry_reserve_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_ministry_extra_receipt value = { value = var:cmmft_ministry_add_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_ministry_ordinary value = { value = var:cmmft_ministry_receipt subtract = var:cmmft_ministry_fixed_receipt subtract = var:cmmft_ministry_extra_receipt } }
+set_variable = { name = cmmft_ministry_effective_weight value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_ministry_effective_weight value = { value = var:cmmft_ministry_ordinary divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+}
+set_variable = { name = cmmft_read_channel value = 0 }
+set_variable = { name = cmmft_read_phase value = 6 }
+} } }
+
+cmmft_read_6_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 6 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_full value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_salary_full_live value = scope:gold_net }
+}
+set_variable = { name = cmmft_read_rate value = scope:cmmft_payer.treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_read_channel value = 3 }
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_salary_mult_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+
+set_variable = { name = cmmft_read_phase value = 7 }
+} } }
+
+cmmft_read_7_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 7 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_zero value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+scope:cmmft_target = {
+set_variable = { name = cmmft_salary_mult_live value = scope:gold_net }
+}
+scope:cmmft_target = {
+remove_character_modifier = cmmft_salary_mult_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_expected_salary value = var:cmmft_read_rate }
+
+scope:cmmft_target = {
+add_character_modifier = { modifier = cmmft_salary_unit_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_read_phase value = 8 }
+} } }
+
+cmmft_read_8_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 8 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+set_variable = { name = cmmft_read_payer_expense_unit value = { value = scope:cmmft_payer.monthly_character_treasury_income subtract = scope:cmmft_payer.monthly_character_treasury_balance } }
+# Whole-category payer expense is sampled from the native breakdown; this probe is recipient-local.
+scope:cmmft_target = {
+ set_variable = { name = cmmft_salary_cost_mult value = 0 }
+ if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+  set_variable = { name = cmmft_salary_cost_mult value = { value = scope:cmmft_actor.var:cmmft_read_payer_expense_unit subtract = scope:cmmft_actor.var:cmmft_read_payer_expense_full divide = scope:cmmft_actor.var:cmmft_read_rate } }
+ }
+}
+scope:cmmft_target = {
+set_variable = { name = cmmft_salary_unit_live value = scope:gold_net }
+remove_character_modifier = cmmft_salary_unit_modifier
+scriptedtests_recalculate_character_modifier = yes
+set_variable = { name = cmmft_salary_receipt value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 }
+ set_variable = { name = cmmft_salary_receipt value = { value = var:cmmft_salary_mult_live subtract = var:cmmft_salary_full_live multiply = { value = var:cmmft_salary_unit_live subtract = var:cmmft_salary_full_live } divide = scope:cmmft_actor.var:cmmft_read_rate min = 0 } }
+}
+set_variable = { name = cmmft_salary_mult value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_salary_mult value = { value = var:cmmft_salary_unit_live subtract = var:cmmft_salary_full_live divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+set_variable = { name = cmmft_salary_fixed_receipt value = { value = var:cmmft_salary_reserve_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_salary_mult } }
+set_variable = { name = cmmft_salary_extra_receipt value = { value = var:cmmft_salary_add_weight multiply = scope:cmmft_actor.var:cmmft_read_rate multiply = var:cmmft_salary_mult } }
+set_variable = { name = cmmft_salary_ordinary value = { value = var:cmmft_salary_receipt subtract = var:cmmft_salary_fixed_receipt subtract = var:cmmft_salary_extra_receipt } }
+set_variable = { name = cmmft_salary_effective_weight value = 0 }
+if = { limit = { scope:cmmft_actor.var:cmmft_read_rate > 0 } set_variable = { name = cmmft_salary_effective_weight value = { value = var:cmmft_salary_ordinary divide = scope:cmmft_actor.var:cmmft_read_rate } } }
+}
+set_variable = { name = cmmft_read_channel value = 0 }
+set_variable = { name = cmmft_read_phase value = 9 }
+} } }
+
+cmmft_read_9_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 9 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+scope:cmmft_target = {
+set_variable = { name = cmmft_development_live_before value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+add_character_modifier = { modifier = cmmft_unit_development_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_read_phase value = 10 }
+} } }
+
+cmmft_read_10_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 10 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+scope:cmmft_target = {
+set_variable = { name = cmmft_development_mult value = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } subtract = var:cmmft_development_live_before  } }
+remove_character_modifier = cmmft_unit_development_modifier
+add_character_modifier = { modifier = cmmft_unit_development_mult_modifier }
+scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_read_phase value = 11 }
+} } }
+
+cmmft_read_11_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 11 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+scope:cmmft_target = {
+set_variable = { name = cmmft_development_receipt value = { value = var:cmmft_development_live_before subtract = { value = scope:treasury_net add = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } } }
+remove_character_modifier = cmmft_unit_development_mult_modifier
+scriptedtests_recalculate_character_modifier = yes
+set_variable = { name = cmmft_development_base value = 0 }
+if = { limit = { var:cmmft_development_mult > 0 } set_variable = { name = cmmft_development_base value = { value = var:cmmft_development_receipt divide = var:cmmft_development_mult } } }
+set_variable = { name = cmmft_development_custom_receipt value = { value = var:cmmft_development_native multiply = var:cmmft_development_mult } }
+}
+set_variable = { name = cmmft_read_phase value = 12 }
+} } }
+
+cmmft_read_12_gui = { scope = character saved_scopes = { treasury_net gold_net }
+effect = { cmmft_reader_guard_effect = yes
+if = { limit = { has_variable = cmmft_reading var:cmmft_read_phase = 12 exists = var:cmmft_read_target exists = var:cmmft_read_payer }
+save_temporary_scope_as = cmmft_actor
+var:cmmft_read_target = { save_temporary_scope_as = cmmft_target }
+var:cmmft_read_payer = { save_temporary_scope_as = cmmft_payer }
+# Live GUI net includes native transfers absent from raw script income. Add freshly sampled costs; never reuse a same-day expense cache.
+scope:cmmft_target = {
+ set_variable = { name = cmmft_expense_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+ set_variable = { name = cmmft_expense_maa value = monthly_character_men_at_arms_expense_treasury }
+ set_variable = { name = cmmft_expense_other value = { value = var:cmmft_expense_snapshot subtract = var:cmmft_expense_maa } }
+}
+set_variable = { name = cmmft_treasury_net value = scope:treasury_net }
+set_variable = { name = cmmft_treasury_income value = { value = scope:treasury_net add = scope:cmmft_target.var:cmmft_expense_snapshot } }
+set_variable = { name = cmmft_treasury_expense value = scope:cmmft_target.var:cmmft_expense_snapshot }
+set_variable = { name = cmmft_gold_income value = scope:gold_net }
+set_variable = { name = cmmft_gold_net value = scope:gold_net }
+set_variable = { name = cmmft_other_treasury value = { value = var:cmmft_treasury_income subtract = scope:cmmft_target.var:cmmft_development_receipt subtract = scope:cmmft_target.var:cmmft_military_receipt subtract = scope:cmmft_target.var:cmmft_ministry_receipt } }
+remove_variable = cmmft_hud_resets_done
+set_variable = cmmft_hud_refresh_pending
+remove_variable = cmmft_reading
+set_variable = { name = cmmft_metrics_ready value = 2 days = 1 }
+set_variable = { name = cmmft_cached_military_rate value = scope:cmmft_payer.treasury_budget_base_rate_military }
+set_variable = { name = cmmft_cached_military_allocation value = scope:cmmft_payer.cmmft_budget_fraction_military }
+set_variable = { name = cmmft_cached_ministry_rate value = scope:cmmft_payer.treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_cached_ministry_allocation value = scope:cmmft_payer.cmmft_budget_fraction_ministry }
+set_variable = { name = cmmft_cached_salary_rate value = scope:cmmft_payer.treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_cached_salary_allocation value = scope:cmmft_payer.cmmft_budget_fraction_salary }
+set_variable = { name = cmmft_cached_capacity value = scope:cmmft_payer.character_treasury_budget_capacity }
+if = { limit = { has_variable = cmmft_dialog has_variable = cmmft_edit } cmmft_preview_effect = yes }
+cmmft_finish_grant_reconcile_effect = yes
+set_variable = { name = cmmft_read_phase value = 13 }
+} } }
+
+
+cmmft_hud_refresh_gui = { scope = character
+effect = { if = { limit = { has_variable = cmmft_hud_refresh_pending NOT = { has_variable = cmmft_reading } }
+ remove_variable = cmmft_hud_refresh_pending
+ remove_variable = cmmft_hud_resets_done
+ remove_variable = cmmft_hud_refresh_payer
+} }
+}
+
+# Native getter arguments refresh the breakdown model. No game economy effect.
+cmmft_hud_cache_poll_gui = { scope = character saved_scopes = { hud_income hud_expense } effect = { if = { limit = { has_variable = cmmft_hud_refresh_pending NOT = { has_variable = cmmft_reading } } set_variable = cmmft_hud_resets_done } } }

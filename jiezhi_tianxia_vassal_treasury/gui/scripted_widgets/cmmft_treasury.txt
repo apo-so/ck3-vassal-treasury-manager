@@ -1,0 +1,3 @@
+﻿gui/cmmft_treasury.gui = cmmft_vassal_treasury
+gui/cmmft_treasury.gui = cmmft_custom_grant
+gui/cmmft_reader.gui = cmmft_reader

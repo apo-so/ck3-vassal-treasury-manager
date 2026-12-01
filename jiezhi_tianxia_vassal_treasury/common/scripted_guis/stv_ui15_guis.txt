@@ -1,0 +1,53 @@
+﻿
+stv_ui15_select_character_gui = {
+ scope = character saved_scopes = { player }
+ effect = {
+  stv_ui15_choose_character_effect = yes
+  scope:player = {
+   remove_variable = stv_lvm_selected_title
+   if = { limit = { exists = scope:stv_ui15_character.primary_title } set_variable = { name = stv_lvm_selected_title value = scope:stv_ui15_character.primary_title } }
+   remove_variable = stv_lvm_arm_revoke remove_variable = stv_lvm_arm_destroy
+   stv_ui15_sync_title_effect = yes
+  }
+ }
+}
+stv_ui15_select_title_gui = {
+ scope = landed_title saved_scopes = { player }
+ effect = {
+  save_scope_as = stv_ui15_title
+  scope:player = {
+   set_variable = { name = stv_lvm_selected_title value = scope:stv_ui15_title }
+   remove_variable = stv_lvm_selected_character remove_variable = stv_lvm_treasury_selected_character remove_variable = stv_lvm_budget_probe_target
+   remove_variable = stv_lvm_arm_revoke remove_variable = stv_lvm_arm_destroy
+   clear_variable_list = stv_lvm_selected_holder_titles
+   set_variable = { name = stv_lvm_selected_holder_title_count value = 0 }
+  }
+  if = { limit = { exists = holder } holder = { stv_ui15_choose_character_effect = yes } }
+  scope:player = { stv_ui15_sync_title_effect = yes }
+ }
+}
+stv_ui15_type_landed_gui = { scope = landed_title is_shown = { stv_lvm_is_landed_title_trigger = yes } }
+stv_ui15_type_junfu_gui = { scope = landed_title is_shown = { stv_lvm_is_junfu_title_trigger = yes } }
+stv_ui15_type_chaochen_gui = { scope = landed_title is_shown = { stv_lvm_is_chaochen_title_trigger = yes } }
+stv_ui15_type_noble_gui = { scope = landed_title is_shown = { stv_lvm_is_noble_family_title_trigger = yes } }
+stv_ui15_type_adventurer_gui = { scope = landed_title is_shown = { stv_lvm_is_adventurer_title_trigger = yes } }
+stv_ui15_type_nomad_gui = { scope = landed_title is_shown = { stv_lvm_is_nomad_title_trigger = yes } }
+stv_ui15_type_holy_order_gui = { scope = landed_title is_shown = { stv_lvm_is_holy_order_title_trigger = yes } }
+stv_ui15_type_mercenary_gui = { scope = landed_title is_shown = { stv_lvm_is_mercenary_title_trigger = yes } }
+stv_ui15_type_religious_head_gui = { scope = landed_title is_shown = { stv_lvm_is_religious_head_title_trigger = yes } }
+stv_ui15_type_other_gui = { scope = landed_title is_shown = { stv_lvm_is_other_title_trigger = yes } }
+
+# Budget previews use the same payer as the underlying amount calculation.
+stv_florin_development_applies_gui = {
+    scope = character
+    is_shown = { exists = liege liege = { uses_treasury_vassal_development = yes } }
+}
+stv_florin_ministry_applies_gui = {
+    scope = character
+    is_shown = { exists = liege top_liege = { government_has_flag = government_uses_ministry_budget } }
+}
+stv_florin_salary_applies_gui = {
+    scope = character
+    is_shown = { exists = liege top_liege = { government_has_flag = government_uses_salary_budget } }
+}
+stv_ui15_type_company_gui = { scope = landed_title is_shown = { gdp_merchant_company_title_trigger = yes } }

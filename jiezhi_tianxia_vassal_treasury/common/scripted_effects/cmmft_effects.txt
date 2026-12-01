@@ -1,0 +1,735 @@
+﻿cmmft_init_recipient_effect = {
+if = { limit = { NOT = { has_variable = cmmft_development_native } } set_variable = { name = cmmft_development_native value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_development_native_days } } set_variable = { name = cmmft_development_native_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_development_native_weight } } set_variable = { name = cmmft_development_native_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_military_reserve } } set_variable = { name = cmmft_military_reserve value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_military_reserve_days } } set_variable = { name = cmmft_military_reserve_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_military_reserve_weight } } set_variable = { name = cmmft_military_reserve_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_military_add } } set_variable = { name = cmmft_military_add value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_military_add_days } } set_variable = { name = cmmft_military_add_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_military_add_weight } } set_variable = { name = cmmft_military_add_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_reserve } } set_variable = { name = cmmft_ministry_reserve value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_reserve_days } } set_variable = { name = cmmft_ministry_reserve_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_reserve_weight } } set_variable = { name = cmmft_ministry_reserve_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_add } } set_variable = { name = cmmft_ministry_add value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_add_days } } set_variable = { name = cmmft_ministry_add_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_ministry_add_weight } } set_variable = { name = cmmft_ministry_add_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_reserve } } set_variable = { name = cmmft_salary_reserve value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_reserve_days } } set_variable = { name = cmmft_salary_reserve_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_reserve_weight } } set_variable = { name = cmmft_salary_reserve_weight value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_add } } set_variable = { name = cmmft_salary_add value = 0 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_add_days } } set_variable = { name = cmmft_salary_add_days value = -1 } }
+if = { limit = { NOT = { has_variable = cmmft_salary_add_weight } } set_variable = { name = cmmft_salary_add_weight value = 0 } }
+}
+
+cmmft_scopes_effect = {
+save_temporary_scope_as = cmmft_actor
+var:cmmft_target = {
+ save_temporary_scope_as = cmmft_target
+ if = { limit = { exists = var:cmmft_cache_payer_title.holder any_held_title = { var:cmmft_record_payer_title = scope:cmmft_target.var:cmmft_cache_payer_title } }
+  var:cmmft_cache_payer_title.holder = { save_temporary_scope_as = cmmft_payer }
+ }
+ else_if = { limit = { exists = primary_title.var:cmmft_record_payer_title.holder }
+  primary_title.var:cmmft_record_payer_title.holder = { save_temporary_scope_as = cmmft_payer }
+ }
+ else = { top_liege = { save_temporary_scope_as = cmmft_payer } }
+}
+set_variable = { name = cmmft_payer value = scope:cmmft_payer }
+}
+
+cmmft_measure_military_effect = {
+set_variable = { name = cmmft_military_measure_rate value = treasury_budget_base_rate_military }
+set_variable = { name = cmmft_military_expense_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_military = { value = var:cmmft_military_measure_rate add = 1 }
+set_variable = { name = cmmft_military_expense_plus value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_military = var:cmmft_military_measure_rate
+set_variable = { name = cmmft_military_weight value = { value = var:cmmft_military_expense_plus subtract = var:cmmft_military_expense_before } }
+}
+
+cmmft_rebalance_military_effect = {
+save_temporary_scope_as = cmmft_payer
+# Enacted capacity/allocation is authoritative; a temporary reader rate is never a new budget.
+set_variable = { name = cmmft_military_base value = { value = character_treasury_budget_capacity multiply = cmmft_budget_fraction_military } }
+set_variable = { name = cmmft_military_enacted_capacity value = character_treasury_budget_capacity }
+set_variable = { name = cmmft_military_allocation value = cmmft_budget_fraction_military }
+set_variable = { name = cmmft_military_fixed value = 0 }
+set_variable = { name = cmmft_military_self value = 0 }
+set_variable = { name = cmmft_military_extra value = 0 }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ remove_character_modifier = cmmft_military_reserve_modifier
+ remove_character_modifier = cmmft_military_add_modifier
+ scriptedtests_recalculate_character_modifier = yes
+ scope:cmmft_payer = {
+  change_variable = { name = cmmft_military_fixed add = prev.var:cmmft_military_reserve }
+  change_variable = { name = cmmft_military_extra add = prev.var:cmmft_military_add }
+ }
+ if = { limit = { this = scope:cmmft_payer } set_variable = { name = cmmft_military_self value = var:cmmft_military_reserve } }
+}
+set_variable = { name = cmmft_military_pool value = { value = var:cmmft_military_base subtract = var:cmmft_military_fixed min = 0 } }
+if = { limit = { has_variable = cmmft_preserve_budget_rate }
+ set_variable = { name = cmmft_military_applied_rate value = treasury_budget_base_rate_military }
+ set_variable = { name = cmmft_military_ready value = 1 }
+}
+else = {
+cmmft_measure_military_effect = yes
+set_variable = { name = cmmft_military_pool value = { value = var:cmmft_military_base subtract = var:cmmft_military_fixed min = 0 } }
+# Keep fixed/extra grants when a later native budget is exhausted. A small positive rate
+# is necessary for the engine's native weighted transfers; no new gameplay restriction.
+set_variable = { name = cmmft_military_applied_rate value = 0 }
+if = { limit = { OR = { var:cmmft_military_fixed > 0 var:cmmft_military_extra > 0 } }
+set_variable = { name = cmmft_military_applied_rate value = 0.00001 }
+}
+if = { limit = { var:cmmft_military_weight > 0 var:cmmft_military_pool > 0 }
+ set_variable = { name = cmmft_military_applied_rate value = { value = var:cmmft_military_pool divide = var:cmmft_military_weight min = 0.00001 } }
+}
+set_treasury_budget_base_rate_military = var:cmmft_military_applied_rate
+set_variable = { name = cmmft_military_ready value = 1 }
+set_variable = { name = cmmft_military_ordinary_expense value = { value = var:cmmft_military_applied_rate multiply = var:cmmft_military_weight } }
+}
+set_variable = { name = cmmft_military_cost_ordinary_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ set_variable = { name = cmmft_military_reserve_weight value = 0 }
+ set_variable = { name = cmmft_military_add_weight value = 0 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_military_applied_rate > 0 }
+ set_variable = { name = cmmft_military_reserve_weight value = { value = var:cmmft_military_reserve divide = scope:cmmft_payer.var:cmmft_military_applied_rate } }
+ set_variable = { name = cmmft_military_add_weight value = { value = var:cmmft_military_add divide = scope:cmmft_payer.var:cmmft_military_applied_rate } }
+ }
+ if = { limit = { var:cmmft_military_reserve > 0 } add_character_modifier = { modifier = cmmft_military_reserve_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_military_cost_fixed_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_variable = { name = cmmft_military_fixed_cost value = { value = var:cmmft_military_cost_fixed_snapshot subtract = var:cmmft_military_cost_ordinary_snapshot } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ if = { limit = { var:cmmft_military_add > 0 } add_character_modifier = { modifier = cmmft_military_add_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_military_extra_cost value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance subtract = var:cmmft_military_cost_fixed_snapshot } }
+set_variable = { name = cmmft_military_actual_expense value = { value = var:cmmft_military_ordinary_expense add = var:cmmft_military_fixed_cost add = var:cmmft_military_extra_cost } }
+}
+
+cmmft_measure_ministry_effect = {
+set_variable = { name = cmmft_ministry_measure_rate value = treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_ministry_expense_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_ministries = { value = var:cmmft_ministry_measure_rate add = 1 }
+set_variable = { name = cmmft_ministry_expense_plus value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_ministries = var:cmmft_ministry_measure_rate
+set_variable = { name = cmmft_ministry_weight value = { value = var:cmmft_ministry_expense_plus subtract = var:cmmft_ministry_expense_before } }
+}
+
+cmmft_rebalance_ministry_effect = {
+save_temporary_scope_as = cmmft_payer
+# Enacted capacity/allocation is authoritative; a temporary reader rate is never a new budget.
+set_variable = { name = cmmft_ministry_base value = { value = character_treasury_budget_capacity multiply = cmmft_budget_fraction_ministry } }
+set_variable = { name = cmmft_ministry_enacted_capacity value = character_treasury_budget_capacity }
+set_variable = { name = cmmft_ministry_allocation value = cmmft_budget_fraction_ministry }
+set_variable = { name = cmmft_ministry_fixed value = 0 }
+set_variable = { name = cmmft_ministry_self value = 0 }
+set_variable = { name = cmmft_ministry_extra value = 0 }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ remove_character_modifier = cmmft_ministry_reserve_modifier
+ remove_character_modifier = cmmft_ministry_add_modifier
+ scriptedtests_recalculate_character_modifier = yes
+ scope:cmmft_payer = {
+  change_variable = { name = cmmft_ministry_fixed add = prev.var:cmmft_ministry_reserve }
+  change_variable = { name = cmmft_ministry_extra add = prev.var:cmmft_ministry_add }
+ }
+ if = { limit = { this = scope:cmmft_payer } set_variable = { name = cmmft_ministry_self value = var:cmmft_ministry_reserve } }
+}
+set_variable = { name = cmmft_ministry_pool value = { value = var:cmmft_ministry_base subtract = var:cmmft_ministry_fixed min = 0 } }
+if = { limit = { has_variable = cmmft_preserve_budget_rate }
+ set_variable = { name = cmmft_ministry_applied_rate value = treasury_budget_base_rate_ministries }
+ set_variable = { name = cmmft_ministry_ready value = 1 }
+}
+else = {
+cmmft_measure_ministry_effect = yes
+set_variable = { name = cmmft_ministry_pool value = { value = var:cmmft_ministry_base subtract = var:cmmft_ministry_fixed min = 0 } }
+# Keep fixed/extra grants when a later native budget is exhausted. A small positive rate
+# is necessary for the engine's native weighted transfers; no new gameplay restriction.
+set_variable = { name = cmmft_ministry_applied_rate value = 0 }
+if = { limit = { OR = { var:cmmft_ministry_fixed > 0 var:cmmft_ministry_extra > 0 } }
+set_variable = { name = cmmft_ministry_applied_rate value = 0.00001 }
+}
+if = { limit = { var:cmmft_ministry_weight > 0 var:cmmft_ministry_pool > 0 }
+ set_variable = { name = cmmft_ministry_applied_rate value = { value = var:cmmft_ministry_pool divide = var:cmmft_ministry_weight min = 0.00001 } }
+}
+set_treasury_budget_base_rate_ministries = var:cmmft_ministry_applied_rate
+set_variable = { name = cmmft_ministry_ready value = 1 }
+set_variable = { name = cmmft_ministry_ordinary_expense value = { value = var:cmmft_ministry_applied_rate multiply = var:cmmft_ministry_weight } }
+}
+set_variable = { name = cmmft_ministry_cost_ordinary_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ set_variable = { name = cmmft_ministry_reserve_weight value = 0 }
+ set_variable = { name = cmmft_ministry_add_weight value = 0 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_ministry_applied_rate > 0 }
+ set_variable = { name = cmmft_ministry_reserve_weight value = { value = var:cmmft_ministry_reserve divide = scope:cmmft_payer.var:cmmft_ministry_applied_rate } }
+ set_variable = { name = cmmft_ministry_add_weight value = { value = var:cmmft_ministry_add divide = scope:cmmft_payer.var:cmmft_ministry_applied_rate } }
+ }
+ if = { limit = { var:cmmft_ministry_reserve > 0 } add_character_modifier = { modifier = cmmft_ministry_reserve_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_ministry_cost_fixed_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_variable = { name = cmmft_ministry_fixed_cost value = { value = var:cmmft_ministry_cost_fixed_snapshot subtract = var:cmmft_ministry_cost_ordinary_snapshot } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ if = { limit = { var:cmmft_ministry_add > 0 } add_character_modifier = { modifier = cmmft_ministry_add_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_ministry_extra_cost value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance subtract = var:cmmft_ministry_cost_fixed_snapshot } }
+set_variable = { name = cmmft_ministry_actual_expense value = { value = var:cmmft_ministry_ordinary_expense add = var:cmmft_ministry_fixed_cost add = var:cmmft_ministry_extra_cost } }
+}
+
+cmmft_measure_salary_effect = {
+set_variable = { name = cmmft_salary_measure_rate value = treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_salary_expense_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_salaries = { value = var:cmmft_salary_measure_rate add = 1 }
+set_variable = { name = cmmft_salary_expense_plus value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_treasury_budget_base_rate_salaries = var:cmmft_salary_measure_rate
+set_variable = { name = cmmft_salary_weight value = { value = var:cmmft_salary_expense_plus subtract = var:cmmft_salary_expense_before } }
+}
+
+cmmft_rebalance_salary_effect = {
+save_temporary_scope_as = cmmft_payer
+# Enacted capacity/allocation is authoritative; a temporary reader rate is never a new budget.
+set_variable = { name = cmmft_salary_base value = { value = character_treasury_budget_capacity multiply = cmmft_budget_fraction_salary } }
+set_variable = { name = cmmft_salary_enacted_capacity value = character_treasury_budget_capacity }
+set_variable = { name = cmmft_salary_allocation value = cmmft_budget_fraction_salary }
+set_variable = { name = cmmft_salary_fixed value = 0 }
+set_variable = { name = cmmft_salary_self value = 0 }
+set_variable = { name = cmmft_salary_extra value = 0 }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ remove_character_modifier = cmmft_salary_reserve_modifier
+ remove_character_modifier = cmmft_salary_add_modifier
+ scriptedtests_recalculate_character_modifier = yes
+ scope:cmmft_payer = {
+  change_variable = { name = cmmft_salary_fixed add = prev.var:cmmft_salary_reserve }
+  change_variable = { name = cmmft_salary_extra add = prev.var:cmmft_salary_add }
+ }
+ if = { limit = { this = scope:cmmft_payer } set_variable = { name = cmmft_salary_self value = var:cmmft_salary_reserve } }
+}
+set_variable = { name = cmmft_salary_pool value = { value = var:cmmft_salary_base subtract = var:cmmft_salary_fixed min = 0 } }
+if = { limit = { has_variable = cmmft_preserve_budget_rate }
+ set_variable = { name = cmmft_salary_applied_rate value = treasury_budget_base_rate_salaries }
+ set_variable = { name = cmmft_salary_ready value = 1 }
+}
+else = {
+cmmft_measure_salary_effect = yes
+set_variable = { name = cmmft_salary_pool value = { value = var:cmmft_salary_base subtract = var:cmmft_salary_fixed min = 0 } }
+# Keep fixed/extra grants when a later native budget is exhausted. A small positive rate
+# is necessary for the engine's native weighted transfers; no new gameplay restriction.
+set_variable = { name = cmmft_salary_applied_rate value = 0 }
+if = { limit = { OR = { var:cmmft_salary_fixed > 0 var:cmmft_salary_extra > 0 } }
+set_variable = { name = cmmft_salary_applied_rate value = 0.00001 }
+}
+if = { limit = { var:cmmft_salary_weight > 0 var:cmmft_salary_pool > 0 }
+ set_variable = { name = cmmft_salary_applied_rate value = { value = var:cmmft_salary_pool divide = var:cmmft_salary_weight min = 0.00001 } }
+}
+set_treasury_budget_base_rate_salaries = var:cmmft_salary_applied_rate
+set_variable = { name = cmmft_salary_ready value = 1 }
+set_variable = { name = cmmft_salary_ordinary_expense value = { value = var:cmmft_salary_applied_rate multiply = var:cmmft_salary_weight } }
+}
+set_variable = { name = cmmft_salary_cost_ordinary_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ set_variable = { name = cmmft_salary_reserve_weight value = 0 }
+ set_variable = { name = cmmft_salary_add_weight value = 0 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_salary_applied_rate > 0 }
+ set_variable = { name = cmmft_salary_reserve_weight value = { value = var:cmmft_salary_reserve divide = scope:cmmft_payer.var:cmmft_salary_applied_rate } }
+ set_variable = { name = cmmft_salary_add_weight value = { value = var:cmmft_salary_add divide = scope:cmmft_payer.var:cmmft_salary_applied_rate } }
+ }
+ if = { limit = { var:cmmft_salary_reserve > 0 } add_character_modifier = { modifier = cmmft_salary_reserve_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_salary_cost_fixed_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+set_variable = { name = cmmft_salary_fixed_cost value = { value = var:cmmft_salary_cost_fixed_snapshot subtract = var:cmmft_salary_cost_ordinary_snapshot } }
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_payer }
+ if = { limit = { var:cmmft_salary_add > 0 } add_character_modifier = { modifier = cmmft_salary_add_modifier } }
+ scriptedtests_recalculate_character_modifier = yes
+}
+set_variable = { name = cmmft_salary_extra_cost value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance subtract = var:cmmft_salary_cost_fixed_snapshot } }
+set_variable = { name = cmmft_salary_actual_expense value = { value = var:cmmft_salary_ordinary_expense add = var:cmmft_salary_fixed_cost add = var:cmmft_salary_extra_cost } }
+}
+
+cmmft_apply_development_effect = {
+remove_character_modifier = cmmft_development_native_modifier
+if = { limit = { var:cmmft_development_native > 0 NOT = { var:cmmft_payment_suspended = 1 } }
+ add_character_modifier = { modifier = cmmft_development_native_modifier }
+}
+
+scriptedtests_recalculate_character_modifier = yes
+}
+
+cmmft_view_effect = {
+cmmft_scopes_effect = yes
+scope:cmmft_target = {
+cmmft_init_recipient_effect = yes
+}
+scope:cmmft_payer = {
+cmmft_init_recipient_effect = yes
+cmmft_maybe_sync_effect = yes
+}
+scope:cmmft_target = {
+# Resample current native expenses; a same-day grant can change costs.
+set_variable = { name = cmmft_expense_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+scope:cmmft_target = {
+set_variable = { name = cmmft_gold_expense_snapshot value = monthly_character_expenses }
+set_variable = { name = cmmft_expense_maa value = monthly_character_men_at_arms_expense_treasury }
+set_variable = { name = cmmft_expense_other value = { value = var:cmmft_expense_snapshot subtract = var:cmmft_expense_maa } }
+}
+set_variable = { name = cmmft_treasury_expense value = scope:cmmft_target.var:cmmft_expense_snapshot }
+scope:cmmft_payer = {
+set_variable = { name = cmmft_development_expense value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_variable_income } }
+}
+}
+
+cmmft_refresh_effect = {
+cmmft_scopes_effect = yes
+
+scope:cmmft_target = {
+cmmft_init_recipient_effect = yes
+}
+scope:cmmft_payer = {
+cmmft_init_recipient_effect = yes
+cmmft_budget_sync_effect = yes
+}
+scope:cmmft_target = {
+# Resample current native expenses; a same-day grant can change costs.
+set_variable = { name = cmmft_expense_snapshot value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+scope:cmmft_target = {
+set_variable = { name = cmmft_gold_expense_snapshot value = monthly_character_expenses }
+set_variable = { name = cmmft_expense_maa value = monthly_character_men_at_arms_expense_treasury }
+set_variable = { name = cmmft_expense_other value = { value = var:cmmft_expense_snapshot subtract = var:cmmft_expense_maa } }
+}
+set_variable = { name = cmmft_treasury_expense value = scope:cmmft_target.var:cmmft_expense_snapshot }
+scope:cmmft_payer = {
+set_variable = { name = cmmft_development_expense value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_variable_income } }
+}
+}
+
+cmmft_open_effect = {
+cmmft_reader_cleanup_effect = yes
+cmmft_view_effect = yes
+remove_variable = cmmft_metrics_ready
+remove_variable = cmmft_entered
+remove_variable = cmmft_draft_target
+remove_variable = cmmft_edit
+set_variable = { name = cmmft_valid value = 0 }
+set_variable = { name = cmmft_selected value = 1 }
+set_variable = cmmft_window
+remove_variable = cmmft_dialog
+# Explicit entry, not a window _show or return from cancel.
+cmmft_request_reader_effect = yes
+}
+
+cmmft_preview_effect = {
+set_variable = { name = cmmft_input value = { value = var:cmmft_digits divide = var:cmmft_divisor } }
+set_variable = { name = cmmft_valid value = 0 }
+if = { limit = { var:cmmft_edit = 1 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_development_native }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_development_native_days }
+set_variable = { name = cmmft_change value = { value = var:cmmft_input subtract = var:cmmft_current multiply = scope:cmmft_target.var:cmmft_development_mult } }
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_development_expense }
+set_variable = { name = cmmft_preview_payer_after value = { value = var:cmmft_preview_payer_before add = var:cmmft_change } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_development_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_receipt_before add = var:cmmft_change } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_treasury_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before add = var:cmmft_change } }
+set_variable = { name = cmmft_valid value = 1 }
+set_variable = { name = cmmft_preview_all_fixed_before value = 0 }
+set_variable = { name = cmmft_preview_all_fixed_after value = 0 }
+set_variable = { name = cmmft_preview_pool_before value = 0 }
+set_variable = { name = cmmft_preview_pool_after value = 0 }
+set_variable = { name = cmmft_preview_all_add_before value = 0 }
+set_variable = { name = cmmft_preview_all_add_after value = 0 }
+set_variable = { name = cmmft_preview_ordinary_before value = 0 }
+set_variable = { name = cmmft_preview_ordinary_after value = 0 }
+set_variable = { name = cmmft_preview_reserve_before value = 0 }
+set_variable = { name = cmmft_preview_reserve_after value = 0 }
+set_variable = { name = cmmft_preview_add_before value = 0 }
+set_variable = { name = cmmft_preview_add_after value = 0 }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 2 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_military_reserve }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_military_reserve_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_military_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_military_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_military_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_military_add }
+set_variable = { name = cmmft_preview_all_fixed_after value = { value = var:cmmft_preview_all_fixed_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_fixed value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_military_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_military_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_military }
+set_variable = { name = cmmft_valid value = 1 }
+if = { limit = { NOT = { var:cmmft_input = var:cmmft_current } }
+ set_variable = { name = cmmft_preview_rate value = 0.00001 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_military_weight > 0 var:cmmft_preview_pool_after > 0 }
+  set_variable = { name = cmmft_preview_rate value = { value = var:cmmft_preview_pool_after divide = scope:cmmft_payer.var:cmmft_military_weight min = 0.00001 } }
+ }
+}
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_military_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ add = { value = var:cmmft_preview_rate subtract = scope:cmmft_payer.treasury_budget_base_rate_military multiply = scope:cmmft_payer.var:cmmft_military_weight }
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_military_reserve multiply = scope:cmmft_target.var:cmmft_military_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_military_add multiply = scope:cmmft_target.var:cmmft_military_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_military_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_military_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_military_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_military_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_military_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_military_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_military_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_treasury_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 3 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_military_add }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_military_add_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_military_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_military_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_military_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_military_add }
+set_variable = { name = cmmft_preview_all_add_after value = { value = var:cmmft_preview_all_add_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_extra value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_military_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_military_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_military }
+set_variable = { name = cmmft_valid value = 1 }
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_military_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ # Additional grants leave ordinary distribution at its current rate.
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_military_reserve multiply = scope:cmmft_target.var:cmmft_military_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_military_add multiply = scope:cmmft_target.var:cmmft_military_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_military_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_military_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_military_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_military_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_military_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_military_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_military_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_treasury_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 4 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_ministry_reserve }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_ministry_reserve_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_ministry_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_ministry_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_ministry_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_ministry_add }
+set_variable = { name = cmmft_preview_all_fixed_after value = { value = var:cmmft_preview_all_fixed_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_fixed value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_ministry_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_ministry_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_valid value = 1 }
+if = { limit = { NOT = { var:cmmft_input = var:cmmft_current } }
+ set_variable = { name = cmmft_preview_rate value = 0.00001 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_ministry_weight > 0 var:cmmft_preview_pool_after > 0 }
+  set_variable = { name = cmmft_preview_rate value = { value = var:cmmft_preview_pool_after divide = scope:cmmft_payer.var:cmmft_ministry_weight min = 0.00001 } }
+ }
+}
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_ministry_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ add = { value = var:cmmft_preview_rate subtract = scope:cmmft_payer.treasury_budget_base_rate_ministries multiply = scope:cmmft_payer.var:cmmft_ministry_weight }
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_ministry_reserve multiply = scope:cmmft_target.var:cmmft_ministry_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_ministry_add multiply = scope:cmmft_target.var:cmmft_ministry_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_ministry_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_ministry_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_ministry_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_ministry_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_ministry_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_treasury_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 5 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_ministry_add }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_ministry_add_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_ministry_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_ministry_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_ministry_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_ministry_add }
+set_variable = { name = cmmft_preview_all_add_after value = { value = var:cmmft_preview_all_add_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_extra value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_ministry_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_ministry_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_valid value = 1 }
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_ministry_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ # Additional grants leave ordinary distribution at its current rate.
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_ministry_reserve multiply = scope:cmmft_target.var:cmmft_ministry_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_ministry_add multiply = scope:cmmft_target.var:cmmft_ministry_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_ministry_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_ministry_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_ministry_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_ministry_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_ministry_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_ministry_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_treasury_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 6 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_salary_reserve }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_salary_reserve_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_salary_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_salary_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_salary_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_salary_add }
+set_variable = { name = cmmft_preview_all_fixed_after value = { value = var:cmmft_preview_all_fixed_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_fixed value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_salary_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_salary_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_valid value = 1 }
+if = { limit = { NOT = { var:cmmft_input = var:cmmft_current } }
+ set_variable = { name = cmmft_preview_rate value = 0.00001 }
+ if = { limit = { scope:cmmft_payer.var:cmmft_salary_weight > 0 var:cmmft_preview_pool_after > 0 }
+  set_variable = { name = cmmft_preview_rate value = { value = var:cmmft_preview_pool_after divide = scope:cmmft_payer.var:cmmft_salary_weight min = 0.00001 } }
+ }
+}
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_salary_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ add = { value = var:cmmft_preview_rate subtract = scope:cmmft_payer.treasury_budget_base_rate_salaries multiply = scope:cmmft_payer.var:cmmft_salary_weight }
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_salary_reserve multiply = scope:cmmft_target.var:cmmft_salary_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_salary_add multiply = scope:cmmft_target.var:cmmft_salary_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_salary_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_salary_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_salary_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_salary_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_salary_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_salary_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_salary_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_gold_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { var:cmmft_edit = 7 }
+set_variable = { name = cmmft_current value = scope:cmmft_target.var:cmmft_salary_add }
+set_variable = { name = cmmft_current_days value = scope:cmmft_target.var:cmmft_salary_add_days }
+set_variable = { name = cmmft_preview_all_fixed_before value = scope:cmmft_payer.var:cmmft_salary_fixed }
+set_variable = { name = cmmft_preview_all_add_before value = scope:cmmft_payer.var:cmmft_salary_extra }
+set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+set_variable = { name = cmmft_draft_fixed value = scope:cmmft_target.var:cmmft_salary_reserve }
+set_variable = { name = cmmft_draft_extra value = scope:cmmft_target.var:cmmft_salary_add }
+set_variable = { name = cmmft_preview_all_add_after value = { value = var:cmmft_preview_all_add_before subtract = var:cmmft_current add = var:cmmft_input } }
+set_variable = { name = cmmft_draft_extra value = var:cmmft_input }
+set_variable = { name = cmmft_preview_pool_before value = { value = scope:cmmft_payer.var:cmmft_salary_base subtract = var:cmmft_preview_all_fixed_before min = 0 } }
+set_variable = { name = cmmft_preview_pool_after value = { value = scope:cmmft_payer.var:cmmft_salary_base subtract = var:cmmft_preview_all_fixed_after min = 0 } }
+set_variable = { name = cmmft_preview_rate value = scope:cmmft_payer.treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_valid value = 1 }
+set_variable = { name = cmmft_preview_payer_before value = scope:cmmft_payer.var:cmmft_salary_actual_expense }
+set_variable = { name = cmmft_preview_payer_after value = {
+ value = var:cmmft_preview_payer_before
+ # Additional grants leave ordinary distribution at its current rate.
+ add = { value = var:cmmft_draft_fixed subtract = scope:cmmft_target.var:cmmft_salary_reserve multiply = scope:cmmft_target.var:cmmft_salary_cost_mult }
+ add = { value = var:cmmft_draft_extra subtract = scope:cmmft_target.var:cmmft_salary_add multiply = scope:cmmft_target.var:cmmft_salary_cost_mult }
+} }
+set_variable = { name = cmmft_preview_ordinary_before value = scope:cmmft_target.var:cmmft_salary_ordinary }
+set_variable = { name = cmmft_preview_ordinary_after value = { value = var:cmmft_preview_rate multiply = scope:cmmft_target.var:cmmft_salary_effective_weight } }
+set_variable = { name = cmmft_preview_reserve_before value = scope:cmmft_target.var:cmmft_salary_fixed_receipt }
+set_variable = { name = cmmft_preview_reserve_after value = { value = var:cmmft_draft_fixed multiply = scope:cmmft_target.var:cmmft_salary_mult } }
+set_variable = { name = cmmft_preview_add_before value = scope:cmmft_target.var:cmmft_salary_extra_receipt }
+set_variable = { name = cmmft_preview_add_after value = { value = var:cmmft_draft_extra multiply = scope:cmmft_target.var:cmmft_salary_mult } }
+set_variable = { name = cmmft_preview_receipt_before value = scope:cmmft_target.var:cmmft_salary_receipt }
+set_variable = { name = cmmft_preview_receipt_after value = { value = var:cmmft_preview_ordinary_after add = var:cmmft_preview_reserve_after add = var:cmmft_preview_add_after } }
+set_variable = { name = cmmft_preview_account_before value = var:cmmft_gold_income }
+set_variable = { name = cmmft_preview_account_after value = { value = var:cmmft_preview_account_before subtract = var:cmmft_preview_receipt_before add = var:cmmft_preview_receipt_after } }
+set_variable = { name = cmmft_preview_payer_delta value = { value = var:cmmft_preview_payer_after subtract = var:cmmft_preview_payer_before } }
+set_variable = { name = cmmft_preview_all_fixed_delta value = { value = var:cmmft_preview_all_fixed_after subtract = var:cmmft_preview_all_fixed_before } }
+set_variable = { name = cmmft_preview_pool_delta value = { value = var:cmmft_preview_pool_after subtract = var:cmmft_preview_pool_before } }
+set_variable = { name = cmmft_preview_all_add_delta value = { value = var:cmmft_preview_all_add_after subtract = var:cmmft_preview_all_add_before } }
+set_variable = { name = cmmft_preview_ordinary_delta value = { value = var:cmmft_preview_ordinary_after subtract = var:cmmft_preview_ordinary_before } }
+set_variable = { name = cmmft_preview_reserve_delta value = { value = var:cmmft_preview_reserve_after subtract = var:cmmft_preview_reserve_before } }
+set_variable = { name = cmmft_preview_add_delta value = { value = var:cmmft_preview_add_after subtract = var:cmmft_preview_add_before } }
+set_variable = { name = cmmft_preview_receipt_delta value = { value = var:cmmft_preview_receipt_after subtract = var:cmmft_preview_receipt_before } }
+set_variable = { name = cmmft_preview_account_delta value = { value = var:cmmft_preview_account_after subtract = var:cmmft_preview_account_before } }
+}
+if = { limit = { NOT = { has_variable = cmmft_entered } } set_variable = { name = cmmft_valid value = 0 } }
+if = { limit = { OR = { var:cmmft_edit = 2 var:cmmft_edit = 3 } }
+set_variable = { name = cmmft_preview_budget value = scope:cmmft_payer.var:cmmft_military_base }
+set_variable = { name = cmmft_preview_self value = scope:cmmft_payer.var:cmmft_military_self }
+}
+if = { limit = { OR = { var:cmmft_edit = 4 var:cmmft_edit = 5 } }
+set_variable = { name = cmmft_preview_budget value = scope:cmmft_payer.var:cmmft_ministry_base }
+set_variable = { name = cmmft_preview_self value = scope:cmmft_payer.var:cmmft_ministry_self }
+}
+if = { limit = { OR = { var:cmmft_edit = 6 var:cmmft_edit = 7 } }
+set_variable = { name = cmmft_preview_budget value = scope:cmmft_payer.var:cmmft_salary_base }
+set_variable = { name = cmmft_preview_self value = scope:cmmft_payer.var:cmmft_salary_self }
+}
+# Suspended contracts can be edited without creating payments outside the original realm.
+if = { limit = { scope:cmmft_target.var:cmmft_payment_suspended = 1 }
+ set_variable = { name = cmmft_valid value = 1 }
+ set_variable = { name = cmmft_preview_payer_after value = var:cmmft_preview_payer_before }
+ set_variable = { name = cmmft_preview_payer_delta value = 0 }
+ set_variable = { name = cmmft_preview_ordinary_after value = var:cmmft_preview_ordinary_before }
+ set_variable = { name = cmmft_preview_ordinary_delta value = 0 }
+ set_variable = { name = cmmft_preview_reserve_after value = var:cmmft_preview_reserve_before }
+ set_variable = { name = cmmft_preview_reserve_delta value = 0 }
+ set_variable = { name = cmmft_preview_add_after value = var:cmmft_preview_add_before }
+ set_variable = { name = cmmft_preview_add_delta value = 0 }
+ set_variable = { name = cmmft_preview_receipt_after value = var:cmmft_preview_receipt_before }
+ set_variable = { name = cmmft_preview_receipt_delta value = 0 }
+ set_variable = { name = cmmft_preview_account_after value = var:cmmft_preview_account_before }
+ set_variable = { name = cmmft_preview_account_delta value = 0 }
+ set_variable = { name = cmmft_preview_all_fixed_after value = var:cmmft_preview_all_fixed_before }
+ set_variable = { name = cmmft_preview_all_fixed_delta value = 0 }
+ set_variable = { name = cmmft_preview_pool_after value = var:cmmft_preview_pool_before }
+ set_variable = { name = cmmft_preview_pool_delta value = 0 }
+ set_variable = { name = cmmft_preview_all_add_after value = var:cmmft_preview_all_add_before }
+ set_variable = { name = cmmft_preview_all_add_delta value = 0 }
+}
+}
+
+cmmft_daily_effect = { cmmft_maybe_sync_effect = yes }
+
+cmmft_reader_cleanup_effect = {
+if = { limit = { has_variable = cmmft_reading }
+if = { limit = { exists = var:cmmft_read_target }
+ var:cmmft_read_target = {
+  remove_character_modifier = cmmft_military_mult_unit_modifier
+remove_character_modifier = cmmft_ministry_mult_unit_modifier
+remove_character_modifier = cmmft_salary_mult_unit_modifier
+remove_character_modifier = cmmft_military_unit_modifier
+  remove_character_modifier = cmmft_ministry_unit_modifier
+  remove_character_modifier = cmmft_salary_unit_modifier
+  remove_character_modifier = cmmft_unit_development_modifier
+  remove_character_modifier = cmmft_unit_development_mult_modifier
+  scriptedtests_recalculate_character_modifier = yes
+ }
+}
+if = { limit = { NOT = { has_variable = cmmft_read_no_rate_write } exists = var:cmmft_read_payer has_variable = cmmft_read_channel }
+ save_temporary_scope_as = cmmft_read_actor
+ var:cmmft_read_payer = {
+if = { limit = { scope:cmmft_read_actor.var:cmmft_read_channel = 1 scope:cmmft_read_actor.var:cmmft_read_phase = 1 treasury_budget_base_rate_military = 0 character_treasury_budget_capacity = scope:cmmft_read_actor.var:cmmft_read_capacity cmmft_budget_fraction_military = scope:cmmft_read_actor.var:cmmft_read_allocation_military } set_treasury_budget_base_rate_military = scope:cmmft_read_actor.var:cmmft_read_rate }
+if = { limit = { scope:cmmft_read_actor.var:cmmft_read_channel = 2 scope:cmmft_read_actor.var:cmmft_read_phase = 4 treasury_budget_base_rate_ministries = 0 character_treasury_budget_capacity = scope:cmmft_read_actor.var:cmmft_read_capacity cmmft_budget_fraction_ministry = scope:cmmft_read_actor.var:cmmft_read_allocation_ministry } set_treasury_budget_base_rate_ministries = scope:cmmft_read_actor.var:cmmft_read_rate }
+if = { limit = { scope:cmmft_read_actor.var:cmmft_read_channel = 3 scope:cmmft_read_actor.var:cmmft_read_phase = 7 treasury_budget_base_rate_salaries = 0 character_treasury_budget_capacity = scope:cmmft_read_actor.var:cmmft_read_capacity cmmft_budget_fraction_salary = scope:cmmft_read_actor.var:cmmft_read_allocation_salary } set_treasury_budget_base_rate_salaries = scope:cmmft_read_actor.var:cmmft_read_rate }
+} }
+
+remove_variable = cmmft_hud_resets_done
+set_variable = cmmft_hud_refresh_pending
+
+remove_variable = cmmft_metrics_ready
+}
+remove_variable = cmmft_read_no_rate_write
+remove_variable = cmmft_reading
+remove_variable = cmmft_read_channel
+remove_variable = cmmft_read_phase
+set_variable = { name = cmmft_valid value = 0 }
+}
+
+cmmft_request_reader_effect = {
+cmmft_reader_cleanup_effect = yes
+set_variable = cmmft_read_no_rate_write
+set_variable = { name = cmmft_read_target value = var:cmmft_target }
+set_variable = { name = cmmft_read_payer value = var:cmmft_payer }
+set_variable = { name = cmmft_read_capacity value = scope:cmmft_payer.character_treasury_budget_capacity }
+set_variable = { name = cmmft_expected_military value = scope:cmmft_payer.treasury_budget_base_rate_military }
+set_variable = { name = cmmft_read_allocation_military value = scope:cmmft_payer.cmmft_budget_fraction_military }
+set_variable = { name = cmmft_expected_ministry value = scope:cmmft_payer.treasury_budget_base_rate_ministries }
+set_variable = { name = cmmft_read_allocation_ministry value = scope:cmmft_payer.cmmft_budget_fraction_ministry }
+set_variable = { name = cmmft_expected_salary value = scope:cmmft_payer.treasury_budget_base_rate_salaries }
+set_variable = { name = cmmft_read_allocation_salary value = scope:cmmft_payer.cmmft_budget_fraction_salary }
+set_variable = { name = cmmft_read_phase value = 0 }
+set_variable = cmmft_reading
+set_variable = { name = cmmft_valid value = 0 }
+remove_variable = cmmft_metrics_ready
+}
+cmmft_check_metrics_effect = {
+if = { limit = { has_variable = cmmft_metrics_ready }
+ if = { limit = { OR = {
+  NOT = { var:cmmft_metrics_ready = 2 }
+  NOT = { var:cmmft_target = var:cmmft_read_target }
+  NOT = { var:cmmft_payer = var:cmmft_read_payer }
+  NOT = { scope:cmmft_payer.treasury_budget_base_rate_military = var:cmmft_cached_military_rate }
+  NOT = { scope:cmmft_payer.cmmft_budget_fraction_military = var:cmmft_cached_military_allocation }
+  NOT = { scope:cmmft_payer.treasury_budget_base_rate_ministries = var:cmmft_cached_ministry_rate }
+  NOT = { scope:cmmft_payer.cmmft_budget_fraction_ministry = var:cmmft_cached_ministry_allocation }
+  NOT = { scope:cmmft_payer.treasury_budget_base_rate_salaries = var:cmmft_cached_salary_rate }
+  NOT = { scope:cmmft_payer.cmmft_budget_fraction_salary = var:cmmft_cached_salary_allocation }
+  NOT = { scope:cmmft_payer.character_treasury_budget_capacity = var:cmmft_cached_capacity }
+ } } remove_variable = cmmft_metrics_ready set_variable = { name = cmmft_valid value = 0 } }
+}
+}

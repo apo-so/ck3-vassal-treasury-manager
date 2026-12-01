@@ -1,0 +1,210 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_open_vassal_manager_self_interaction = {
+    category = interaction_category_diplomacy
+    interface_priority = 125
+    common_interaction = yes
+    icon = request_maa_interaction
+    desc = stv_open_vassal_manager_self_interaction_desc
+    auto_accept = yes
+
+    is_shown = {
+        scope:actor = scope:recipient
+        scope:actor = {
+            is_ai = no
+            is_ruler = yes
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        always = yes
+    }
+
+    on_accept = {
+        scope:actor = {
+            stv_lvm_open_manager_effect = yes
+        }
+    }
+}
+
+stv_change_station_interaction = {
+    category = interaction_category_vassal
+    common_interaction = yes
+    interface_priority = 1000
+    icon = icon_title
+
+    name = stv_change_station_interaction_name
+    desc = stv_change_station_interaction_desc
+
+    # EVT012 retired unsupported field: has_target = yes
+    target_type = title
+
+    # 官方树状菜单过滤器保持不变
+    target_filter = secondary_recipient_top_liege_de_jure_titles
+
+    redirect = {
+        scope:actor = {
+            save_scope_as = secondary_recipient
+        }
+    }
+
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+
+    # 显示条件保持原状
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+
+        scope:recipient = {
+            exists = this
+            exists = primary_title
+        }
+    }
+
+    # ============================================================
+    # 有效目标：只能选实地头衔，且仅显示公国及以上
+    # ============================================================
+    has_valid_target_showing_failures_only = {
+        scope:target = {
+            exists = this
+            exists = holder
+
+            NOT = {
+                is_landless_type_title = yes
+            }
+
+            OR = {
+                tier = tier_duchy
+                tier = tier_kingdom
+                tier = tier_empire
+            }
+
+            holder = {
+                OR = {
+                    this = scope:actor
+                    is_vassal_or_below_of = scope:actor
+                }
+            }
+        }
+
+        scope:recipient = {
+            exists = primary_title
+        }
+    }
+
+    can_be_picked_title = {
+        scope:target = {
+            exists = this
+            exists = holder
+
+            NOT = {
+                is_landless_type_title = yes
+            }
+
+            OR = {
+                tier = tier_duchy
+                tier = tier_kingdom
+                tier = tier_empire
+            }
+
+            holder = {
+                OR = {
+                    this = scope:actor
+                    is_vassal_or_below_of = scope:actor
+                }
+            }
+        }
+    }
+
+    can_send = {
+        scope:recipient = {
+            exists = primary_title
+        }
+
+        scope:target = {
+            exists = this
+            exists = holder
+
+            NOT = {
+                is_landless_type_title = yes
+            }
+
+            OR = {
+                tier = tier_duchy
+                tier = tier_kingdom
+                tier = tier_empire
+            }
+        }
+    }
+
+    auto_accept = yes
+
+    on_accept = {
+        scope:target = {
+            save_scope_as = stv_legacy_target_title
+        }
+
+        scope:recipient = {
+            save_scope_as = stv_legacy_station_character
+        }
+
+        scope:recipient.primary_title = {
+            save_scope_as = stv_legacy_station_primary_title
+        }
+
+        if = {
+            limit = { scope:target = { tier = tier_barony } }
+            scope:target.de_jure_liege = { save_scope_as = stv_legacy_target_capital_county }
+        }
+        else_if = {
+            limit = { scope:target = { tier = tier_county } }
+            scope:target = { save_scope_as = stv_legacy_target_capital_county }
+        }
+        else = {
+            scope:target.title_capital_county = { save_scope_as = stv_legacy_target_capital_county }
+        }
+
+        if = {
+            limit = { scope:target = { tier = tier_barony } }
+            scope:target.title_province = { save_scope_as = stv_legacy_target_relocation_province }
+        }
+        else_if = {
+            limit = { scope:target = { tier = tier_county } }
+            scope:target.title_province = { save_scope_as = stv_legacy_target_relocation_province }
+        }
+        else = {
+            scope:target.title_capital_county.title_province = { save_scope_as = stv_legacy_target_relocation_province }
+        }
+
+        if = {
+            limit = {
+                exists = scope:stv_legacy_station_primary_title
+                exists = scope:stv_legacy_target_capital_county
+            }
+            scope:stv_legacy_station_primary_title = { save_scope_as = current_de_jure_scope }
+            scope:stv_legacy_target_capital_county = { save_scope_as = current_capital_scope }
+            stv_set_capital_county_effect = yes
+            custom_tooltip = stv_legacy_landless_title_option_flag_move_marked_capital
+        }
+        else = { custom_tooltip = stv_legacy_marked_title_capital_target_valid_tt }
+
+        if = {
+            limit = {
+                exists = scope:stv_legacy_station_character
+                exists = scope:stv_legacy_target_relocation_province
+                scope:stv_legacy_station_character = { has_domicile = yes }
+            }
+            scope:stv_legacy_target_relocation_province = { save_scope_as = relocation_destination }
+            scope:stv_legacy_station_character = {
+                domicile = { move_domicile = scope:relocation_destination }
+                hidden_effect = { populate_location_with_contracts_effect = { AREA_CHAR = this AMOUNT = 5 } }
+            }
+            custom_tooltip = stv_legacy_landless_title_option_flag_move_marked_holder_domicile
+        }
+        else = { custom_tooltip = stv_legacy_move_domicile_invalid_tt }
+    }
+
+    ai_will_do = { base = 0 }
+}

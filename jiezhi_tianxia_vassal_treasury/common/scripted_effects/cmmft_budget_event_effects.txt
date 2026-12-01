@@ -1,0 +1,473 @@
+﻿# Event root is the treasury payer. Initialize only for the same three channels as the budget window.
+cmmft_budget_event_begin_effect = {
+    hidden_effect_new_object = {
+        if = {
+            limit = {
+                is_ai = no
+                has_treasury = yes
+                NOT = { government_has_flag = government_uses_cardinal_budget }
+                OR = {
+            government_has_flag = government_uses_military_budget
+            government_has_flag = government_uses_ministry_budget
+            government_has_flag = government_uses_salary_budget
+                }
+            }
+            save_temporary_scope_as = cmmft_event_payer
+            cmmft_reader_cleanup_effect = yes
+            cmmft_budget_opinion_clear_effect = yes
+            remove_variable = cmmft_qf_ready
+            if = {
+                limit = { has_variable = cmmft_qf_open }
+                set_variable = cmmft_qf_cancelled
+            }
+            every_vassal_or_below = {
+                limit = { is_alive = yes highest_held_title_tier >= tier_county }
+                add_to_temporary_list = cmmft_event_budget_payees
+            }
+            every_courtier_or_guest = {
+                limit = { is_alive = yes highest_held_title_tier >= tier_county NOT = { is_in_list = cmmft_event_budget_payees } }
+                add_to_temporary_list = cmmft_event_budget_payees
+            }
+            every_in_list = {
+                variable = cmmft_recipients
+                limit = {
+                    is_alive = yes
+                    NOT = { this = scope:cmmft_event_payer }
+                    NOT = { is_in_list = cmmft_event_budget_payees }
+                }
+                add_to_temporary_list = cmmft_event_budget_payees
+            }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = military RATE = treasury_budget_base_rate_military PHASE = before }
+            cmmft_budget_event_read_military_effect = { PHASE = before }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = ministry RATE = treasury_budget_base_rate_ministries PHASE = before }
+            cmmft_budget_event_read_ministry_effect = { PHASE = before }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = salary RATE = treasury_budget_base_rate_salaries PHASE = before }
+            cmmft_budget_event_read_salary_effect = { PHASE = before }
+        }
+    }
+}
+
+cmmft_budget_event_enact_effect = {
+    if = {
+        limit = { exists = scope:cmmft_event_payer this = scope:cmmft_event_payer }
+        hidden_effect_new_object = {
+            debug_log = "CMMFT_BUDGET_EVENT_ENACT"
+            enact_treasury_budgets_no_costs_no_opinion_effects = yes
+            cmmft_budget_sync_effect = yes
+            cmmft_budget_event_read_military_effect = { PHASE = after }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = military RATE = treasury_budget_base_rate_military PHASE = after }
+            cmmft_budget_event_score_category_effect = { CATEGORY = military NEG = -50 MED = 20 LARGE = 30 }
+            cmmft_budget_event_read_ministry_effect = { PHASE = after }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = ministry RATE = treasury_budget_base_rate_ministries PHASE = after }
+            cmmft_budget_event_score_category_effect = { CATEGORY = ministry NEG = -40 MED = 30 LARGE = 50 }
+            cmmft_budget_event_read_salary_effect = { PHASE = after }
+            cmmft_budget_event_capture_rate_effect = { CATEGORY = salary RATE = treasury_budget_base_rate_salaries PHASE = after }
+            cmmft_budget_event_score_category_effect = { CATEGORY = salary NEG = -50 MED = 20 LARGE = 30 }
+            save_temporary_scope_as = cmmft_bo_payer
+            cmmft_budget_opinion_apply_effect = yes
+            cmmft_budget_opinion_clear_effect = yes
+            every_in_list = { list = cmmft_event_budget_payees
+                remove_variable = cmmft_event_military_before
+                remove_variable = cmmft_event_military_after
+                remove_variable = cmmft_event_ministry_before
+                remove_variable = cmmft_event_ministry_after
+                remove_variable = cmmft_event_salary_before
+                remove_variable = cmmft_event_salary_after
+            }
+        }
+    }
+    else = { enact_treasury_budgets_no_costs = yes }
+}
+
+# Suppress one payee briefly and read the native expense delta, including fixed/extra grants.
+# Compare against the native total with this entire category temporarily set to zero.
+cmmft_budget_event_read_military_effect = {
+    set_variable = { name = cmmft_event_sum value = 0 }
+    set_variable = { name = cmmft_event_normal_expense value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+    set_variable = { name = cmmft_event_saved_rate value = treasury_budget_base_rate_military }
+    set_treasury_budget_base_rate_military = 0
+    set_variable = { name = cmmft_event_expected value = {
+        value = var:cmmft_event_normal_expense
+        subtract = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance }
+    } }
+    set_treasury_budget_base_rate_military = var:cmmft_event_saved_rate
+    every_in_list = {
+        list = cmmft_event_budget_payees
+        set_variable = { name = cmmft_event_military_$PHASE$ value = 0 }
+        if = {
+            limit = { scope:cmmft_event_payer.var:cmmft_event_expected > 0 }
+            save_temporary_scope_as = cmmft_event_payee
+            set_variable = { name = cmmft_event_suppression value = {
+                value = "scope:cmmft_event_payee.modifier_value(monthly_treasury_from_military_budget_base)"
+                min = 0
+                add = 1
+            } }
+            add_character_modifier = { modifier = cmmft_event_military_suppression }
+            scriptedtests_recalculate_character_modifier = yes
+            set_variable = { name = cmmft_event_military_$PHASE$ value = {
+                value = scope:cmmft_event_payer.var:cmmft_event_normal_expense
+                subtract = scope:cmmft_event_payer.monthly_character_treasury_income
+                add = scope:cmmft_event_payer.monthly_character_treasury_balance
+                min = 0
+            } }
+            remove_character_modifier = cmmft_event_military_suppression
+            remove_variable = cmmft_event_suppression
+            scriptedtests_recalculate_character_modifier = yes
+            scope:cmmft_event_payer = {
+                change_variable = { name = cmmft_event_sum add = scope:cmmft_event_payee.var:cmmft_event_military_$PHASE$ }
+            }
+        }
+    }
+    set_variable = { name = cmmft_event_military_$PHASE$_error value = {
+        value = var:cmmft_event_sum subtract = var:cmmft_event_expected
+    } }
+    remove_variable = cmmft_event_sum
+    remove_variable = cmmft_event_normal_expense
+    remove_variable = cmmft_event_expected
+    remove_variable = cmmft_event_saved_rate
+}
+
+# Suppress one payee briefly and read the native expense delta, including fixed/extra grants.
+# Compare against the native total with this entire category temporarily set to zero.
+cmmft_budget_event_read_ministry_effect = {
+    set_variable = { name = cmmft_event_sum value = 0 }
+    set_variable = { name = cmmft_event_normal_expense value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+    set_variable = { name = cmmft_event_saved_rate value = treasury_budget_base_rate_ministries }
+    set_treasury_budget_base_rate_ministries = 0
+    set_variable = { name = cmmft_event_expected value = {
+        value = var:cmmft_event_normal_expense
+        subtract = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance }
+    } }
+    set_treasury_budget_base_rate_ministries = var:cmmft_event_saved_rate
+    every_in_list = {
+        list = cmmft_event_budget_payees
+        set_variable = { name = cmmft_event_ministry_$PHASE$ value = 0 }
+        if = {
+            limit = { scope:cmmft_event_payer.var:cmmft_event_expected > 0 }
+            save_temporary_scope_as = cmmft_event_payee
+            set_variable = { name = cmmft_event_suppression value = {
+                value = "scope:cmmft_event_payee.modifier_value(monthly_treasury_from_ministry_budget_base)"
+                min = 0
+                add = 1
+            } }
+            add_character_modifier = { modifier = cmmft_event_ministry_suppression }
+            scriptedtests_recalculate_character_modifier = yes
+            set_variable = { name = cmmft_event_ministry_$PHASE$ value = {
+                value = scope:cmmft_event_payer.var:cmmft_event_normal_expense
+                subtract = scope:cmmft_event_payer.monthly_character_treasury_income
+                add = scope:cmmft_event_payer.monthly_character_treasury_balance
+                min = 0
+            } }
+            remove_character_modifier = cmmft_event_ministry_suppression
+            remove_variable = cmmft_event_suppression
+            scriptedtests_recalculate_character_modifier = yes
+            scope:cmmft_event_payer = {
+                change_variable = { name = cmmft_event_sum add = scope:cmmft_event_payee.var:cmmft_event_ministry_$PHASE$ }
+            }
+        }
+    }
+    set_variable = { name = cmmft_event_ministry_$PHASE$_error value = {
+        value = var:cmmft_event_sum subtract = var:cmmft_event_expected
+    } }
+    remove_variable = cmmft_event_sum
+    remove_variable = cmmft_event_normal_expense
+    remove_variable = cmmft_event_expected
+    remove_variable = cmmft_event_saved_rate
+}
+
+# Suppress one payee briefly and read the native expense delta, including fixed/extra grants.
+# Compare against the native total with this entire category temporarily set to zero.
+cmmft_budget_event_read_salary_effect = {
+    set_variable = { name = cmmft_event_sum value = 0 }
+    set_variable = { name = cmmft_event_normal_expense value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+    set_variable = { name = cmmft_event_saved_rate value = treasury_budget_base_rate_salaries }
+    set_treasury_budget_base_rate_salaries = 0
+    set_variable = { name = cmmft_event_expected value = {
+        value = var:cmmft_event_normal_expense
+        subtract = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance }
+    } }
+    set_treasury_budget_base_rate_salaries = var:cmmft_event_saved_rate
+    every_in_list = {
+        list = cmmft_event_budget_payees
+        set_variable = { name = cmmft_event_salary_$PHASE$ value = 0 }
+        if = {
+            limit = { scope:cmmft_event_payer.var:cmmft_event_expected > 0 }
+            save_temporary_scope_as = cmmft_event_payee
+            set_variable = { name = cmmft_event_suppression value = {
+                value = "scope:cmmft_event_payee.modifier_value(monthly_treasury_from_salary_budget_base)"
+                min = 0
+                add = 1
+            } }
+            add_character_modifier = { modifier = cmmft_event_salary_suppression }
+            scriptedtests_recalculate_character_modifier = yes
+            set_variable = { name = cmmft_event_salary_$PHASE$ value = {
+                value = scope:cmmft_event_payer.var:cmmft_event_normal_expense
+                subtract = scope:cmmft_event_payer.monthly_character_treasury_income
+                add = scope:cmmft_event_payer.monthly_character_treasury_balance
+                min = 0
+            } }
+            remove_character_modifier = cmmft_event_salary_suppression
+            remove_variable = cmmft_event_suppression
+            scriptedtests_recalculate_character_modifier = yes
+            scope:cmmft_event_payer = {
+                change_variable = { name = cmmft_event_sum add = scope:cmmft_event_payee.var:cmmft_event_salary_$PHASE$ }
+            }
+        }
+    }
+    set_variable = { name = cmmft_event_salary_$PHASE$_error value = {
+        value = var:cmmft_event_sum subtract = var:cmmft_event_expected
+    } }
+    remove_variable = cmmft_event_sum
+    remove_variable = cmmft_event_normal_expense
+    remove_variable = cmmft_event_expected
+    remove_variable = cmmft_event_saved_rate
+}
+
+
+# Payer scope. Individual outgoing payments establish eligibility only.
+cmmft_budget_event_capture_rate_effect = {
+    set_variable = { name = cmmft_event_$CATEGORY$_rate_$PHASE$ value = $RATE$ }
+    if = {
+        limit = {
+            var:cmmft_event_$CATEGORY$_rate_$PHASE$ <= 0.00001
+            NOT = { var:cmmft_$CATEGORY$_pool > 0 }
+        }
+        set_variable = { name = cmmft_event_$CATEGORY$_rate_$PHASE$ value = 0 }
+    }
+}
+
+cmmft_budget_event_score_category_effect = {
+    if = {
+        limit = {
+            var:cmmft_event_$CATEGORY$_before_error <= 0.00005
+            var:cmmft_event_$CATEGORY$_before_error >= -0.00005
+            var:cmmft_event_$CATEGORY$_after_error <= 0.00005
+            var:cmmft_event_$CATEGORY$_after_error >= -0.00005
+        }
+        set_variable = { name = cmmft_bo_score_before value = var:cmmft_event_$CATEGORY$_rate_before }
+        set_variable = { name = cmmft_bo_score_after value = var:cmmft_event_$CATEGORY$_rate_after }
+        cmmft_budget_dynamic_score_effect = { CATEGORY = $CATEGORY$ NEG = $NEG$ MED = $MED$ LARGE = $LARGE$ }
+        debug_log = "CMMFT_BUDGET_EVENT_CALCULATED $CATEGORY$"
+        if = {
+            limit = { NOT = { var:cmmft_bo_$CATEGORY$_display_group_points = 0 } }
+            every_in_list = {
+                list = cmmft_event_budget_payees
+                limit = {
+                    NOT = { this = scope:cmmft_event_payer }
+                    OR = { var:cmmft_event_$CATEGORY$_before > 0 var:cmmft_event_$CATEGORY$_after > 0 }
+                }
+                set_variable = { name = cmmft_bo_$CATEGORY$_points value = scope:cmmft_event_payer.var:cmmft_bo_$CATEGORY$_display_group_points }
+                save_temporary_scope_as = cmmft_event_payee
+                scope:cmmft_event_payer = {
+                    add_to_variable_list = { name = cmmft_bo_$CATEGORY$_rows target = scope:cmmft_event_payee }
+                }
+            }
+        }
+        remove_variable = cmmft_bo_score_before
+        remove_variable = cmmft_bo_score_after
+    }
+    else = { debug_log = "CMMFT_BUDGET_EVENT_SKIPPED $CATEGORY$" }
+    remove_variable = cmmft_event_$CATEGORY$_rate_before
+    remove_variable = cmmft_event_$CATEGORY$_rate_after
+    remove_variable = cmmft_event_$CATEGORY$_before_error
+    remove_variable = cmmft_event_$CATEGORY$_after_error
+}
+
+
+cmmft_event_tgp_treasury_enact_balanced_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_balanced_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_35 }
+			}
+			add_realm_law = budget_allocation_salary_35
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_ministry_30 }
+			}
+			add_realm_law = budget_allocation_ministry_30
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_25 }
+			}
+			add_realm_law = budget_allocation_military_25
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_hegemon_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_hegemon_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_30 }
+			}
+			add_realm_law = budget_allocation_salary_30
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_ministry_25 }
+			}
+			add_realm_law = budget_allocation_ministry_25
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_25 }
+			}
+			add_realm_law = budget_allocation_military_25
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_meritocratic_balanced_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_meritocratic_balanced_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_45 }
+			}
+			add_realm_law = budget_allocation_salary_45
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_45 }
+			}
+			add_realm_law = budget_allocation_military_45
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_meritocratic_military_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_meritocratic_military_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_35 }
+			}
+			add_realm_law = budget_allocation_salary_35
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_55 }
+			}
+			add_realm_law = budget_allocation_military_55
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_meritocratic_salary_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_meritocratic_salary_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_55 }
+			}
+			add_realm_law = budget_allocation_salary_55
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_35 }
+			}
+			add_realm_law = budget_allocation_military_35
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_military_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_military_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_30 }
+			}
+			add_realm_law = budget_allocation_salary_30
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_ministry_20 }
+			}
+			add_realm_law = budget_allocation_ministry_20
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_40 }
+			}
+			add_realm_law = budget_allocation_military_40
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_ministry_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_ministry_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_25 }
+			}
+			add_realm_law = budget_allocation_salary_25
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_ministry_45 }
+			}
+			add_realm_law = budget_allocation_ministry_45
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_20 }
+			}
+			add_realm_law = budget_allocation_military_20
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}
+
+cmmft_event_tgp_treasury_enact_salary_budget_effect = {
+	custom_tooltip = {
+		text = tgp_treasury_enact_salary_budget_desc
+		cmmft_budget_event_begin_effect = yes
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_salary_45 }
+			}
+			add_realm_law = budget_allocation_salary_45
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_ministry_25 }
+			}
+			add_realm_law = budget_allocation_ministry_25
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = budget_allocation_military_20 }
+			}
+			add_realm_law = budget_allocation_military_20
+		}
+
+		cmmft_budget_event_enact_effect = yes
+	}
+}

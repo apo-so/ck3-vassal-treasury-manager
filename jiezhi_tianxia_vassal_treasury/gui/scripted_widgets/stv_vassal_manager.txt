@@ -1,0 +1,1 @@
+﻿gui/stv_vassal_manager.gui = stv_lvm_window

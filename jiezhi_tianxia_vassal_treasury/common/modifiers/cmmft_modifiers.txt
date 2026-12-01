@@ -1,0 +1,28 @@
+﻿cmmft_development_native_modifier = { monthly_treasury_from_liege_add = 1 scale = { value = { value = var:cmmft_development_native } } }
+
+cmmft_unit_development_modifier = { monthly_treasury_from_liege_add = 1 }
+
+cmmft_unit_development_mult_modifier = { monthly_treasury_from_liege_mult = -10000 }
+
+cmmft_military_reserve_modifier = { monthly_treasury_from_military_budget_base = 1 scale = { value = { value = var:cmmft_military_reserve_weight } } }
+
+cmmft_military_add_modifier = { monthly_treasury_from_military_budget_base = 1 scale = { value = { value = var:cmmft_military_add_weight } } }
+
+cmmft_military_unit_modifier = { monthly_treasury_from_military_budget_base = 1 }
+
+cmmft_ministry_reserve_modifier = { monthly_treasury_from_ministry_budget_base = 1 scale = { value = { value = var:cmmft_ministry_reserve_weight } } }
+
+cmmft_ministry_add_modifier = { monthly_treasury_from_ministry_budget_base = 1 scale = { value = { value = var:cmmft_ministry_add_weight } } }
+
+cmmft_ministry_unit_modifier = { monthly_treasury_from_ministry_budget_base = 1 }
+
+cmmft_salary_reserve_modifier = { monthly_treasury_from_salary_budget_base = 1 scale = { value = { value = var:cmmft_salary_reserve_weight } } }
+
+cmmft_salary_add_modifier = { monthly_treasury_from_salary_budget_base = 1 scale = { value = { value = var:cmmft_salary_add_weight } } }
+
+cmmft_salary_unit_modifier = { monthly_treasury_from_salary_budget_base = 1 }
+cmmft_military_mult_unit_modifier = { monthly_treasury_from_military_budget_mult = 1 }
+
+cmmft_ministry_mult_unit_modifier = { monthly_treasury_from_ministry_budget_mult = 1 }
+
+cmmft_salary_mult_unit_modifier = { monthly_treasury_from_salary_budget_mult = 1 }

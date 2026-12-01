@@ -1,0 +1,34 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+stv_open_vassal_manager_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds"
+    }
+
+    # 放入本体“领地决议”分组，并在该分组内靠前显示。
+    decision_group_type = realm
+    sort_order = 1000
+
+    ai_check_interval = 0
+
+    selection_tooltip = stv_open_vassal_manager_decision_tooltip
+    desc = stv_open_vassal_manager_decision_desc
+    confirm_text = stv_open_vassal_manager_decision_confirm
+
+    is_shown = {
+        is_ai = no
+        is_ruler = yes
+    }
+
+    is_valid = {
+        exists = primary_title
+    }
+
+    effect = {
+        stv_lvm_open_manager_effect = yes
+    }
+
+    ai_potential = {
+        always = no
+    }
+}

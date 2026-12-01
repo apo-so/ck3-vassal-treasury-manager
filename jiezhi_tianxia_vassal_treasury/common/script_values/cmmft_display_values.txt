@@ -1,0 +1,239 @@
+﻿# Display only. Never feed these rounded values into payment, preview, expiry or audit calculations.
+cmmft_display2_current = { value = 0 if = { limit = { has_variable = cmmft_current } value = var:cmmft_current } round_to = 0.01 }
+cmmft_display2_development_custom_receipt = { value = 0 if = { limit = { has_variable = cmmft_development_custom_receipt } value = var:cmmft_development_custom_receipt } round_to = 0.01 }
+cmmft_display2_development_native = { value = 0 if = { limit = { has_variable = cmmft_development_native } value = var:cmmft_development_native } round_to = 0.01 }
+cmmft_display2_development_receipt = { value = 0 if = { limit = { has_variable = cmmft_development_receipt } value = var:cmmft_development_receipt } round_to = 0.01 }
+cmmft_display2_expense_maa = { value = 0 if = { limit = { has_variable = cmmft_expense_maa } value = var:cmmft_expense_maa } round_to = 0.01 }
+cmmft_display2_expense_other = { value = 0 if = { limit = { has_variable = cmmft_expense_other } value = var:cmmft_expense_other } round_to = 0.01 }
+cmmft_display2_input = { value = 0 if = { limit = { has_variable = cmmft_input } value = var:cmmft_input } round_to = 0.01 }
+cmmft_display2_military_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_military_actual_expense } value = var:cmmft_military_actual_expense } round_to = 0.01 }
+cmmft_display2_military_add = { value = 0 if = { limit = { has_variable = cmmft_military_add } value = var:cmmft_military_add } round_to = 0.01 }
+cmmft_display2_military_audit_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_military_audit_actual_expense } value = var:cmmft_military_audit_actual_expense } round_to = 0.01 }
+cmmft_display2_military_audit_expected_expense = { value = 0 if = { limit = { has_variable = cmmft_military_audit_expected_expense } value = var:cmmft_military_audit_expected_expense } round_to = 0.01 }
+cmmft_display2_military_base = { value = 0 if = { limit = { has_variable = cmmft_military_base } value = var:cmmft_military_base } round_to = 0.01 }
+cmmft_display2_military_extra = { value = 0 if = { limit = { has_variable = cmmft_military_extra } value = var:cmmft_military_extra } round_to = 0.01 }
+cmmft_display2_military_extra_receipt = { value = 0 if = { limit = { has_variable = cmmft_military_extra_receipt } value = var:cmmft_military_extra_receipt } round_to = 0.01 }
+cmmft_display2_military_fixed = { value = 0 if = { limit = { has_variable = cmmft_military_fixed } value = var:cmmft_military_fixed } round_to = 0.01 }
+cmmft_display2_military_fixed_receipt = { value = 0 if = { limit = { has_variable = cmmft_military_fixed_receipt } value = var:cmmft_military_fixed_receipt } round_to = 0.01 }
+cmmft_display2_military_ordinary = { value = 0 if = { limit = { has_variable = cmmft_military_ordinary } value = var:cmmft_military_ordinary } round_to = 0.01 }
+cmmft_display2_military_pool = { value = 0 if = { limit = { has_variable = cmmft_military_pool } value = var:cmmft_military_pool } round_to = 0.01 }
+cmmft_display2_military_receipt = { value = 0 if = { limit = { has_variable = cmmft_military_receipt } value = var:cmmft_military_receipt } round_to = 0.01 }
+cmmft_display2_military_reserve = { value = 0 if = { limit = { has_variable = cmmft_military_reserve } value = var:cmmft_military_reserve } round_to = 0.01 }
+cmmft_display2_military_self = { value = 0 if = { limit = { has_variable = cmmft_military_self } value = var:cmmft_military_self } round_to = 0.01 }
+cmmft_display2_military_weight = { value = 0 if = { limit = { has_variable = cmmft_military_weight } value = var:cmmft_military_weight } round_to = 0.01 }
+cmmft_display2_ministry_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_ministry_actual_expense } value = var:cmmft_ministry_actual_expense } round_to = 0.01 }
+cmmft_display2_ministry_add = { value = 0 if = { limit = { has_variable = cmmft_ministry_add } value = var:cmmft_ministry_add } round_to = 0.01 }
+cmmft_display2_ministry_audit_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_ministry_audit_actual_expense } value = var:cmmft_ministry_audit_actual_expense } round_to = 0.01 }
+cmmft_display2_ministry_audit_expected_expense = { value = 0 if = { limit = { has_variable = cmmft_ministry_audit_expected_expense } value = var:cmmft_ministry_audit_expected_expense } round_to = 0.01 }
+cmmft_display2_ministry_base = { value = 0 if = { limit = { has_variable = cmmft_ministry_base } value = var:cmmft_ministry_base } round_to = 0.01 }
+cmmft_display2_ministry_extra = { value = 0 if = { limit = { has_variable = cmmft_ministry_extra } value = var:cmmft_ministry_extra } round_to = 0.01 }
+cmmft_display2_ministry_extra_receipt = { value = 0 if = { limit = { has_variable = cmmft_ministry_extra_receipt } value = var:cmmft_ministry_extra_receipt } round_to = 0.01 }
+cmmft_display2_ministry_fixed = { value = 0 if = { limit = { has_variable = cmmft_ministry_fixed } value = var:cmmft_ministry_fixed } round_to = 0.01 }
+cmmft_display2_ministry_fixed_receipt = { value = 0 if = { limit = { has_variable = cmmft_ministry_fixed_receipt } value = var:cmmft_ministry_fixed_receipt } round_to = 0.01 }
+cmmft_display2_ministry_ordinary = { value = 0 if = { limit = { has_variable = cmmft_ministry_ordinary } value = var:cmmft_ministry_ordinary } round_to = 0.01 }
+cmmft_display2_ministry_pool = { value = 0 if = { limit = { has_variable = cmmft_ministry_pool } value = var:cmmft_ministry_pool } round_to = 0.01 }
+cmmft_display2_ministry_receipt = { value = 0 if = { limit = { has_variable = cmmft_ministry_receipt } value = var:cmmft_ministry_receipt } round_to = 0.01 }
+cmmft_display2_ministry_reserve = { value = 0 if = { limit = { has_variable = cmmft_ministry_reserve } value = var:cmmft_ministry_reserve } round_to = 0.01 }
+cmmft_display2_ministry_self = { value = 0 if = { limit = { has_variable = cmmft_ministry_self } value = var:cmmft_ministry_self } round_to = 0.01 }
+cmmft_display2_ministry_weight = { value = 0 if = { limit = { has_variable = cmmft_ministry_weight } value = var:cmmft_ministry_weight } round_to = 0.01 }
+cmmft_display2_other_treasury = { value = 0 if = { limit = { has_variable = cmmft_other_treasury } value = var:cmmft_other_treasury } round_to = 0.01 }
+cmmft_display2_preview_account_after = { value = 0 if = { limit = { has_variable = cmmft_preview_account_after } value = var:cmmft_preview_account_after } round_to = 0.01 }
+cmmft_display2_preview_account_before = { value = 0 if = { limit = { has_variable = cmmft_preview_account_before } value = var:cmmft_preview_account_before } round_to = 0.01 }
+cmmft_display2_preview_account_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_account_delta } value = var:cmmft_preview_account_delta } round_to = 0.01 }
+cmmft_display2_preview_add_after = { value = 0 if = { limit = { has_variable = cmmft_preview_add_after } value = var:cmmft_preview_add_after } round_to = 0.01 }
+cmmft_display2_preview_add_before = { value = 0 if = { limit = { has_variable = cmmft_preview_add_before } value = var:cmmft_preview_add_before } round_to = 0.01 }
+cmmft_display2_preview_add_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_add_delta } value = var:cmmft_preview_add_delta } round_to = 0.01 }
+cmmft_display2_preview_all_add_after = { value = 0 if = { limit = { has_variable = cmmft_preview_all_add_after } value = var:cmmft_preview_all_add_after } round_to = 0.01 }
+cmmft_display2_preview_all_add_before = { value = 0 if = { limit = { has_variable = cmmft_preview_all_add_before } value = var:cmmft_preview_all_add_before } round_to = 0.01 }
+cmmft_display2_preview_all_add_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_all_add_delta } value = var:cmmft_preview_all_add_delta } round_to = 0.01 }
+cmmft_display2_preview_all_fixed_after = { value = 0 if = { limit = { has_variable = cmmft_preview_all_fixed_after } value = var:cmmft_preview_all_fixed_after } round_to = 0.01 }
+cmmft_display2_preview_all_fixed_before = { value = 0 if = { limit = { has_variable = cmmft_preview_all_fixed_before } value = var:cmmft_preview_all_fixed_before } round_to = 0.01 }
+cmmft_display2_preview_all_fixed_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_all_fixed_delta } value = var:cmmft_preview_all_fixed_delta } round_to = 0.01 }
+cmmft_display2_preview_budget = { value = 0 if = { limit = { has_variable = cmmft_preview_budget } value = var:cmmft_preview_budget } round_to = 0.01 }
+cmmft_display2_preview_ordinary_after = { value = 0 if = { limit = { has_variable = cmmft_preview_ordinary_after } value = var:cmmft_preview_ordinary_after } round_to = 0.01 }
+cmmft_display2_preview_ordinary_before = { value = 0 if = { limit = { has_variable = cmmft_preview_ordinary_before } value = var:cmmft_preview_ordinary_before } round_to = 0.01 }
+cmmft_display2_preview_ordinary_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_ordinary_delta } value = var:cmmft_preview_ordinary_delta } round_to = 0.01 }
+cmmft_display2_preview_payer_after = { value = 0 if = { limit = { has_variable = cmmft_preview_payer_after } value = var:cmmft_preview_payer_after } round_to = 0.01 }
+cmmft_display2_preview_payer_before = { value = 0 if = { limit = { has_variable = cmmft_preview_payer_before } value = var:cmmft_preview_payer_before } round_to = 0.01 }
+cmmft_display2_preview_payer_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_payer_delta } value = var:cmmft_preview_payer_delta } round_to = 0.01 }
+cmmft_display2_preview_pool_after = { value = 0 if = { limit = { has_variable = cmmft_preview_pool_after } value = var:cmmft_preview_pool_after } round_to = 0.01 }
+cmmft_display2_preview_pool_before = { value = 0 if = { limit = { has_variable = cmmft_preview_pool_before } value = var:cmmft_preview_pool_before } round_to = 0.01 }
+cmmft_display2_preview_pool_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_pool_delta } value = var:cmmft_preview_pool_delta } round_to = 0.01 }
+cmmft_display2_preview_receipt_after = { value = 0 if = { limit = { has_variable = cmmft_preview_receipt_after } value = var:cmmft_preview_receipt_after } round_to = 0.01 }
+cmmft_display2_preview_receipt_before = { value = 0 if = { limit = { has_variable = cmmft_preview_receipt_before } value = var:cmmft_preview_receipt_before } round_to = 0.01 }
+cmmft_display2_preview_receipt_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_receipt_delta } value = var:cmmft_preview_receipt_delta } round_to = 0.01 }
+cmmft_display2_preview_reserve_after = { value = 0 if = { limit = { has_variable = cmmft_preview_reserve_after } value = var:cmmft_preview_reserve_after } round_to = 0.01 }
+cmmft_display2_preview_reserve_before = { value = 0 if = { limit = { has_variable = cmmft_preview_reserve_before } value = var:cmmft_preview_reserve_before } round_to = 0.01 }
+cmmft_display2_preview_reserve_delta = { value = 0 if = { limit = { has_variable = cmmft_preview_reserve_delta } value = var:cmmft_preview_reserve_delta } round_to = 0.01 }
+cmmft_display2_preview_self = { value = 0 if = { limit = { has_variable = cmmft_preview_self } value = var:cmmft_preview_self } round_to = 0.01 }
+cmmft_display2_salary_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_salary_actual_expense } value = var:cmmft_salary_actual_expense } round_to = 0.01 }
+cmmft_display2_salary_add = { value = 0 if = { limit = { has_variable = cmmft_salary_add } value = var:cmmft_salary_add } round_to = 0.01 }
+cmmft_display2_salary_audit_actual_expense = { value = 0 if = { limit = { has_variable = cmmft_salary_audit_actual_expense } value = var:cmmft_salary_audit_actual_expense } round_to = 0.01 }
+cmmft_display2_salary_audit_expected_expense = { value = 0 if = { limit = { has_variable = cmmft_salary_audit_expected_expense } value = var:cmmft_salary_audit_expected_expense } round_to = 0.01 }
+cmmft_display2_salary_base = { value = 0 if = { limit = { has_variable = cmmft_salary_base } value = var:cmmft_salary_base } round_to = 0.01 }
+cmmft_display2_salary_extra = { value = 0 if = { limit = { has_variable = cmmft_salary_extra } value = var:cmmft_salary_extra } round_to = 0.01 }
+cmmft_display2_salary_extra_receipt = { value = 0 if = { limit = { has_variable = cmmft_salary_extra_receipt } value = var:cmmft_salary_extra_receipt } round_to = 0.01 }
+cmmft_display2_salary_fixed = { value = 0 if = { limit = { has_variable = cmmft_salary_fixed } value = var:cmmft_salary_fixed } round_to = 0.01 }
+cmmft_display2_salary_fixed_receipt = { value = 0 if = { limit = { has_variable = cmmft_salary_fixed_receipt } value = var:cmmft_salary_fixed_receipt } round_to = 0.01 }
+cmmft_display2_salary_ordinary = { value = 0 if = { limit = { has_variable = cmmft_salary_ordinary } value = var:cmmft_salary_ordinary } round_to = 0.01 }
+cmmft_display2_salary_pool = { value = 0 if = { limit = { has_variable = cmmft_salary_pool } value = var:cmmft_salary_pool } round_to = 0.01 }
+cmmft_display2_salary_receipt = { value = 0 if = { limit = { has_variable = cmmft_salary_receipt } value = var:cmmft_salary_receipt } round_to = 0.01 }
+cmmft_display2_salary_reserve = { value = 0 if = { limit = { has_variable = cmmft_salary_reserve } value = var:cmmft_salary_reserve } round_to = 0.01 }
+cmmft_display2_salary_self = { value = 0 if = { limit = { has_variable = cmmft_salary_self } value = var:cmmft_salary_self } round_to = 0.01 }
+cmmft_display2_salary_weight = { value = 0 if = { limit = { has_variable = cmmft_salary_weight } value = var:cmmft_salary_weight } round_to = 0.01 }
+cmmft_display2_treasury_expense = { value = 0 if = { limit = { has_variable = cmmft_treasury_expense } value = var:cmmft_treasury_expense } round_to = 0.01 }
+cmmft_display2_treasury_income = { value = 0 if = { limit = { has_variable = cmmft_treasury_income } value = var:cmmft_treasury_income } round_to = 0.01 }
+cmmft_display2_treasury_net = { value = 0 if = { limit = { has_variable = cmmft_treasury_net } value = var:cmmft_treasury_net } round_to = 0.01 }
+cmmft_display2_gold_net = { value = 0 if = { limit = { has_variable = cmmft_gold_net } value = var:cmmft_gold_net } round_to = 0.01 }
+cmmft_display2_military_draft_budget = { value = 0 if = { limit = { has_variable = cmmft_military_draft_budget } value = var:cmmft_military_draft_budget } round_to = 0.01 }
+cmmft_display2_military_draft_expense = { value = 0 if = { limit = { has_variable = cmmft_military_draft_expense } value = var:cmmft_military_draft_expense } round_to = 0.01 }
+cmmft_display2_military_fixed_external = { value = 0 if = { limit = { has_variable = cmmft_military_fixed } value = var:cmmft_military_fixed subtract = var:cmmft_military_self } round_to = 0.01 }
+cmmft_display2_ministry_draft_budget = { value = 0 if = { limit = { has_variable = cmmft_ministry_draft_budget } value = var:cmmft_ministry_draft_budget } round_to = 0.01 }
+cmmft_display2_ministry_draft_expense = { value = 0 if = { limit = { has_variable = cmmft_ministry_draft_expense } value = var:cmmft_ministry_draft_expense } round_to = 0.01 }
+cmmft_display2_ministry_fixed_external = { value = 0 if = { limit = { has_variable = cmmft_ministry_fixed } value = var:cmmft_ministry_fixed subtract = var:cmmft_ministry_self } round_to = 0.01 }
+cmmft_display2_salary_draft_budget = { value = 0 if = { limit = { has_variable = cmmft_salary_draft_budget } value = var:cmmft_salary_draft_budget } round_to = 0.01 }
+cmmft_display2_salary_draft_expense = { value = 0 if = { limit = { has_variable = cmmft_salary_draft_expense } value = var:cmmft_salary_draft_expense } round_to = 0.01 }
+cmmft_display2_salary_fixed_external = { value = 0 if = { limit = { has_variable = cmmft_salary_fixed } value = var:cmmft_salary_fixed subtract = var:cmmft_salary_self } round_to = 0.01 }
+
+cmmft_display2_military_ordinary_expense = { value = var:cmmft_military_ordinary_expense round_to = 0.01 }
+
+cmmft_display2_military_fixed_cost = { value = var:cmmft_military_fixed_cost round_to = 0.01 }
+
+cmmft_display2_military_extra_cost = { value = var:cmmft_military_extra_cost round_to = 0.01 }
+
+cmmft_display2_ministry_ordinary_expense = { value = var:cmmft_ministry_ordinary_expense round_to = 0.01 }
+
+cmmft_display2_ministry_fixed_cost = { value = var:cmmft_ministry_fixed_cost round_to = 0.01 }
+
+cmmft_display2_ministry_extra_cost = { value = var:cmmft_ministry_extra_cost round_to = 0.01 }
+
+cmmft_display2_salary_ordinary_expense = { value = var:cmmft_salary_ordinary_expense round_to = 0.01 }
+
+cmmft_display2_salary_fixed_cost = { value = var:cmmft_salary_fixed_cost round_to = 0.01 }
+
+cmmft_display2_salary_extra_cost = { value = var:cmmft_salary_extra_cost round_to = 0.01 }
+
+cmmft_display2_military_draft_delta = { value = 0 if = { limit = { has_variable = cmmft_military_draft_expense } value = var:cmmft_military_draft_expense subtract = var:cmmft_military_actual_expense } round_to = 0.01 }
+
+cmmft_display2_ministry_draft_delta = { value = 0 if = { limit = { has_variable = cmmft_ministry_draft_expense } value = var:cmmft_ministry_draft_expense subtract = var:cmmft_ministry_actual_expense } round_to = 0.01 }
+
+cmmft_display2_salary_draft_delta = { value = 0 if = { limit = { has_variable = cmmft_salary_draft_expense } value = var:cmmft_salary_draft_expense subtract = var:cmmft_salary_actual_expense } round_to = 0.01 }
+
+# R6: read-only combined receipt and display rounding difference.
+cmmft_display2_r6_military_increase = { value = 0 if = { limit = { has_variable = cmmft_military_fixed_receipt } add = var:cmmft_military_fixed_receipt } if = { limit = { has_variable = cmmft_military_extra_receipt } add = var:cmmft_military_extra_receipt } round_to = 0.01 }
+cmmft_display2_r6_military_rounding = { value = cmmft_display2_military_receipt subtract = cmmft_display2_military_ordinary subtract = cmmft_display2_r6_military_increase round_to = 0.01 }
+cmmft_display2_r6_ministry_increase = { value = 0 if = { limit = { has_variable = cmmft_ministry_fixed_receipt } add = var:cmmft_ministry_fixed_receipt } if = { limit = { has_variable = cmmft_ministry_extra_receipt } add = var:cmmft_ministry_extra_receipt } round_to = 0.01 }
+cmmft_display2_r6_ministry_rounding = { value = cmmft_display2_ministry_receipt subtract = cmmft_display2_ministry_ordinary subtract = cmmft_display2_r6_ministry_increase round_to = 0.01 }
+cmmft_display2_r6_salary_increase = { value = 0 if = { limit = { has_variable = cmmft_salary_fixed_receipt } add = var:cmmft_salary_fixed_receipt } if = { limit = { has_variable = cmmft_salary_extra_receipt } add = var:cmmft_salary_extra_receipt } round_to = 0.01 }
+cmmft_display2_r6_salary_rounding = { value = cmmft_display2_salary_receipt subtract = cmmft_display2_salary_ordinary subtract = cmmft_display2_r6_salary_increase round_to = 0.01 }
+
+# BP10 readonly fixed-allocation native-budget forecast.
+cmmft_bp10_military_pool = {
+    value = 0
+    if = {
+        limit = { has_variable = cmmft_military_draft_budget }
+        value = var:cmmft_military_draft_budget
+        if = {
+            limit = { has_variable = cmmft_military_fixed }
+            subtract = var:cmmft_military_fixed
+        }
+        min = 0
+    }
+}
+cmmft_bp10_military_pool_display = { value = cmmft_bp10_military_pool round_to = 0.01 }
+cmmft_bp10_military_rate = {
+    value = 0
+    if = {
+        limit = {
+            OR = {
+                AND = { has_variable = cmmft_military_fixed var:cmmft_military_fixed > 0 }
+                AND = { has_variable = cmmft_military_extra var:cmmft_military_extra > 0 }
+            }
+        }
+        value = 0.00001
+    }
+    if = {
+        limit = {
+            has_variable = cmmft_military_draft_budget
+            has_variable = cmmft_military_weight
+            var:cmmft_military_weight > 0
+            cmmft_bp10_military_pool > 0
+        }
+        value = cmmft_bp10_military_pool
+        divide = var:cmmft_military_weight
+        min = 0.00001
+    }
+}
+cmmft_bp10_ministry_pool = {
+    value = 0
+    if = {
+        limit = { has_variable = cmmft_ministry_draft_budget }
+        value = var:cmmft_ministry_draft_budget
+        if = {
+            limit = { has_variable = cmmft_ministry_fixed }
+            subtract = var:cmmft_ministry_fixed
+        }
+        min = 0
+    }
+}
+cmmft_bp10_ministry_pool_display = { value = cmmft_bp10_ministry_pool round_to = 0.01 }
+cmmft_bp10_ministry_rate = {
+    value = 0
+    if = {
+        limit = {
+            OR = {
+                AND = { has_variable = cmmft_ministry_fixed var:cmmft_ministry_fixed > 0 }
+                AND = { has_variable = cmmft_ministry_extra var:cmmft_ministry_extra > 0 }
+            }
+        }
+        value = 0.00001
+    }
+    if = {
+        limit = {
+            has_variable = cmmft_ministry_draft_budget
+            has_variable = cmmft_ministry_weight
+            var:cmmft_ministry_weight > 0
+            cmmft_bp10_ministry_pool > 0
+        }
+        value = cmmft_bp10_ministry_pool
+        divide = var:cmmft_ministry_weight
+        min = 0.00001
+    }
+}
+cmmft_bp10_salary_pool = {
+    value = 0
+    if = {
+        limit = { has_variable = cmmft_salary_draft_budget }
+        value = var:cmmft_salary_draft_budget
+        if = {
+            limit = { has_variable = cmmft_salary_fixed }
+            subtract = var:cmmft_salary_fixed
+        }
+        min = 0
+    }
+}
+cmmft_bp10_salary_pool_display = { value = cmmft_bp10_salary_pool round_to = 0.01 }
+cmmft_bp10_salary_rate = {
+    value = 0
+    if = {
+        limit = {
+            OR = {
+                AND = { has_variable = cmmft_salary_fixed var:cmmft_salary_fixed > 0 }
+                AND = { has_variable = cmmft_salary_extra var:cmmft_salary_extra > 0 }
+            }
+        }
+        value = 0.00001
+    }
+    if = {
+        limit = {
+            has_variable = cmmft_salary_draft_budget
+            has_variable = cmmft_salary_weight
+            var:cmmft_salary_weight > 0
+            cmmft_bp10_salary_pool > 0
+        }
+        value = cmmft_bp10_salary_pool
+        divide = var:cmmft_salary_weight
+        min = 0.00001
+    }
+}
+cmmft_bp10_total_delta = { value = 0 if = { limit = { has_variable = cmmft_military_draft_expense } add = var:cmmft_military_draft_expense subtract = var:cmmft_military_actual_expense } if = { limit = { has_variable = cmmft_ministry_draft_expense } add = var:cmmft_ministry_draft_expense subtract = var:cmmft_ministry_actual_expense } if = { limit = { has_variable = cmmft_salary_draft_expense } add = var:cmmft_salary_draft_expense subtract = var:cmmft_salary_actual_expense } round_to = 0.01 }

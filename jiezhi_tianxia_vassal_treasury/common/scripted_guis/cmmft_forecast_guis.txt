@@ -1,0 +1,1418 @@
+﻿# Native treasury recipient forecast. Each sample is restored before this callback returns.
+cmmft_fc_start_gui = { scope = character saved_scopes = { payer } effect = {
+ clear_variable_list = cmmft_fc_seen
+remove_variable = cmmft_fc_expanded
+set_variable = cmmft_fc_open
+set_variable = { name = cmmft_fc_military_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_expected_count value = { value = -1 } }
+set_variable = { name = cmmft_fc_ministry_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_expected_count value = { value = -1 } }
+set_variable = { name = cmmft_fc_salary_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_expected_count value = { value = -1 } }
+remove_variable = cmmft_fc_active
+ remove_variable = cmmft_fc_ready
+ remove_variable = cmmft_fc_cancelled
+ remove_variable = cmmft_fc_failed
+ clear_variable_list = cmmft_fc_queue
+ clear_variable_list = cmmft_fc_recipients
+ save_temporary_scope_as = cmmft_fc_actor
+ set_variable = { name = cmmft_fc_payer value = scope:payer }
+ if = { limit = { NOT = { has_variable = cmmft_fc_generation } } set_variable = { name = cmmft_fc_generation value = 0 } }
+ change_variable = { name = cmmft_fc_generation add = 1 }
+ set_variable = { name = cmmft_fc_total value = 0 }
+ set_variable = { name = cmmft_fc_done value = 0 }
+ set_variable = { name = cmmft_fc_phase value = 0 }
+ set_variable = { name = cmmft_fc_restore_errors value = 0 }
+ set_variable = { name = cmmft_fc_date value = current_date }
+set_variable = { name = cmmft_fc_military_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_military_top
+clear_variable_list = cmmft_fc_military_rest
+set_variable = { name = cmmft_fc_ministry_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_ministry_top
+clear_variable_list = cmmft_fc_ministry_rest
+set_variable = { name = cmmft_fc_salary_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_salary_top
+clear_variable_list = cmmft_fc_salary_rest
+scope:payer = {
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+every_vassal_or_below = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+every_courtier_or_guest = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+}
+set_variable = cmmft_fc_active
+
+} }
+cmmft_fc_open_gui = { scope = character saved_scopes = { payer } effect = { if = { limit = { NOT = { has_variable = cmmft_fc_open } }
+
+ clear_variable_list = cmmft_fc_seen
+remove_variable = cmmft_fc_expanded
+set_variable = cmmft_fc_open
+set_variable = { name = cmmft_fc_military_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_expected_count value = { value = -1 } }
+set_variable = { name = cmmft_fc_ministry_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_expected_count value = { value = -1 } }
+set_variable = { name = cmmft_fc_salary_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_expected_count value = { value = -1 } }
+remove_variable = cmmft_fc_active
+ remove_variable = cmmft_fc_ready
+ remove_variable = cmmft_fc_cancelled
+ remove_variable = cmmft_fc_failed
+ clear_variable_list = cmmft_fc_queue
+ clear_variable_list = cmmft_fc_recipients
+ save_temporary_scope_as = cmmft_fc_actor
+ set_variable = { name = cmmft_fc_payer value = scope:payer }
+ if = { limit = { NOT = { has_variable = cmmft_fc_generation } } set_variable = { name = cmmft_fc_generation value = 0 } }
+ change_variable = { name = cmmft_fc_generation add = 1 }
+ set_variable = { name = cmmft_fc_total value = 0 }
+ set_variable = { name = cmmft_fc_done value = 0 }
+ set_variable = { name = cmmft_fc_phase value = 0 }
+ set_variable = { name = cmmft_fc_restore_errors value = 0 }
+ set_variable = { name = cmmft_fc_date value = current_date }
+set_variable = { name = cmmft_fc_military_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_military_top
+clear_variable_list = cmmft_fc_military_rest
+set_variable = { name = cmmft_fc_ministry_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_ministry_top
+clear_variable_list = cmmft_fc_ministry_rest
+set_variable = { name = cmmft_fc_salary_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_forecast_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_predicted_sum_display value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum_display value = { value = 0 } }
+clear_variable_list = cmmft_fc_salary_top
+clear_variable_list = cmmft_fc_salary_rest
+scope:payer = {
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+every_vassal_or_below = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+every_courtier_or_guest = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes }
+save_temporary_scope_as = cmmft_fc_candidate
+scope:cmmft_fc_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_seen this = scope:cmmft_fc_candidate } } }
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+}
+}
+}
+set_variable = cmmft_fc_active
+
+} } }
+
+cmmft_fc_stop_gui = { scope = character effect = {
+
+ remove_variable = cmmft_fc_active
+ remove_variable = cmmft_fc_ready
+ set_variable = cmmft_fc_cancelled
+ clear_variable_list = cmmft_fc_queue
+ clear_variable_list = cmmft_fc_recipients
+ 
+} }
+cmmft_fc_close_gui = { scope = character effect = {
+
+remove_variable = cmmft_fc_open
+ remove_variable = cmmft_fc_active
+ remove_variable = cmmft_fc_ready
+ set_variable = cmmft_fc_cancelled
+ clear_variable_list = cmmft_fc_queue
+ clear_variable_list = cmmft_fc_recipients
+ 
+} }
+cmmft_fc_tick_0_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_fc_active var:cmmft_fc_phase = 0 exists = var:cmmft_fc_payer }
+save_temporary_scope_as = cmmft_fc_actor
+var:cmmft_fc_payer = { save_temporary_scope_as = cmmft_fc_payer }
+ordered_in_list = { variable = cmmft_fc_queue order_by = 0 max = 1 check_range_bounds = no
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = { remove_list_variable = { name = cmmft_fc_queue target = scope:cmmft_fc_row } }
+set_variable = { name = cmmft_fc_military_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_military_budget AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_military_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_military_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_military_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_military > 0 } set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = var:cmmft_fc_military_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_military } }
+if = { limit = { has_variable = cmmft_military_reserve_weight } change_variable = { name = cmmft_fc_military_ordinary_weight subtract = var:cmmft_military_reserve_weight } }
+if = { limit = { has_variable = cmmft_military_add_weight } change_variable = { name = cmmft_fc_military_ordinary_weight subtract = var:cmmft_military_add_weight } }
+set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = var:cmmft_fc_military_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_military_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_military_live_count add = 1 }
+ change_variable = { name = cmmft_fc_military_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_cost_direct }
+} }
+set_variable = { name = cmmft_fc_ministry_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_ministry_budget AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_ministry_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_ministry_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_ministry_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_ministries > 0 } set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = var:cmmft_fc_ministry_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_ministries } }
+if = { limit = { has_variable = cmmft_ministry_reserve_weight } change_variable = { name = cmmft_fc_ministry_ordinary_weight subtract = var:cmmft_ministry_reserve_weight } }
+if = { limit = { has_variable = cmmft_ministry_add_weight } change_variable = { name = cmmft_fc_ministry_ordinary_weight subtract = var:cmmft_ministry_add_weight } }
+set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = var:cmmft_fc_ministry_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_ministry_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_ministry_live_count add = 1 }
+ change_variable = { name = cmmft_fc_ministry_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_cost_direct }
+} }
+set_variable = { name = cmmft_fc_salary_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_salary_budget AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_salary_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_salary_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_salary_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_salaries > 0 } set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = var:cmmft_fc_salary_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_salaries } }
+if = { limit = { has_variable = cmmft_salary_reserve_weight } change_variable = { name = cmmft_fc_salary_ordinary_weight subtract = var:cmmft_salary_reserve_weight } }
+if = { limit = { has_variable = cmmft_salary_add_weight } change_variable = { name = cmmft_fc_salary_ordinary_weight subtract = var:cmmft_salary_add_weight } }
+set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = var:cmmft_fc_salary_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_salary_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_salary_live_count add = 1 }
+ change_variable = { name = cmmft_fc_salary_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_cost_direct }
+} }
+scope:cmmft_fc_actor = {
+change_variable = { name = cmmft_fc_done add = 1 }
+if = { limit = { OR = { scope:cmmft_fc_row.var:cmmft_fc_military_cost_direct > 0 scope:cmmft_fc_row.var:cmmft_fc_ministry_cost_direct > 0 scope:cmmft_fc_row.var:cmmft_fc_salary_cost_direct > 0 } } add_to_variable_list = { name = cmmft_fc_recipients target = scope:cmmft_fc_row } }
+}
+}
+if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_queue always = yes } } }
+set_variable = { name = cmmft_fc_closed value = { value = 1 } }
+set_variable = { name = cmmft_fc_military_closure_delta value = { value = var:cmmft_fc_military_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_military_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_military_live_count = var:cmmft_fc_military_expected_count } var:cmmft_fc_military_closure_delta > 0.01 var:cmmft_fc_military_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+set_variable = { name = cmmft_fc_ministry_closure_delta value = { value = var:cmmft_fc_ministry_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_ministry_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_ministry_live_count = var:cmmft_fc_ministry_expected_count } var:cmmft_fc_ministry_closure_delta > 0.01 var:cmmft_fc_ministry_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+set_variable = { name = cmmft_fc_salary_closure_delta value = { value = var:cmmft_fc_salary_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_salary_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_salary_live_count = var:cmmft_fc_salary_expected_count } var:cmmft_fc_salary_closure_delta > 0.01 var:cmmft_fc_salary_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+if = { limit = { var:cmmft_fc_restore_errors > 0 } set_variable = { name = cmmft_fc_closed value = 0 } }
+if = { limit = { var:cmmft_fc_closed = 1 }
+ remove_variable = cmmft_fc_active
+ set_variable = cmmft_fc_ready
+save_temporary_scope_as = cmmft_fc_actor
+var:cmmft_fc_payer = { save_temporary_scope_as = cmmft_fc_payer }
+set_variable = { name = cmmft_fc_military_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_military_top
+clear_variable_list = cmmft_fc_military_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_military_predicted_ordinary value = { value = var:cmmft_fc_military_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_reserve } set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = var:cmmft_military_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_add } set_variable = { name = cmmft_fc_military_predicted_extra value = { value = var:cmmft_military_add } }
+}
+set_variable = { name = cmmft_fc_military_prediction value = { value = var:cmmft_fc_military_predicted_ordinary add = var:cmmft_fc_military_predicted_fixed add = var:cmmft_fc_military_predicted_extra } }
+set_variable = { name = cmmft_fc_military_predicted_ordinary_display value = { value = var:cmmft_fc_military_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_fixed_display value = { value = var:cmmft_fc_military_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_extra_display value = { value = var:cmmft_fc_military_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_prediction_display value = { value = var:cmmft_fc_military_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_cost_direct_display value = { value = var:cmmft_fc_military_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_military_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_military_ordinary_weight > 0 var:cmmft_fc_military_predicted_fixed > 0 var:cmmft_fc_military_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_military_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_military_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_military_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_military_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction } }
+  change_variable = { name = cmmft_fc_military_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction }
+  change_variable = { name = cmmft_fc_military_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_military_predicted_sum_display value = { value = var:cmmft_fc_military_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_remaining_sum_display value = { value = var:cmmft_fc_military_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_military_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_military_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_ministry_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_ministry_top
+clear_variable_list = cmmft_fc_ministry_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary value = { value = var:cmmft_fc_ministry_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_reserve } set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = var:cmmft_ministry_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_add } set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = var:cmmft_ministry_add } }
+}
+set_variable = { name = cmmft_fc_ministry_prediction value = { value = var:cmmft_fc_ministry_predicted_ordinary add = var:cmmft_fc_ministry_predicted_fixed add = var:cmmft_fc_ministry_predicted_extra } }
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary_display value = { value = var:cmmft_fc_ministry_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed_display value = { value = var:cmmft_fc_ministry_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra_display value = { value = var:cmmft_fc_ministry_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_prediction_display value = { value = var:cmmft_fc_ministry_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_cost_direct_display value = { value = var:cmmft_fc_ministry_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_ministry_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_ministry_ordinary_weight > 0 var:cmmft_fc_ministry_predicted_fixed > 0 var:cmmft_fc_ministry_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_ministry_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_ministry_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_ministry_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_ministry_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction } }
+  change_variable = { name = cmmft_fc_ministry_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction }
+  change_variable = { name = cmmft_fc_ministry_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_ministry_predicted_sum_display value = { value = var:cmmft_fc_ministry_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum_display value = { value = var:cmmft_fc_ministry_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_ministry_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_ministry_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_salary_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_salary_top
+clear_variable_list = cmmft_fc_salary_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_salary_predicted_ordinary value = { value = var:cmmft_fc_salary_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_reserve } set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = var:cmmft_salary_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_add } set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = var:cmmft_salary_add } }
+}
+set_variable = { name = cmmft_fc_salary_prediction value = { value = var:cmmft_fc_salary_predicted_ordinary add = var:cmmft_fc_salary_predicted_fixed add = var:cmmft_fc_salary_predicted_extra } }
+set_variable = { name = cmmft_fc_salary_predicted_ordinary_display value = { value = var:cmmft_fc_salary_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed_display value = { value = var:cmmft_fc_salary_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra_display value = { value = var:cmmft_fc_salary_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_prediction_display value = { value = var:cmmft_fc_salary_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_cost_direct_display value = { value = var:cmmft_fc_salary_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_salary_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_salary_ordinary_weight > 0 var:cmmft_fc_salary_predicted_fixed > 0 var:cmmft_fc_salary_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_salary_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_salary_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_salary_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_salary_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction } }
+  change_variable = { name = cmmft_fc_salary_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction }
+  change_variable = { name = cmmft_fc_salary_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_salary_predicted_sum_display value = { value = var:cmmft_fc_salary_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum_display value = { value = var:cmmft_fc_salary_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_salary_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_salary_predicted_sum } }
+}
+
+}
+else_if = { limit = { NOT = { has_variable = cmmft_fc_expanded } }
+set_variable = cmmft_fc_expanded
+clear_variable_list = cmmft_fc_queue
+clear_variable_list = cmmft_fc_seen
+clear_variable_list = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_total value = { value = 0 } }
+set_variable = { name = cmmft_fc_done value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_sum value = { value = 0 } }
+scope:cmmft_fc_payer = { every_living_character = { limit = { is_alive = yes top_liege = scope:cmmft_fc_payer }
+ save_temporary_scope_as = cmmft_fc_candidate
+ scope:cmmft_fc_actor = {
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+} }
+
+}
+else = { remove_variable = cmmft_fc_active set_variable = cmmft_fc_failed  }
+}
+set_variable = { name = cmmft_fc_phase value = { value = 1 } }
+} } }
+cmmft_fc_tick_1_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_fc_active var:cmmft_fc_phase = 1 exists = var:cmmft_fc_payer }
+save_temporary_scope_as = cmmft_fc_actor
+var:cmmft_fc_payer = { save_temporary_scope_as = cmmft_fc_payer }
+ordered_in_list = { variable = cmmft_fc_queue order_by = 0 max = 1 check_range_bounds = no
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = { remove_list_variable = { name = cmmft_fc_queue target = scope:cmmft_fc_row } }
+set_variable = { name = cmmft_fc_military_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_military_budget AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_military_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_military_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_military_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_military > 0 } set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = var:cmmft_fc_military_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_military } }
+if = { limit = { has_variable = cmmft_military_reserve_weight } change_variable = { name = cmmft_fc_military_ordinary_weight subtract = var:cmmft_military_reserve_weight } }
+if = { limit = { has_variable = cmmft_military_add_weight } change_variable = { name = cmmft_fc_military_ordinary_weight subtract = var:cmmft_military_add_weight } }
+set_variable = { name = cmmft_fc_military_ordinary_weight value = { value = var:cmmft_fc_military_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_military_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_military_live_count add = 1 }
+ change_variable = { name = cmmft_fc_military_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_cost_direct }
+} }
+set_variable = { name = cmmft_fc_ministry_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_ministry_budget AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_ministry_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_ministry_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_ministry_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_ministries > 0 } set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = var:cmmft_fc_ministry_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_ministries } }
+if = { limit = { has_variable = cmmft_ministry_reserve_weight } change_variable = { name = cmmft_fc_ministry_ordinary_weight subtract = var:cmmft_ministry_reserve_weight } }
+if = { limit = { has_variable = cmmft_ministry_add_weight } change_variable = { name = cmmft_fc_ministry_ordinary_weight subtract = var:cmmft_ministry_add_weight } }
+set_variable = { name = cmmft_fc_ministry_ordinary_weight value = { value = var:cmmft_fc_ministry_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_ministry_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_ministry_live_count add = 1 }
+ change_variable = { name = cmmft_fc_ministry_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_cost_direct }
+} }
+set_variable = { name = cmmft_fc_salary_cost_direct value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = 0 } }
+if = { limit = { OR = { scope:cmmft_fc_actor = { has_variable = cmmft_fc_expanded } government_has_flag = government_uses_salary_budget AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+add_character_modifier = { modifier = cmmft_fc_salary_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+remove_character_modifier = cmmft_fc_salary_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_fc_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } }
+}
+if = { limit = { NOT = { scope:cmmft_fc_payer.var:cmmft_fc_exp_before = scope:cmmft_fc_payer.var:cmmft_fc_exp_after } }
+ scope:cmmft_fc_actor = { change_variable = { name = cmmft_fc_restore_errors add = 1 } }
+}
+set_variable = { name = cmmft_fc_salary_cost_direct value = { value = scope:cmmft_fc_payer.var:cmmft_fc_exp_before subtract = scope:cmmft_fc_payer.var:cmmft_fc_exp_during min = 0 } }
+if = { limit = { scope:cmmft_fc_payer.treasury_budget_base_rate_salaries > 0 } set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = var:cmmft_fc_salary_cost_direct divide = scope:cmmft_fc_payer.treasury_budget_base_rate_salaries } }
+if = { limit = { has_variable = cmmft_salary_reserve_weight } change_variable = { name = cmmft_fc_salary_ordinary_weight subtract = var:cmmft_salary_reserve_weight } }
+if = { limit = { has_variable = cmmft_salary_add_weight } change_variable = { name = cmmft_fc_salary_ordinary_weight subtract = var:cmmft_salary_add_weight } }
+set_variable = { name = cmmft_fc_salary_ordinary_weight value = { value = var:cmmft_fc_salary_ordinary_weight min = 0 } }
+}
+}
+if = { limit = { var:cmmft_fc_salary_cost_direct > 0 } scope:cmmft_fc_actor = {
+ change_variable = { name = cmmft_fc_salary_live_count add = 1 }
+ change_variable = { name = cmmft_fc_salary_live_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_cost_direct }
+} }
+scope:cmmft_fc_actor = {
+change_variable = { name = cmmft_fc_done add = 1 }
+if = { limit = { OR = { scope:cmmft_fc_row.var:cmmft_fc_military_cost_direct > 0 scope:cmmft_fc_row.var:cmmft_fc_ministry_cost_direct > 0 scope:cmmft_fc_row.var:cmmft_fc_salary_cost_direct > 0 } } add_to_variable_list = { name = cmmft_fc_recipients target = scope:cmmft_fc_row } }
+}
+}
+if = { limit = { NOT = { any_in_list = { variable = cmmft_fc_queue always = yes } } }
+set_variable = { name = cmmft_fc_closed value = { value = 1 } }
+set_variable = { name = cmmft_fc_military_closure_delta value = { value = var:cmmft_fc_military_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_military_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_military_live_count = var:cmmft_fc_military_expected_count } var:cmmft_fc_military_closure_delta > 0.01 var:cmmft_fc_military_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+set_variable = { name = cmmft_fc_ministry_closure_delta value = { value = var:cmmft_fc_ministry_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_ministry_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_ministry_live_count = var:cmmft_fc_ministry_expected_count } var:cmmft_fc_ministry_closure_delta > 0.01 var:cmmft_fc_ministry_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+set_variable = { name = cmmft_fc_salary_closure_delta value = { value = var:cmmft_fc_salary_live_sum subtract = scope:cmmft_fc_payer.var:cmmft_salary_actual_expense } }
+if = { limit = { OR = { NOT = { var:cmmft_fc_salary_live_count = var:cmmft_fc_salary_expected_count } var:cmmft_fc_salary_closure_delta > 0.01 var:cmmft_fc_salary_closure_delta < -0.01 } } set_variable = { name = cmmft_fc_closed value = 0 } }
+if = { limit = { var:cmmft_fc_restore_errors > 0 } set_variable = { name = cmmft_fc_closed value = 0 } }
+if = { limit = { var:cmmft_fc_closed = 1 }
+ remove_variable = cmmft_fc_active
+ set_variable = cmmft_fc_ready
+save_temporary_scope_as = cmmft_fc_actor
+var:cmmft_fc_payer = { save_temporary_scope_as = cmmft_fc_payer }
+set_variable = { name = cmmft_fc_military_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_military_top
+clear_variable_list = cmmft_fc_military_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_military_predicted_ordinary value = { value = var:cmmft_fc_military_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_reserve } set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = var:cmmft_military_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_add } set_variable = { name = cmmft_fc_military_predicted_extra value = { value = var:cmmft_military_add } }
+}
+set_variable = { name = cmmft_fc_military_prediction value = { value = var:cmmft_fc_military_predicted_ordinary add = var:cmmft_fc_military_predicted_fixed add = var:cmmft_fc_military_predicted_extra } }
+set_variable = { name = cmmft_fc_military_predicted_ordinary_display value = { value = var:cmmft_fc_military_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_fixed_display value = { value = var:cmmft_fc_military_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_extra_display value = { value = var:cmmft_fc_military_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_prediction_display value = { value = var:cmmft_fc_military_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_cost_direct_display value = { value = var:cmmft_fc_military_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_military_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_military_ordinary_weight > 0 var:cmmft_fc_military_predicted_fixed > 0 var:cmmft_fc_military_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_military_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_military_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_military_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_military_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction } }
+  change_variable = { name = cmmft_fc_military_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction }
+  change_variable = { name = cmmft_fc_military_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_military_predicted_sum_display value = { value = var:cmmft_fc_military_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_remaining_sum_display value = { value = var:cmmft_fc_military_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_military_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_military_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_ministry_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_ministry_top
+clear_variable_list = cmmft_fc_ministry_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary value = { value = var:cmmft_fc_ministry_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_reserve } set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = var:cmmft_ministry_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_add } set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = var:cmmft_ministry_add } }
+}
+set_variable = { name = cmmft_fc_ministry_prediction value = { value = var:cmmft_fc_ministry_predicted_ordinary add = var:cmmft_fc_ministry_predicted_fixed add = var:cmmft_fc_ministry_predicted_extra } }
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary_display value = { value = var:cmmft_fc_ministry_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed_display value = { value = var:cmmft_fc_ministry_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra_display value = { value = var:cmmft_fc_ministry_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_prediction_display value = { value = var:cmmft_fc_ministry_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_cost_direct_display value = { value = var:cmmft_fc_ministry_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_ministry_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_ministry_ordinary_weight > 0 var:cmmft_fc_ministry_predicted_fixed > 0 var:cmmft_fc_ministry_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_ministry_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_ministry_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_ministry_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_ministry_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction } }
+  change_variable = { name = cmmft_fc_ministry_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction }
+  change_variable = { name = cmmft_fc_ministry_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_ministry_predicted_sum_display value = { value = var:cmmft_fc_ministry_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum_display value = { value = var:cmmft_fc_ministry_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_ministry_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_ministry_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_salary_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_salary_top
+clear_variable_list = cmmft_fc_salary_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_salary_predicted_ordinary value = { value = var:cmmft_fc_salary_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_reserve } set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = var:cmmft_salary_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_add } set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = var:cmmft_salary_add } }
+}
+set_variable = { name = cmmft_fc_salary_prediction value = { value = var:cmmft_fc_salary_predicted_ordinary add = var:cmmft_fc_salary_predicted_fixed add = var:cmmft_fc_salary_predicted_extra } }
+set_variable = { name = cmmft_fc_salary_predicted_ordinary_display value = { value = var:cmmft_fc_salary_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed_display value = { value = var:cmmft_fc_salary_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra_display value = { value = var:cmmft_fc_salary_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_prediction_display value = { value = var:cmmft_fc_salary_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_cost_direct_display value = { value = var:cmmft_fc_salary_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_salary_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_salary_ordinary_weight > 0 var:cmmft_fc_salary_predicted_fixed > 0 var:cmmft_fc_salary_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_salary_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_salary_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_salary_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_salary_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction } }
+  change_variable = { name = cmmft_fc_salary_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction }
+  change_variable = { name = cmmft_fc_salary_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_salary_predicted_sum_display value = { value = var:cmmft_fc_salary_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum_display value = { value = var:cmmft_fc_salary_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_salary_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_salary_predicted_sum } }
+}
+
+}
+else_if = { limit = { NOT = { has_variable = cmmft_fc_expanded } }
+set_variable = cmmft_fc_expanded
+clear_variable_list = cmmft_fc_queue
+clear_variable_list = cmmft_fc_seen
+clear_variable_list = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_total value = { value = 0 } }
+set_variable = { name = cmmft_fc_done value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_live_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_count value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_live_sum value = { value = 0 } }
+scope:cmmft_fc_payer = { every_living_character = { limit = { is_alive = yes top_liege = scope:cmmft_fc_payer }
+ save_temporary_scope_as = cmmft_fc_candidate
+ scope:cmmft_fc_actor = {
+  add_to_variable_list = { name = cmmft_fc_queue target = scope:cmmft_fc_candidate }
+  add_to_variable_list = { name = cmmft_fc_seen target = scope:cmmft_fc_candidate }
+  change_variable = { name = cmmft_fc_total add = 1 }
+ }
+} }
+
+}
+else = { remove_variable = cmmft_fc_active set_variable = cmmft_fc_failed  }
+}
+set_variable = { name = cmmft_fc_phase value = { value = 0 } }
+} } }
+cmmft_fc_refresh_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_fc_ready exists = var:cmmft_fc_payer }
+save_temporary_scope_as = cmmft_fc_actor
+var:cmmft_fc_payer = { save_temporary_scope_as = cmmft_fc_payer }
+set_variable = { name = cmmft_fc_military_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_military_top
+clear_variable_list = cmmft_fc_military_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_military_predicted_ordinary value = { value = var:cmmft_fc_military_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_military_rate } }
+set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_military_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_reserve } set_variable = { name = cmmft_fc_military_predicted_fixed value = { value = var:cmmft_military_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_military_add } set_variable = { name = cmmft_fc_military_predicted_extra value = { value = var:cmmft_military_add } }
+}
+set_variable = { name = cmmft_fc_military_prediction value = { value = var:cmmft_fc_military_predicted_ordinary add = var:cmmft_fc_military_predicted_fixed add = var:cmmft_fc_military_predicted_extra } }
+set_variable = { name = cmmft_fc_military_predicted_ordinary_display value = { value = var:cmmft_fc_military_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_fixed_display value = { value = var:cmmft_fc_military_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_predicted_extra_display value = { value = var:cmmft_fc_military_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_prediction_display value = { value = var:cmmft_fc_military_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_cost_direct_display value = { value = var:cmmft_fc_military_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_military_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_military_ordinary_weight > 0 var:cmmft_fc_military_predicted_fixed > 0 var:cmmft_fc_military_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_military_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_military_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_military_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_military_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction } }
+  change_variable = { name = cmmft_fc_military_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_military_prediction }
+  change_variable = { name = cmmft_fc_military_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_military_predicted_sum_display value = { value = var:cmmft_fc_military_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_military_remaining_sum_display value = { value = var:cmmft_fc_military_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_military_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_military_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_ministry_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_ministry_top
+clear_variable_list = cmmft_fc_ministry_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary value = { value = var:cmmft_fc_ministry_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_ministry_rate } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_reserve } set_variable = { name = cmmft_fc_ministry_predicted_fixed value = { value = var:cmmft_ministry_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_ministry_add } set_variable = { name = cmmft_fc_ministry_predicted_extra value = { value = var:cmmft_ministry_add } }
+}
+set_variable = { name = cmmft_fc_ministry_prediction value = { value = var:cmmft_fc_ministry_predicted_ordinary add = var:cmmft_fc_ministry_predicted_fixed add = var:cmmft_fc_ministry_predicted_extra } }
+set_variable = { name = cmmft_fc_ministry_predicted_ordinary_display value = { value = var:cmmft_fc_ministry_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_fixed_display value = { value = var:cmmft_fc_ministry_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_predicted_extra_display value = { value = var:cmmft_fc_ministry_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_prediction_display value = { value = var:cmmft_fc_ministry_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_cost_direct_display value = { value = var:cmmft_fc_ministry_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_ministry_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_ministry_ordinary_weight > 0 var:cmmft_fc_ministry_predicted_fixed > 0 var:cmmft_fc_ministry_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_ministry_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_ministry_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_ministry_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_ministry_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction } }
+  change_variable = { name = cmmft_fc_ministry_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_ministry_prediction }
+  change_variable = { name = cmmft_fc_ministry_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_ministry_predicted_sum_display value = { value = var:cmmft_fc_ministry_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_ministry_remaining_sum_display value = { value = var:cmmft_fc_ministry_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_ministry_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_ministry_predicted_sum } }
+}
+set_variable = { name = cmmft_fc_salary_rate value = { value = scope:cmmft_fc_payer.cmmft_bp10_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_forecast_count value = { value = 0 } }
+clear_variable_list = cmmft_fc_salary_top
+clear_variable_list = cmmft_fc_salary_rest
+every_in_list = { variable = cmmft_fc_recipients
+set_variable = { name = cmmft_fc_salary_predicted_ordinary value = { value = var:cmmft_fc_salary_ordinary_weight multiply = scope:cmmft_fc_actor.var:cmmft_fc_salary_rate } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = 0 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = 0 } }
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_reserve } set_variable = { name = cmmft_fc_salary_predicted_fixed value = { value = var:cmmft_salary_reserve } }
+}
+if = { limit = { NOT = { this = scope:cmmft_fc_payer } has_variable = cmmft_salary_add } set_variable = { name = cmmft_fc_salary_predicted_extra value = { value = var:cmmft_salary_add } }
+}
+set_variable = { name = cmmft_fc_salary_prediction value = { value = var:cmmft_fc_salary_predicted_ordinary add = var:cmmft_fc_salary_predicted_fixed add = var:cmmft_fc_salary_predicted_extra } }
+set_variable = { name = cmmft_fc_salary_predicted_ordinary_display value = { value = var:cmmft_fc_salary_predicted_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_fixed_display value = { value = var:cmmft_fc_salary_predicted_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_predicted_extra_display value = { value = var:cmmft_fc_salary_predicted_extra round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_prediction_display value = { value = var:cmmft_fc_salary_prediction round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_cost_direct_display value = { value = var:cmmft_fc_salary_cost_direct round_to = 0.01 } }
+}
+ordered_in_list = { variable = cmmft_fc_recipients order_by = var:cmmft_fc_salary_prediction max = var:cmmft_fc_total check_range_bounds = no
+ limit = { OR = { var:cmmft_fc_salary_ordinary_weight > 0 var:cmmft_fc_salary_predicted_fixed > 0 var:cmmft_fc_salary_predicted_extra > 0 } }
+ save_temporary_scope_as = cmmft_fc_row
+ scope:cmmft_fc_actor = {
+  if = { limit = { var:cmmft_fc_salary_forecast_count < 10 } add_to_variable_list = { name = cmmft_fc_salary_top target = scope:cmmft_fc_row } }
+  else = { add_to_variable_list = { name = cmmft_fc_salary_rest target = scope:cmmft_fc_row } change_variable = { name = cmmft_fc_salary_remaining_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction } }
+  change_variable = { name = cmmft_fc_salary_predicted_sum add = scope:cmmft_fc_row.var:cmmft_fc_salary_prediction }
+  change_variable = { name = cmmft_fc_salary_forecast_count add = 1 }
+ }
+}
+set_variable = { name = cmmft_fc_salary_predicted_sum_display value = { value = var:cmmft_fc_salary_predicted_sum round_to = 0.01 } }
+set_variable = { name = cmmft_fc_salary_remaining_sum_display value = { value = var:cmmft_fc_salary_remaining_sum round_to = 0.01 } }
+scope:cmmft_fc_payer = { set_variable = { name = cmmft_salary_draft_expense value = { value = scope:cmmft_fc_actor.var:cmmft_fc_salary_predicted_sum } }
+}
+} } }
+
+cmmft_fc_expected_gui = { scope = character saved_scopes = { category receiver_count } effect = { if = { limit = { has_variable = cmmft_fc_open }
+if = { limit = { scope:category = 1 } set_variable = { name = cmmft_fc_military_expected_count value = { value = scope:receiver_count } }
+}
+if = { limit = { scope:category = 2 } set_variable = { name = cmmft_fc_ministry_expected_count value = { value = scope:receiver_count } }
+}
+if = { limit = { scope:category = 3 } set_variable = { name = cmmft_fc_salary_expected_count value = { value = scope:receiver_count } }
+}
+} } }
+
+# RF15 native-head fast forecast. Legacy full reader is no longer mounted by the budget window.
+cmmft_qf_native_meta_gui = { scope = character saved_scopes = { law_key category native_nodes native_rate native_count native_budget native_receivers } effect = { if = { limit = { has_variable = cmmft_qf_native_active }
+if = { limit = { scope:category = 1 } set_variable = { name = cmmft_qf_military_expected value = scope:native_nodes }
+set_variable = { name = cmmft_qf_military_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_military_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_military_native_budget value = scope:native_budget }
+set_variable = { name = cmmft_qf_military_native_receivers value = scope:native_receivers }
+}
+if = { limit = { scope:category = 2 } set_variable = { name = cmmft_qf_ministry_expected value = scope:native_nodes }
+set_variable = { name = cmmft_qf_ministry_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_ministry_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_ministry_native_budget value = scope:native_budget }
+set_variable = { name = cmmft_qf_ministry_native_receivers value = scope:native_receivers }
+}
+if = { limit = { scope:category = 3 } set_variable = { name = cmmft_qf_salary_expected value = scope:native_nodes }
+set_variable = { name = cmmft_qf_salary_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_salary_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_salary_native_budget value = scope:native_budget }
+set_variable = { name = cmmft_qf_salary_native_receivers value = scope:native_receivers }
+}
+if = {
+ limit = { NOT = { is_target_in_variable_list = { name = cmmft_qf_observed_law_groups target = scope:law_key } } }
+ add_to_variable_list = { name = cmmft_qf_observed_law_groups target = scope:law_key }
+ change_variable = { name = cmmft_qf_reported_group_count add = 1 }
+ if = { limit = { var:cmmft_qf_reported_group_count >= var:cmmft_qf_law_group_count } debug_log = "CMMFT_QF NATIVE_LAW_GROUPS_RECEIVED" }
+}
+if = {
+ limit = { var:cmmft_qf_reported_group_count >= var:cmmft_qf_law_group_count }
+ if = { limit = { var:cmmft_qf_military_expected < 0 } set_variable = { name = cmmft_qf_military_expected value = 0 } }
+ if = { limit = { var:cmmft_qf_ministry_expected < 0 } set_variable = { name = cmmft_qf_ministry_expected value = 0 } }
+ if = { limit = { var:cmmft_qf_salary_expected < 0 } set_variable = { name = cmmft_qf_salary_expected value = 0 } }
+}
+if = { limit = { var:cmmft_qf_reported_group_count >= var:cmmft_qf_law_group_count var:cmmft_qf_military_expected >= 0 var:cmmft_qf_military_name_count >= var:cmmft_qf_military_expected var:cmmft_qf_ministry_expected >= 0 var:cmmft_qf_ministry_name_count >= var:cmmft_qf_ministry_expected var:cmmft_qf_salary_expected >= 0 var:cmmft_qf_salary_name_count >= var:cmmft_qf_salary_expected } remove_variable = cmmft_qf_native_active set_variable = cmmft_qf_names_done debug_log = "CMMFT_QF NATIVE_NAMES_COMPLETE" }
+ 
+} } }
+cmmft_qf_native_name_gui = { scope = character saved_scopes = { category native_name native_amount } effect = { if = { limit = { has_variable = cmmft_qf_native_active }
+if = { limit = { scope:category = 1 NOT = { any_in_list = { variable = cmmft_qf_military_names this = scope:native_name } } } add_to_variable_list = { name = cmmft_qf_military_names target = scope:native_name } change_variable = { name = cmmft_qf_military_name_count add = 1 } change_variable = { name = cmmft_qf_native_total add = 1 }   }
+if = { limit = { scope:category = 2 NOT = { any_in_list = { variable = cmmft_qf_ministry_names this = scope:native_name } } } add_to_variable_list = { name = cmmft_qf_ministry_names target = scope:native_name } change_variable = { name = cmmft_qf_ministry_name_count add = 1 } change_variable = { name = cmmft_qf_native_total add = 1 }   }
+if = { limit = { scope:category = 3 NOT = { any_in_list = { variable = cmmft_qf_salary_names this = scope:native_name } } } add_to_variable_list = { name = cmmft_qf_salary_names target = scope:native_name } change_variable = { name = cmmft_qf_salary_name_count add = 1 } change_variable = { name = cmmft_qf_native_total add = 1 }   }
+if = { limit = { var:cmmft_qf_reported_group_count >= var:cmmft_qf_law_group_count var:cmmft_qf_military_expected >= 0 var:cmmft_qf_military_name_count >= var:cmmft_qf_military_expected var:cmmft_qf_ministry_expected >= 0 var:cmmft_qf_ministry_name_count >= var:cmmft_qf_ministry_expected var:cmmft_qf_salary_expected >= 0 var:cmmft_qf_salary_name_count >= var:cmmft_qf_salary_expected } remove_variable = cmmft_qf_native_active set_variable = cmmft_qf_names_done debug_log = "CMMFT_QF NATIVE_NAMES_COMPLETE" }
+} } }
+cmmft_qf_match_gui = { scope = character saved_scopes = { recipient a b c } effect = { if = { limit = { has_variable = cmmft_qf_match_active exists = scope:recipient NOT = { scope:recipient = { has_variable = cmmft_qf_seen_generation var:cmmft_qf_seen_generation = root.var:cmmft_qf_generation } } } save_temporary_scope_as = cmmft_qf_actor
+scope:recipient = { set_variable = { name = cmmft_qf_seen_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation } }
+if = { limit = { any_in_list = { variable = cmmft_qf_military_names this = scope:a } } change_variable = { name = cmmft_qf_military_a_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_military_link value = scope:a } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_military_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_military_matched target = scope:recipient } change_variable = { name = cmmft_qf_military_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_military_names this = scope:b } } change_variable = { name = cmmft_qf_military_b_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_military_link value = scope:b } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_military_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_military_matched target = scope:recipient } change_variable = { name = cmmft_qf_military_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_military_names this = scope:c } } change_variable = { name = cmmft_qf_military_c_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_military_link value = scope:c } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_military_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_military_matched target = scope:recipient } change_variable = { name = cmmft_qf_military_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_ministry_names this = scope:a } } change_variable = { name = cmmft_qf_ministry_a_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_ministry_link value = scope:a } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_ministry_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_ministry_matched target = scope:recipient } change_variable = { name = cmmft_qf_ministry_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_ministry_names this = scope:b } } change_variable = { name = cmmft_qf_ministry_b_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_ministry_link value = scope:b } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_ministry_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_ministry_matched target = scope:recipient } change_variable = { name = cmmft_qf_ministry_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_ministry_names this = scope:c } } change_variable = { name = cmmft_qf_ministry_c_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_ministry_link value = scope:c } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_ministry_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_ministry_matched target = scope:recipient } change_variable = { name = cmmft_qf_ministry_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_salary_names this = scope:a } } change_variable = { name = cmmft_qf_salary_a_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_salary_link value = scope:a } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_salary_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_salary_matched target = scope:recipient } change_variable = { name = cmmft_qf_salary_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_salary_names this = scope:b } } change_variable = { name = cmmft_qf_salary_b_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_salary_link value = scope:b } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_salary_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_salary_matched target = scope:recipient } change_variable = { name = cmmft_qf_salary_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+if = { limit = { any_in_list = { variable = cmmft_qf_salary_names this = scope:c } } change_variable = { name = cmmft_qf_salary_c_matches add = 1 } scope:recipient = { set_variable = { name = cmmft_qf_salary_link value = scope:c } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_salary_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_salary_matched target = scope:recipient } change_variable = { name = cmmft_qf_salary_match_count add = 1 } } if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_matched this = scope:recipient } } } add_to_variable_list = { name = cmmft_qf_matched target = scope:recipient } }   }
+change_variable = { name = cmmft_qf_done add = 1 }
+if = { limit = { var:cmmft_qf_done >= var:cmmft_qf_pool_count } remove_variable = cmmft_qf_match_active set_variable = cmmft_qf_match_done debug_log = "CMMFT_QF MATCH_COMPLETE"  }
+} } }
+
+cmmft_qf_amount_gui = { scope = character saved_scopes = { category native_name native_amount native_rate native_count native_budget } effect = { if = { limit = { has_variable = cmmft_qf_amount_active } save_temporary_scope_as = cmmft_qf_actor
+var:cmmft_qf_payer = { save_temporary_scope_as = cmmft_qf_payer }
+if = { limit = { scope:category = 1 NOT = { any_in_list = { variable = cmmft_qf_military_amount_seen this = scope:native_name } } }
+add_to_variable_list = { name = cmmft_qf_military_amount_seen target = scope:native_name }
+change_variable = { name = cmmft_qf_amount_rows add = 1 }
+change_variable = { name = cmmft_qf_military_native_sum add = scope:native_amount }
+set_variable = { name = cmmft_qf_military_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_military_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_military_native_budget value = scope:native_budget }
+ 
+every_in_list = { variable = cmmft_qf_military_matched limit = { has_variable = cmmft_qf_military_link var:cmmft_qf_military_link = scope:native_name }
+set_variable = { name = cmmft_qf_military_raw value = { value = scope:native_amount multiply = -1 } }
+set_variable = { name = cmmft_qf_military_weight value = 0 }
+if = { limit = { scope:native_rate > 0 } set_variable = { name = cmmft_qf_military_weight value = { value = var:cmmft_qf_military_raw divide = scope:native_rate } } }
+if = { limit = { has_variable = cmmft_military_reserve_weight } change_variable = { name = cmmft_qf_military_weight subtract = var:cmmft_military_reserve_weight } }
+if = { limit = { has_variable = cmmft_military_add_weight } change_variable = { name = cmmft_qf_military_weight subtract = var:cmmft_military_add_weight } }
+set_variable = { name = cmmft_qf_military_weight value = { value = var:cmmft_qf_military_weight min = 0 } }
+set_variable = { name = cmmft_qf_military_prediction value = { value = var:cmmft_qf_military_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_military_rate } }
+set_variable = { name = cmmft_qf_military_ordinary value = { value = var:cmmft_qf_military_prediction } }
+set_variable = { name = cmmft_qf_military_fixed value = 0 }
+set_variable = { name = cmmft_qf_military_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_military_reserve } change_variable = { name = cmmft_qf_military_prediction add = var:cmmft_military_reserve } set_variable = { name = cmmft_qf_military_fixed value = var:cmmft_military_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_military_add } change_variable = { name = cmmft_qf_military_prediction add = var:cmmft_military_add } set_variable = { name = cmmft_qf_military_extra value = var:cmmft_military_add } }
+set_variable = { name = cmmft_qf_military_ordinary_display value = { value = var:cmmft_qf_military_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_fixed_display value = { value = var:cmmft_qf_military_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_extra_display value = { value = var:cmmft_qf_military_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_prediction_display value = { value = var:cmmft_qf_military_prediction round_to = 0.01 } }
+ 
+scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_amount_matches add = 1 } }
+}
+}
+if = { limit = { scope:category = 2 NOT = { any_in_list = { variable = cmmft_qf_ministry_amount_seen this = scope:native_name } } }
+add_to_variable_list = { name = cmmft_qf_ministry_amount_seen target = scope:native_name }
+change_variable = { name = cmmft_qf_amount_rows add = 1 }
+change_variable = { name = cmmft_qf_ministry_native_sum add = scope:native_amount }
+set_variable = { name = cmmft_qf_ministry_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_ministry_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_ministry_native_budget value = scope:native_budget }
+ 
+every_in_list = { variable = cmmft_qf_ministry_matched limit = { has_variable = cmmft_qf_ministry_link var:cmmft_qf_ministry_link = scope:native_name }
+set_variable = { name = cmmft_qf_ministry_raw value = { value = scope:native_amount multiply = -1 } }
+set_variable = { name = cmmft_qf_ministry_weight value = 0 }
+if = { limit = { scope:native_rate > 0 } set_variable = { name = cmmft_qf_ministry_weight value = { value = var:cmmft_qf_ministry_raw divide = scope:native_rate } } }
+if = { limit = { has_variable = cmmft_ministry_reserve_weight } change_variable = { name = cmmft_qf_ministry_weight subtract = var:cmmft_ministry_reserve_weight } }
+if = { limit = { has_variable = cmmft_ministry_add_weight } change_variable = { name = cmmft_qf_ministry_weight subtract = var:cmmft_ministry_add_weight } }
+set_variable = { name = cmmft_qf_ministry_weight value = { value = var:cmmft_qf_ministry_weight min = 0 } }
+set_variable = { name = cmmft_qf_ministry_prediction value = { value = var:cmmft_qf_ministry_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_ministry_rate } }
+set_variable = { name = cmmft_qf_ministry_ordinary value = { value = var:cmmft_qf_ministry_prediction } }
+set_variable = { name = cmmft_qf_ministry_fixed value = 0 }
+set_variable = { name = cmmft_qf_ministry_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_ministry_reserve } change_variable = { name = cmmft_qf_ministry_prediction add = var:cmmft_ministry_reserve } set_variable = { name = cmmft_qf_ministry_fixed value = var:cmmft_ministry_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_ministry_add } change_variable = { name = cmmft_qf_ministry_prediction add = var:cmmft_ministry_add } set_variable = { name = cmmft_qf_ministry_extra value = var:cmmft_ministry_add } }
+set_variable = { name = cmmft_qf_ministry_ordinary_display value = { value = var:cmmft_qf_ministry_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_fixed_display value = { value = var:cmmft_qf_ministry_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_extra_display value = { value = var:cmmft_qf_ministry_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_prediction_display value = { value = var:cmmft_qf_ministry_prediction round_to = 0.01 } }
+ 
+scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_amount_matches add = 1 } }
+}
+}
+if = { limit = { scope:category = 3 NOT = { any_in_list = { variable = cmmft_qf_salary_amount_seen this = scope:native_name } } }
+add_to_variable_list = { name = cmmft_qf_salary_amount_seen target = scope:native_name }
+change_variable = { name = cmmft_qf_amount_rows add = 1 }
+change_variable = { name = cmmft_qf_salary_native_sum add = scope:native_amount }
+set_variable = { name = cmmft_qf_salary_native_rate value = scope:native_rate }
+set_variable = { name = cmmft_qf_salary_native_count value = scope:native_count }
+set_variable = { name = cmmft_qf_salary_native_budget value = scope:native_budget }
+ 
+every_in_list = { variable = cmmft_qf_salary_matched limit = { has_variable = cmmft_qf_salary_link var:cmmft_qf_salary_link = scope:native_name }
+set_variable = { name = cmmft_qf_salary_raw value = { value = scope:native_amount multiply = -1 } }
+set_variable = { name = cmmft_qf_salary_weight value = 0 }
+if = { limit = { scope:native_rate > 0 } set_variable = { name = cmmft_qf_salary_weight value = { value = var:cmmft_qf_salary_raw divide = scope:native_rate } } }
+if = { limit = { has_variable = cmmft_salary_reserve_weight } change_variable = { name = cmmft_qf_salary_weight subtract = var:cmmft_salary_reserve_weight } }
+if = { limit = { has_variable = cmmft_salary_add_weight } change_variable = { name = cmmft_qf_salary_weight subtract = var:cmmft_salary_add_weight } }
+set_variable = { name = cmmft_qf_salary_weight value = { value = var:cmmft_qf_salary_weight min = 0 } }
+set_variable = { name = cmmft_qf_salary_prediction value = { value = var:cmmft_qf_salary_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_salary_rate } }
+set_variable = { name = cmmft_qf_salary_ordinary value = { value = var:cmmft_qf_salary_prediction } }
+set_variable = { name = cmmft_qf_salary_fixed value = 0 }
+set_variable = { name = cmmft_qf_salary_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_salary_reserve } change_variable = { name = cmmft_qf_salary_prediction add = var:cmmft_salary_reserve } set_variable = { name = cmmft_qf_salary_fixed value = var:cmmft_salary_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } has_variable = cmmft_salary_add } change_variable = { name = cmmft_qf_salary_prediction add = var:cmmft_salary_add } set_variable = { name = cmmft_qf_salary_extra value = var:cmmft_salary_add } }
+set_variable = { name = cmmft_qf_salary_ordinary_display value = { value = var:cmmft_qf_salary_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_fixed_display value = { value = var:cmmft_qf_salary_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_extra_display value = { value = var:cmmft_qf_salary_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_prediction_display value = { value = var:cmmft_qf_salary_prediction round_to = 0.01 } }
+ 
+scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_amount_matches add = 1 } }
+}
+}
+if = { limit = { var:cmmft_qf_amount_rows >= var:cmmft_qf_native_total } remove_variable = cmmft_qf_amount_active set_variable = cmmft_qf_amount_done }
+} } }
+
+cmmft_qf_start_gui = { scope = character saved_scopes = { payer row_total } effect = { if = { limit = { has_variable = cmmft_qf_open NOT = { has_variable = cmmft_qf_cancelled } scope:payer = { OR = { government_has_flag = government_uses_military_budget government_has_flag = government_uses_ministry_budget government_has_flag = government_uses_salary_budget } } }
+remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_names_done remove_variable = cmmft_qf_match_done remove_variable = cmmft_qf_amount_done remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_amount_mount clear_variable_list = cmmft_qf_pool
+set_variable = { name = cmmft_qf_payer value = scope:payer }
+set_variable = cmmft_qf_open
+remove_variable = cmmft_qf_ready
+remove_variable = cmmft_qf_cancelled
+remove_variable = cmmft_qf_amount_active
+set_variable = { name = cmmft_qf_amount_rows value = 0 }
+set_variable = { name = cmmft_qf_amount_matches value = 0 }
+clear_variable_list = cmmft_qf_military_amount_seen
+clear_variable_list = cmmft_qf_military_display
+set_variable = { name = cmmft_qf_military_native_sum value = 0 }
+clear_variable_list = cmmft_qf_ministry_amount_seen
+clear_variable_list = cmmft_qf_ministry_display
+set_variable = { name = cmmft_qf_ministry_native_sum value = 0 }
+clear_variable_list = cmmft_qf_salary_amount_seen
+clear_variable_list = cmmft_qf_salary_display
+set_variable = { name = cmmft_qf_salary_native_sum value = 0 }
+
+save_temporary_scope_as = cmmft_qf_actor
+clear_variable_list = cmmft_qf_pool
+clear_variable_list = cmmft_qf_matched
+set_variable = { name = cmmft_qf_pool_count value = 0 }
+set_variable = { name = cmmft_qf_done value = 0 }
+set_variable = { name = cmmft_qf_restore_errors value = 0 }
+set_variable = { name = cmmft_qf_sample_count value = 0 }
+set_variable = { name = cmmft_qf_sample_done value = 0 }
+set_variable = { name = cmmft_qf_sample_phase value = 0 }
+set_variable = { name = cmmft_qf_native_total value = 0 }
+clear_variable_list = cmmft_qf_observed_law_groups
+set_variable = { name = cmmft_qf_reported_group_count value = 0 }
+set_variable = { name = cmmft_qf_law_group_count value = scope:row_total }
+set_variable = { name = cmmft_qf_military_expected value = -1 }
+set_variable = { name = cmmft_qf_military_native_rate value = 0 }
+set_variable = { name = cmmft_qf_military_native_budget value = 0 }
+set_variable = { name = cmmft_qf_military_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_military_native_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_expected value = -1 }
+set_variable = { name = cmmft_qf_ministry_native_rate value = 0 }
+set_variable = { name = cmmft_qf_ministry_native_budget value = 0 }
+set_variable = { name = cmmft_qf_ministry_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_ministry_native_count value = 0 }
+set_variable = { name = cmmft_qf_salary_expected value = -1 }
+set_variable = { name = cmmft_qf_salary_native_rate value = 0 }
+set_variable = { name = cmmft_qf_salary_native_budget value = 0 }
+set_variable = { name = cmmft_qf_salary_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_salary_native_count value = 0 }
+remove_variable = cmmft_qf_match_active
+if = { limit = { NOT = { has_variable = cmmft_qf_generation } } set_variable = { name = cmmft_qf_generation value = 0 } }
+change_variable = { name = cmmft_qf_generation add = 1 }
+clear_variable_list = cmmft_qf_military_names
+clear_variable_list = cmmft_qf_military_matched
+set_variable = { name = cmmft_qf_military_name_count value = 0 }
+set_variable = { name = cmmft_qf_military_match_count value = 0 }
+set_variable = { name = cmmft_qf_military_a_matches value = 0 }
+set_variable = { name = cmmft_qf_military_b_matches value = 0 }
+set_variable = { name = cmmft_qf_military_c_matches value = 0 }
+clear_variable_list = cmmft_qf_ministry_names
+clear_variable_list = cmmft_qf_ministry_matched
+set_variable = { name = cmmft_qf_ministry_name_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_match_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_a_matches value = 0 }
+set_variable = { name = cmmft_qf_ministry_b_matches value = 0 }
+set_variable = { name = cmmft_qf_ministry_c_matches value = 0 }
+clear_variable_list = cmmft_qf_salary_names
+clear_variable_list = cmmft_qf_salary_matched
+set_variable = { name = cmmft_qf_salary_name_count value = 0 }
+set_variable = { name = cmmft_qf_salary_match_count value = 0 }
+set_variable = { name = cmmft_qf_salary_a_matches value = 0 }
+set_variable = { name = cmmft_qf_salary_b_matches value = 0 }
+set_variable = { name = cmmft_qf_salary_c_matches value = 0 }
+scope:payer = {
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+every_vassal_or_below = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+every_courtier_or_guest = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+}
+if = {
+ limit = { scope:row_total > 0 }
+ set_variable = cmmft_qf_native_active
+ add_to_variable_list = { name = cmmft_qf_name_mount target = this }
+}
+else = { set_variable = cmmft_qf_names_done }
+debug_log = "CMMFT_QF BEGIN"
+
+
+} } }
+cmmft_qf_open_gui = { scope = character saved_scopes = { payer row_total } effect = { if = { limit = { exists = scope:payer scope:payer = { OR = { government_has_flag = government_uses_military_budget government_has_flag = government_uses_ministry_budget government_has_flag = government_uses_salary_budget } } NOT = { has_variable = cmmft_qf_open } }
+remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_names_done remove_variable = cmmft_qf_match_done remove_variable = cmmft_qf_amount_done remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_amount_mount clear_variable_list = cmmft_qf_pool
+set_variable = { name = cmmft_qf_payer value = scope:payer }
+set_variable = cmmft_qf_open
+remove_variable = cmmft_qf_ready
+remove_variable = cmmft_qf_cancelled
+remove_variable = cmmft_qf_amount_active
+set_variable = { name = cmmft_qf_amount_rows value = 0 }
+set_variable = { name = cmmft_qf_amount_matches value = 0 }
+clear_variable_list = cmmft_qf_military_amount_seen
+clear_variable_list = cmmft_qf_military_display
+set_variable = { name = cmmft_qf_military_native_sum value = 0 }
+clear_variable_list = cmmft_qf_ministry_amount_seen
+clear_variable_list = cmmft_qf_ministry_display
+set_variable = { name = cmmft_qf_ministry_native_sum value = 0 }
+clear_variable_list = cmmft_qf_salary_amount_seen
+clear_variable_list = cmmft_qf_salary_display
+set_variable = { name = cmmft_qf_salary_native_sum value = 0 }
+
+save_temporary_scope_as = cmmft_qf_actor
+clear_variable_list = cmmft_qf_pool
+clear_variable_list = cmmft_qf_matched
+set_variable = { name = cmmft_qf_pool_count value = 0 }
+set_variable = { name = cmmft_qf_done value = 0 }
+set_variable = { name = cmmft_qf_restore_errors value = 0 }
+set_variable = { name = cmmft_qf_sample_count value = 0 }
+set_variable = { name = cmmft_qf_sample_done value = 0 }
+set_variable = { name = cmmft_qf_sample_phase value = 0 }
+set_variable = { name = cmmft_qf_native_total value = 0 }
+clear_variable_list = cmmft_qf_observed_law_groups
+set_variable = { name = cmmft_qf_reported_group_count value = 0 }
+set_variable = { name = cmmft_qf_law_group_count value = scope:row_total }
+set_variable = { name = cmmft_qf_military_expected value = -1 }
+set_variable = { name = cmmft_qf_military_native_rate value = 0 }
+set_variable = { name = cmmft_qf_military_native_budget value = 0 }
+set_variable = { name = cmmft_qf_military_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_military_native_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_expected value = -1 }
+set_variable = { name = cmmft_qf_ministry_native_rate value = 0 }
+set_variable = { name = cmmft_qf_ministry_native_budget value = 0 }
+set_variable = { name = cmmft_qf_ministry_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_ministry_native_count value = 0 }
+set_variable = { name = cmmft_qf_salary_expected value = -1 }
+set_variable = { name = cmmft_qf_salary_native_rate value = 0 }
+set_variable = { name = cmmft_qf_salary_native_budget value = 0 }
+set_variable = { name = cmmft_qf_salary_native_receivers value = 0 }
+
+set_variable = { name = cmmft_qf_salary_native_count value = 0 }
+remove_variable = cmmft_qf_match_active
+if = { limit = { NOT = { has_variable = cmmft_qf_generation } } set_variable = { name = cmmft_qf_generation value = 0 } }
+change_variable = { name = cmmft_qf_generation add = 1 }
+clear_variable_list = cmmft_qf_military_names
+clear_variable_list = cmmft_qf_military_matched
+set_variable = { name = cmmft_qf_military_name_count value = 0 }
+set_variable = { name = cmmft_qf_military_match_count value = 0 }
+set_variable = { name = cmmft_qf_military_a_matches value = 0 }
+set_variable = { name = cmmft_qf_military_b_matches value = 0 }
+set_variable = { name = cmmft_qf_military_c_matches value = 0 }
+clear_variable_list = cmmft_qf_ministry_names
+clear_variable_list = cmmft_qf_ministry_matched
+set_variable = { name = cmmft_qf_ministry_name_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_match_count value = 0 }
+set_variable = { name = cmmft_qf_ministry_a_matches value = 0 }
+set_variable = { name = cmmft_qf_ministry_b_matches value = 0 }
+set_variable = { name = cmmft_qf_ministry_c_matches value = 0 }
+clear_variable_list = cmmft_qf_salary_names
+clear_variable_list = cmmft_qf_salary_matched
+set_variable = { name = cmmft_qf_salary_name_count value = 0 }
+set_variable = { name = cmmft_qf_salary_match_count value = 0 }
+set_variable = { name = cmmft_qf_salary_a_matches value = 0 }
+set_variable = { name = cmmft_qf_salary_b_matches value = 0 }
+set_variable = { name = cmmft_qf_salary_c_matches value = 0 }
+scope:payer = {
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+every_vassal_or_below = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+every_courtier_or_guest = { limit = { is_alive = yes OR = { AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_military_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_ministry_budget } AND = { highest_held_title_tier >= tier_county government_has_flag = government_uses_salary_budget } AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes }
+save_temporary_scope_as = cmmft_qf_candidate
+scope:cmmft_qf_actor = {
+ if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_pool this = scope:cmmft_qf_candidate } } }
+  add_to_variable_list = { name = cmmft_qf_pool target = scope:cmmft_qf_candidate }
+  change_variable = { name = cmmft_qf_pool_count add = 1 }
+ }
+}
+}
+}
+if = {
+ limit = { scope:row_total > 0 }
+ set_variable = cmmft_qf_native_active
+ add_to_variable_list = { name = cmmft_qf_name_mount target = this }
+}
+else = { set_variable = cmmft_qf_names_done }
+debug_log = "CMMFT_QF BEGIN"
+
+
+} } }
+cmmft_qf_stop_gui = { scope = character effect = { cmmft_budget_opinion_clear_effect = yes clear_variable_list = cmmft_qf_observed_law_groups remove_variable = cmmft_qf_reported_group_count remove_variable = cmmft_qf_law_group_count  remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_names_done remove_variable = cmmft_qf_match_done remove_variable = cmmft_qf_amount_done remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_amount_mount clear_variable_list = cmmft_qf_pool
+ remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_pool set_variable = cmmft_qf_cancelled debug_log = "CMMFT_QF CANCELLED" } }
+cmmft_qf_close_gui = { scope = character effect = { cmmft_budget_opinion_clear_effect = yes clear_variable_list = cmmft_qf_observed_law_groups remove_variable = cmmft_qf_reported_group_count remove_variable = cmmft_qf_law_group_count  remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_names_done remove_variable = cmmft_qf_match_done remove_variable = cmmft_qf_amount_done remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_amount_mount clear_variable_list = cmmft_qf_pool
+ remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_pool set_variable = cmmft_qf_cancelled remove_variable = cmmft_qf_open debug_log = "CMMFT_QF CLOSED" } }
+
+cmmft_qf_invalidate_gui = { scope = character effect = { cmmft_budget_opinion_clear_effect = yes clear_variable_list = cmmft_qf_observed_law_groups remove_variable = cmmft_qf_reported_group_count remove_variable = cmmft_qf_law_group_count  remove_variable = cmmft_qf_cancelled remove_variable = cmmft_qf_native_active remove_variable = cmmft_qf_match_active remove_variable = cmmft_qf_amount_active remove_variable = cmmft_qf_names_done remove_variable = cmmft_qf_match_done remove_variable = cmmft_qf_amount_done remove_variable = cmmft_qf_ready remove_variable = cmmft_qf_sample_active remove_variable = cmmft_qf_final_pending remove_variable = cmmft_qf_failed clear_variable_list = cmmft_qf_sample_queue clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_amount_mount clear_variable_list = cmmft_qf_pool } }
+cmmft_qf_retire_names_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_qf_names_done } remove_variable = cmmft_qf_names_done clear_variable_list = cmmft_qf_name_mount clear_variable_list = cmmft_qf_observed_law_groups
+remove_variable = cmmft_qf_reported_group_count remove_variable = cmmft_qf_law_group_count
+if = { limit = { var:cmmft_qf_native_total > 0 } set_variable = cmmft_qf_match_active }
+else = { clear_variable_list = cmmft_qf_pool set_variable = cmmft_qf_amount_done } } } }
+cmmft_qf_retire_match_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_qf_match_done } remove_variable = cmmft_qf_match_done clear_variable_list = cmmft_qf_pool if = { limit = { var:cmmft_qf_native_total > 0 } add_to_variable_list = { name = cmmft_qf_amount_mount target = this } set_variable = cmmft_qf_amount_active } else = { set_variable = cmmft_qf_amount_done } } } }
+
+cmmft_qf_retire_amount_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_qf_amount_done }
+remove_variable = cmmft_qf_amount_done clear_variable_list = cmmft_qf_amount_mount save_temporary_scope_as = cmmft_qf_actor
+var:cmmft_qf_payer = { save_temporary_scope_as = cmmft_qf_payer }
+clear_variable_list = cmmft_qf_sample_queue
+if = { limit = { var:cmmft_qf_military_native_rate <= 0 } every_in_list = { variable = cmmft_qf_military_matched set_variable = { name = cmmft_qf_military_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+} }
+if = { limit = { var:cmmft_qf_ministry_native_rate <= 0 } every_in_list = { variable = cmmft_qf_ministry_matched set_variable = { name = cmmft_qf_ministry_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+} }
+if = { limit = { var:cmmft_qf_salary_native_rate <= 0 } every_in_list = { variable = cmmft_qf_salary_matched set_variable = { name = cmmft_qf_salary_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+} }
+scope:cmmft_qf_payer = { every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_qf_payer NOT = { this = scope:cmmft_qf_payer } }
+save_temporary_scope_as = cmmft_qf_row
+if = { limit = { OR = { AND = { has_variable = cmmft_military_reserve var:cmmft_military_reserve > 0 } AND = { has_variable = cmmft_military_add var:cmmft_military_add > 0 } } NOT = { scope:cmmft_qf_actor = { any_in_list = { variable = cmmft_qf_military_matched this = scope:cmmft_qf_row } } } }
+set_variable = { name = cmmft_qf_military_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_military_matched target = scope:cmmft_qf_row } }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+}
+if = { limit = { OR = { AND = { has_variable = cmmft_ministry_reserve var:cmmft_ministry_reserve > 0 } AND = { has_variable = cmmft_ministry_add var:cmmft_ministry_add > 0 } } NOT = { scope:cmmft_qf_actor = { any_in_list = { variable = cmmft_qf_ministry_matched this = scope:cmmft_qf_row } } } }
+set_variable = { name = cmmft_qf_ministry_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_ministry_matched target = scope:cmmft_qf_row } }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+}
+if = { limit = { OR = { AND = { has_variable = cmmft_salary_reserve var:cmmft_salary_reserve > 0 } AND = { has_variable = cmmft_salary_add var:cmmft_salary_add > 0 } } NOT = { scope:cmmft_qf_actor = { any_in_list = { variable = cmmft_qf_salary_matched this = scope:cmmft_qf_row } } } }
+set_variable = { name = cmmft_qf_salary_sample_generation value = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_salary_matched target = scope:cmmft_qf_row } }
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue this = scope:cmmft_qf_row } } } add_to_variable_list = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_sample_count add = 1 } } }
+}
+} }
+if = { limit = { var:cmmft_qf_sample_count > 0 } set_variable = cmmft_qf_sample_active } else = { set_variable = cmmft_qf_final_pending }
+} } }
+
+cmmft_qf_sample_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_qf_open has_variable = cmmft_qf_sample_active NOT = { has_variable = cmmft_qf_cancelled } }
+save_temporary_scope_as = cmmft_qf_actor
+var:cmmft_qf_payer = { save_temporary_scope_as = cmmft_qf_payer }
+ordered_in_list = { variable = cmmft_qf_sample_queue order_by = 0 max = 1 check_range_bounds = no
+ save_temporary_scope_as = cmmft_qf_row
+ scope:cmmft_qf_actor = { remove_list_variable = { name = cmmft_qf_sample_queue target = scope:cmmft_qf_row } }
+if = { limit = { has_variable = cmmft_qf_military_sample_generation var:cmmft_qf_military_sample_generation = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+set_variable = { name = cmmft_qf_military_weight value = 0 }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+add_character_modifier = { modifier = cmmft_fc_military_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+remove_character_modifier = cmmft_fc_military_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+if = { limit = { NOT = { scope:cmmft_qf_payer.var:cmmft_qf_exp_before = scope:cmmft_qf_payer.var:cmmft_qf_exp_after } } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_restore_errors add = 1 } set_variable = cmmft_qf_failed } }
+if = { limit = { scope:cmmft_qf_payer.treasury_budget_base_rate_military > 0 }
+set_variable = { name = cmmft_qf_military_weight value = { value = scope:cmmft_qf_payer.var:cmmft_qf_exp_before subtract = scope:cmmft_qf_payer.var:cmmft_qf_exp_during min = 0 divide = scope:cmmft_qf_payer.treasury_budget_base_rate_military } }
+if = { limit = { has_variable = cmmft_military_reserve_weight } change_variable = { name = cmmft_qf_military_weight subtract = var:cmmft_military_reserve_weight } }
+if = { limit = { has_variable = cmmft_military_add_weight } change_variable = { name = cmmft_qf_military_weight subtract = var:cmmft_military_add_weight } }
+set_variable = { name = cmmft_qf_military_weight value = { value = var:cmmft_qf_military_weight min = 0 } }
+}
+debug_log = "CMMFT_QF SUPPLEMENT military [THIS.Char.GetID]"
+}
+if = { limit = { has_variable = cmmft_qf_ministry_sample_generation var:cmmft_qf_ministry_sample_generation = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+set_variable = { name = cmmft_qf_ministry_weight value = 0 }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+add_character_modifier = { modifier = cmmft_fc_ministry_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+remove_character_modifier = cmmft_fc_ministry_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+if = { limit = { NOT = { scope:cmmft_qf_payer.var:cmmft_qf_exp_before = scope:cmmft_qf_payer.var:cmmft_qf_exp_after } } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_restore_errors add = 1 } set_variable = cmmft_qf_failed } }
+if = { limit = { scope:cmmft_qf_payer.treasury_budget_base_rate_ministries > 0 }
+set_variable = { name = cmmft_qf_ministry_weight value = { value = scope:cmmft_qf_payer.var:cmmft_qf_exp_before subtract = scope:cmmft_qf_payer.var:cmmft_qf_exp_during min = 0 divide = scope:cmmft_qf_payer.treasury_budget_base_rate_ministries } }
+if = { limit = { has_variable = cmmft_ministry_reserve_weight } change_variable = { name = cmmft_qf_ministry_weight subtract = var:cmmft_ministry_reserve_weight } }
+if = { limit = { has_variable = cmmft_ministry_add_weight } change_variable = { name = cmmft_qf_ministry_weight subtract = var:cmmft_ministry_add_weight } }
+set_variable = { name = cmmft_qf_ministry_weight value = { value = var:cmmft_qf_ministry_weight min = 0 } }
+}
+debug_log = "CMMFT_QF SUPPLEMENT ministry [THIS.Char.GetID]"
+}
+if = { limit = { has_variable = cmmft_qf_salary_sample_generation var:cmmft_qf_salary_sample_generation = scope:cmmft_qf_actor.var:cmmft_qf_generation }
+set_variable = { name = cmmft_qf_salary_weight value = 0 }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_before value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+add_character_modifier = { modifier = cmmft_fc_salary_suppression }
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_during value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+remove_character_modifier = cmmft_fc_salary_suppression
+scriptedtests_recalculate_character_modifier = yes
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_qf_exp_after value = { value = monthly_character_treasury_income subtract = monthly_character_treasury_balance } } }
+if = { limit = { NOT = { scope:cmmft_qf_payer.var:cmmft_qf_exp_before = scope:cmmft_qf_payer.var:cmmft_qf_exp_after } } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_restore_errors add = 1 } set_variable = cmmft_qf_failed } }
+if = { limit = { scope:cmmft_qf_payer.treasury_budget_base_rate_salaries > 0 }
+set_variable = { name = cmmft_qf_salary_weight value = { value = scope:cmmft_qf_payer.var:cmmft_qf_exp_before subtract = scope:cmmft_qf_payer.var:cmmft_qf_exp_during min = 0 divide = scope:cmmft_qf_payer.treasury_budget_base_rate_salaries } }
+if = { limit = { has_variable = cmmft_salary_reserve_weight } change_variable = { name = cmmft_qf_salary_weight subtract = var:cmmft_salary_reserve_weight } }
+if = { limit = { has_variable = cmmft_salary_add_weight } change_variable = { name = cmmft_qf_salary_weight subtract = var:cmmft_salary_add_weight } }
+set_variable = { name = cmmft_qf_salary_weight value = { value = var:cmmft_qf_salary_weight min = 0 } }
+}
+debug_log = "CMMFT_QF SUPPLEMENT salary [THIS.Char.GetID]"
+}
+scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_sample_done add = 1 } }
+}
+if = { limit = { NOT = { any_in_list = { variable = cmmft_qf_sample_queue always = yes } } } remove_variable = cmmft_qf_sample_active set_variable = cmmft_qf_final_pending }
+if = { limit = { var:cmmft_qf_sample_phase = 0 } set_variable = { name = cmmft_qf_sample_phase value = 1 } } else = { set_variable = { name = cmmft_qf_sample_phase value = 0 } }
+} } }
+cmmft_qf_finalize_gui = { scope = character effect = { if = { limit = { has_variable = cmmft_qf_open has_variable = cmmft_qf_final_pending NOT = { has_variable = cmmft_qf_cancelled } NOT = { has_variable = cmmft_qf_failed } }
+remove_variable = cmmft_qf_final_pending save_temporary_scope_as = cmmft_qf_actor
+var:cmmft_qf_payer = { save_temporary_scope_as = cmmft_qf_payer }
+every_in_list = { variable = cmmft_qf_military_matched
+set_variable = { name = cmmft_qf_military_ordinary value = { value = var:cmmft_qf_military_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_military_rate } }
+set_variable = { name = cmmft_qf_military_fixed value = 0 } set_variable = { name = cmmft_qf_military_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_military_reserve } set_variable = { name = cmmft_qf_military_fixed value = var:cmmft_military_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_military_add } set_variable = { name = cmmft_qf_military_extra value = var:cmmft_military_add } }
+set_variable = { name = cmmft_qf_military_prediction value = { value = var:cmmft_qf_military_ordinary add = var:cmmft_qf_military_fixed add = var:cmmft_qf_military_extra } }
+set_variable = { name = cmmft_qf_military_ordinary_display value = { value = var:cmmft_qf_military_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_fixed_display value = { value = var:cmmft_qf_military_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_extra_display value = { value = var:cmmft_qf_military_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_prediction_display value = { value = var:cmmft_qf_military_prediction round_to = 0.01 } }
+}
+every_in_list = { variable = cmmft_qf_ministry_matched
+set_variable = { name = cmmft_qf_ministry_ordinary value = { value = var:cmmft_qf_ministry_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_ministry_rate } }
+set_variable = { name = cmmft_qf_ministry_fixed value = 0 } set_variable = { name = cmmft_qf_ministry_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_ministry_reserve } set_variable = { name = cmmft_qf_ministry_fixed value = var:cmmft_ministry_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_ministry_add } set_variable = { name = cmmft_qf_ministry_extra value = var:cmmft_ministry_add } }
+set_variable = { name = cmmft_qf_ministry_prediction value = { value = var:cmmft_qf_ministry_ordinary add = var:cmmft_qf_ministry_fixed add = var:cmmft_qf_ministry_extra } }
+set_variable = { name = cmmft_qf_ministry_ordinary_display value = { value = var:cmmft_qf_ministry_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_fixed_display value = { value = var:cmmft_qf_ministry_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_extra_display value = { value = var:cmmft_qf_ministry_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_prediction_display value = { value = var:cmmft_qf_ministry_prediction round_to = 0.01 } }
+}
+every_in_list = { variable = cmmft_qf_salary_matched
+set_variable = { name = cmmft_qf_salary_ordinary value = { value = var:cmmft_qf_salary_weight multiply = scope:cmmft_qf_payer.cmmft_bp10_salary_rate } }
+set_variable = { name = cmmft_qf_salary_fixed value = 0 } set_variable = { name = cmmft_qf_salary_extra value = 0 }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_salary_reserve } set_variable = { name = cmmft_qf_salary_fixed value = var:cmmft_salary_reserve } }
+if = { limit = { NOT = { this = scope:cmmft_qf_payer } top_liege = scope:cmmft_qf_payer has_variable = cmmft_salary_add } set_variable = { name = cmmft_qf_salary_extra value = var:cmmft_salary_add } }
+set_variable = { name = cmmft_qf_salary_prediction value = { value = var:cmmft_qf_salary_ordinary add = var:cmmft_qf_salary_fixed add = var:cmmft_qf_salary_extra } }
+set_variable = { name = cmmft_qf_salary_ordinary_display value = { value = var:cmmft_qf_salary_ordinary round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_fixed_display value = { value = var:cmmft_qf_salary_fixed round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_extra_display value = { value = var:cmmft_qf_salary_extra round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_prediction_display value = { value = var:cmmft_qf_salary_prediction round_to = 0.01 } }
+}
+set_variable = { name = cmmft_qf_military_display_sum value = 0 }
+set_variable = { name = cmmft_qf_military_display_count value = 0 }
+clear_variable_list = cmmft_qf_military_display
+ordered_in_list = { variable = cmmft_qf_military_matched order_by = var:cmmft_qf_military_prediction max = 10 check_range_bounds = no
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_military_display target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_military_display_count add = 1 } change_variable = { name = cmmft_qf_military_display_sum add = scope:cmmft_qf_row.var:cmmft_qf_military_prediction } }
+}
+set_variable = { name = cmmft_qf_military_grant_weight value = 0 }
+scope:cmmft_qf_payer = {
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_qf_payer NOT = { this = scope:cmmft_qf_payer } }
+if = { limit = { has_variable = cmmft_military_reserve_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_military_grant_weight add = prev.var:cmmft_military_reserve_weight } } }
+if = { limit = { has_variable = cmmft_military_add_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_military_grant_weight add = prev.var:cmmft_military_add_weight } } }
+}
+}
+set_variable = { name = cmmft_qf_military_total_weight value = { value = var:cmmft_qf_military_native_count subtract = var:cmmft_qf_military_grant_weight min = 0 } }
+# Use actual native current expense as the anchor so its per-recipient rounding is preserved.
+set_variable = { name = cmmft_qf_military_total value = { value = scope:cmmft_qf_payer.cmmft_bp10_military_rate subtract = scope:cmmft_qf_payer.treasury_budget_base_rate_military multiply = var:cmmft_qf_military_total_weight add = scope:cmmft_qf_payer.var:cmmft_military_actual_expense } }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_military_draft_expense value = scope:cmmft_qf_actor.var:cmmft_qf_military_total } }
+set_variable = { name = cmmft_qf_military_remaining value = { value = var:cmmft_qf_military_total subtract = var:cmmft_qf_military_display_sum } }
+set_variable = { name = cmmft_qf_ministry_display_sum value = 0 }
+set_variable = { name = cmmft_qf_ministry_display_count value = 0 }
+clear_variable_list = cmmft_qf_ministry_display
+ordered_in_list = { variable = cmmft_qf_ministry_matched order_by = var:cmmft_qf_ministry_prediction max = 10 check_range_bounds = no
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_ministry_display target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_ministry_display_count add = 1 } change_variable = { name = cmmft_qf_ministry_display_sum add = scope:cmmft_qf_row.var:cmmft_qf_ministry_prediction } }
+}
+set_variable = { name = cmmft_qf_ministry_grant_weight value = 0 }
+scope:cmmft_qf_payer = {
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_qf_payer NOT = { this = scope:cmmft_qf_payer } }
+if = { limit = { has_variable = cmmft_ministry_reserve_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_ministry_grant_weight add = prev.var:cmmft_ministry_reserve_weight } } }
+if = { limit = { has_variable = cmmft_ministry_add_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_ministry_grant_weight add = prev.var:cmmft_ministry_add_weight } } }
+}
+}
+set_variable = { name = cmmft_qf_ministry_total_weight value = { value = var:cmmft_qf_ministry_native_count subtract = var:cmmft_qf_ministry_grant_weight min = 0 } }
+# Use actual native current expense as the anchor so its per-recipient rounding is preserved.
+set_variable = { name = cmmft_qf_ministry_total value = { value = scope:cmmft_qf_payer.cmmft_bp10_ministry_rate subtract = scope:cmmft_qf_payer.treasury_budget_base_rate_ministries multiply = var:cmmft_qf_ministry_total_weight add = scope:cmmft_qf_payer.var:cmmft_ministry_actual_expense } }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_ministry_draft_expense value = scope:cmmft_qf_actor.var:cmmft_qf_ministry_total } }
+set_variable = { name = cmmft_qf_ministry_remaining value = { value = var:cmmft_qf_ministry_total subtract = var:cmmft_qf_ministry_display_sum } }
+set_variable = { name = cmmft_qf_salary_display_sum value = 0 }
+set_variable = { name = cmmft_qf_salary_display_count value = 0 }
+clear_variable_list = cmmft_qf_salary_display
+ordered_in_list = { variable = cmmft_qf_salary_matched order_by = var:cmmft_qf_salary_prediction max = 10 check_range_bounds = no
+save_temporary_scope_as = cmmft_qf_row
+scope:cmmft_qf_actor = { add_to_variable_list = { name = cmmft_qf_salary_display target = scope:cmmft_qf_row } change_variable = { name = cmmft_qf_salary_display_count add = 1 } change_variable = { name = cmmft_qf_salary_display_sum add = scope:cmmft_qf_row.var:cmmft_qf_salary_prediction } }
+}
+set_variable = { name = cmmft_qf_salary_grant_weight value = 0 }
+scope:cmmft_qf_payer = {
+every_in_list = { variable = cmmft_recipients limit = { is_alive = yes top_liege = scope:cmmft_qf_payer NOT = { this = scope:cmmft_qf_payer } }
+if = { limit = { has_variable = cmmft_salary_reserve_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_salary_grant_weight add = prev.var:cmmft_salary_reserve_weight } } }
+if = { limit = { has_variable = cmmft_salary_add_weight } scope:cmmft_qf_actor = { change_variable = { name = cmmft_qf_salary_grant_weight add = prev.var:cmmft_salary_add_weight } } }
+}
+}
+set_variable = { name = cmmft_qf_salary_total_weight value = { value = var:cmmft_qf_salary_native_count subtract = var:cmmft_qf_salary_grant_weight min = 0 } }
+# Use actual native current expense as the anchor so its per-recipient rounding is preserved.
+set_variable = { name = cmmft_qf_salary_total value = { value = scope:cmmft_qf_payer.cmmft_bp10_salary_rate subtract = scope:cmmft_qf_payer.treasury_budget_base_rate_salaries multiply = var:cmmft_qf_salary_total_weight add = scope:cmmft_qf_payer.var:cmmft_salary_actual_expense } }
+scope:cmmft_qf_payer = { set_variable = { name = cmmft_salary_draft_expense value = scope:cmmft_qf_actor.var:cmmft_qf_salary_total } }
+set_variable = { name = cmmft_qf_salary_remaining value = { value = var:cmmft_qf_salary_total subtract = var:cmmft_qf_salary_display_sum } }
+set_variable = { name = cmmft_qf_military_remaining_display value = { value = var:cmmft_qf_military_remaining round_to = 0.01 } }
+set_variable = { name = cmmft_qf_military_total_display value = { value = var:cmmft_qf_military_total round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_remaining_display value = { value = var:cmmft_qf_ministry_remaining round_to = 0.01 } }
+set_variable = { name = cmmft_qf_ministry_total_display value = { value = var:cmmft_qf_ministry_total round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_remaining_display value = { value = var:cmmft_qf_salary_remaining round_to = 0.01 } }
+set_variable = { name = cmmft_qf_salary_total_display value = { value = var:cmmft_qf_salary_total round_to = 0.01 } }
+
+
+cmmft_budget_opinion_build_effect = yes
+set_variable = cmmft_qf_ready debug_log = "CMMFT_QF FAST_COMPLETE"
+} } }

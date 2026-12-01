@@ -1,0 +1,9 @@
+﻿# Short-lived during the native capacity sample. Removed within the same effect.
+cmmft_bo_forecast_tax_reduction = {
+    vassal_tax_mult = -1
+    scale = { value = var:cmmft_bo_tax_delta }
+}
+cmmft_bo_forecast_tax_increase = {
+    vassal_tax_mult = 1
+    scale = { value = var:cmmft_bo_tax_delta }
+}

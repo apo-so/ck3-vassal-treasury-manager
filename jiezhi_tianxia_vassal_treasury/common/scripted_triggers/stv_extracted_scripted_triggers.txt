@@ -1,0 +1,1105 @@
+﻿# apo-so | standalone definitions; game acceptance pending.
+
+# Standalone role comes from this mod's marked military title, not an absent CMM contract.
+stv_cmm_military_role_trigger = {
+    any_held_title = { stv_is_junfu_title_trigger = yes }
+}
+
+stv_is_junfu_title_trigger = {
+	has_variable = mytm_junfu_title
+	is_landless_type_title = yes
+	is_noble_family_title = no
+	# 兼容边界：军府与真实游牧头衔是不同体系。即使旧存档曾误盖
+	# mytm_junfu_title，游牧头衔也不再被任何军府后续逻辑识别。
+	is_nomad_title = no
+	NOT = { has_variable = pgh_protected_nomad_account }
+	tier >= tier_duchy
+}
+
+stv_lvm_holder_assists_defensive_war_trigger = {
+    any_character_war = {
+        root = {
+            is_defender_in_war = prev
+            NOT = { is_leader_in_war = prev }
+        }
+    }
+}
+
+stv_lvm_holder_assists_offensive_war_trigger = {
+    any_character_war = {
+        root = {
+            is_attacker_in_war = prev
+            NOT = { is_leader_in_war = prev }
+        }
+    }
+}
+
+stv_lvm_holder_leads_defensive_war_trigger = {
+    any_character_war = {
+        root = {
+            is_leader_in_war = prev
+            is_defender_in_war = prev
+        }
+    }
+}
+
+stv_lvm_holder_leads_offensive_war_trigger = {
+    any_character_war = {
+        root = {
+            is_leader_in_war = prev
+            is_attacker_in_war = prev
+        }
+    }
+}
+
+stv_lvm_holder_matches_all_filters_trigger = {
+    # V3.6 普通复选框：组内 OR，组间 AND，空组不限。
+    stv_lvm_v36_matches_all_ordinary_filters_trigger = yes
+    # 能力值仍使用单选阈值；各能力组彼此 AND。
+    stv_lvm_holder_matches_diplomacy_band_filter_trigger = yes
+    stv_lvm_holder_matches_martial_band_filter_trigger = yes
+    stv_lvm_holder_matches_stewardship_band_filter_trigger = yes
+    stv_lvm_holder_matches_intrigue_band_filter_trigger = yes
+    stv_lvm_holder_matches_learning_band_filter_trigger = yes
+    stv_lvm_holder_matches_prowess_band_filter_trigger = yes
+    # 特质三态：正选组内 OR，负选排除；指挥官/生活方式/基础特质分组 AND。
+    stv_lvm_v36_matches_all_trait_filters_trigger = yes
+}
+
+stv_lvm_holder_matches_diplomacy_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_diplomacy_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_diplomacy_band = flag:8 diplomacy >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_diplomacy_band = flag:12 diplomacy >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_diplomacy_band = flag:16 diplomacy >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_diplomacy_band = flag:20 diplomacy >= 20 }
+    }
+}
+
+stv_lvm_holder_matches_intrigue_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_intrigue_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_intrigue_band = flag:8 intrigue >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_intrigue_band = flag:12 intrigue >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_intrigue_band = flag:16 intrigue >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_intrigue_band = flag:20 intrigue >= 20 }
+    }
+}
+
+stv_lvm_holder_matches_learning_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_learning_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_learning_band = flag:8 learning >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_learning_band = flag:12 learning >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_learning_band = flag:16 learning >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_learning_band = flag:20 learning >= 20 }
+    }
+}
+
+stv_lvm_holder_matches_martial_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_martial_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_martial_band = flag:8 martial >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_martial_band = flag:12 martial >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_martial_band = flag:16 martial >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_martial_band = flag:20 martial >= 20 }
+    }
+}
+
+stv_lvm_holder_matches_prowess_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_prowess_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_prowess_band = flag:8 prowess >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_prowess_band = flag:12 prowess >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_prowess_band = flag:16 prowess >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_prowess_band = flag:20 prowess >= 20 }
+    }
+}
+
+stv_lvm_holder_matches_stewardship_band_filter_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player.var:stv_lvm_hf_stewardship_band = flag:all
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_stewardship_band = flag:8 stewardship >= 8 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_stewardship_band = flag:12 stewardship >= 12 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_stewardship_band = flag:16 stewardship >= 16 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_stewardship_band = flag:20 stewardship >= 20 }
+    }
+}
+
+stv_lvm_holder_uses_governor_efficiency_trigger = {
+    OR = {
+        has_government = administrative_government
+        has_government = celestial_government
+        has_government = steppe_admin_government
+        has_government = meritocratic_government
+        has_government = japan_administrative_government
+    }
+}
+
+stv_lvm_is_blocked_title_trigger = {
+    has_variable = mytm_junfu_handover_blocked
+}
+
+stv_lvm_is_chaochen_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    OR = {
+        this = title:e_minister_chancellor
+        this = title:e_minister_censor
+        this = title:e_minister_grand_marshal
+        this = title:e_minister_of_personnel
+        this = title:e_minister_of_revenue
+        this = title:e_minister_of_rites
+        this = title:e_minister_of_war
+        this = title:e_minister_of_justice
+        this = title:e_minister_of_works
+    }
+}
+
+stv_lvm_is_concurrent_title_trigger = {
+    exists = holder
+    NOT = {
+        holder.primary_title = this
+    }
+}
+
+stv_lvm_is_holy_order_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    is_holy_order = yes
+}
+
+stv_lvm_is_junfu_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    stv_is_junfu_title_trigger = yes
+}
+
+stv_lvm_is_managed_holder_trigger = {
+    any_held_title = {
+        stv_lvm_is_managed_title_trigger = yes
+    }
+}
+
+stv_lvm_is_managed_title_candidate_trigger = {
+    is_landless_type_title = yes
+}
+
+stv_lvm_is_managed_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    is_title_created = yes
+}
+
+stv_lvm_is_mercenary_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    is_mercenary_company = yes
+}
+
+stv_lvm_is_noble_family_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    is_noble_family_title = yes
+    gdp_merchant_company_title_trigger = no
+}
+
+stv_lvm_is_other_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    NOR = {
+        stv_lvm_is_junfu_title_trigger = yes
+        stv_lvm_is_chaochen_title_trigger = yes
+        stv_lvm_is_noble_family_title_trigger = yes
+        gdp_merchant_company_title_trigger = yes
+        stv_lvm_is_holy_order_title_trigger = yes
+        stv_lvm_is_mercenary_title_trigger = yes
+        stv_lvm_is_religious_head_title_trigger = yes
+    
+ stv_lvm_is_adventurer_title_trigger = yes
+ stv_lvm_is_nomad_title_trigger = yes
+}
+}
+
+stv_lvm_is_pending_title_trigger = {
+    has_variable = mytm_reassign_pending
+}
+
+stv_lvm_is_primary_title_trigger = {
+    exists = holder
+    holder.primary_title = this
+}
+
+stv_lvm_is_religious_head_title_trigger = {
+    stv_lvm_is_managed_title_candidate_trigger = yes
+    exists = holder
+    exists = holder.faith.religious_head_title
+    holder.faith.religious_head_title = this
+}
+
+stv_lvm_title_matches_all_multiselect_filters_trigger = {
+    stv_lvm_title_matches_type_multiselect_trigger = yes
+    stv_lvm_title_matches_creation_multiselect_trigger = yes
+    stv_lvm_title_matches_tier_multiselect_trigger = yes
+    stv_lvm_title_matches_status_multiselect_trigger = yes
+    stv_lvm_title_matches_role_multiselect_trigger = yes
+    stv_lvm_title_matches_holder_multiselect_trigger = yes
+    stv_lvm_title_matches_maa_multiselect_trigger = yes
+}
+
+stv_lvm_title_matches_creation_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOR = {
+                has_variable = stv_lvm_tf_creation_created_selected
+                has_variable = stv_lvm_tf_creation_uncreated_selected
+            }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_creation_created_selected }
+            is_title_created = yes
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_creation_uncreated_selected }
+            is_title_created = no
+        }
+    }
+}
+
+stv_lvm_title_matches_holder_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOT = { has_variable = stv_lvm_tf_holder_courtier_selected }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_holder_courtier_selected }
+            exists = holder
+            holder = { is_courtier_of = scope:stv_lvm_filter_player }
+        }
+    }
+}
+
+stv_lvm_title_matches_maa_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOT = { has_variable = stv_lvm_tf_has_maa_selected }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_has_maa_selected }
+            any_owned_title_maa_regiment = { count >= 1 }
+        }
+    }
+}
+
+stv_lvm_title_matches_role_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOR = {
+                has_variable = stv_lvm_tf_role_primary_selected
+                has_variable = stv_lvm_tf_role_concurrent_selected
+            }
+        }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_role_primary_selected } stv_lvm_is_primary_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_role_concurrent_selected } stv_lvm_is_concurrent_title_trigger = yes }
+    }
+}
+
+stv_lvm_title_matches_status_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOR = {
+                has_variable = stv_lvm_tf_status_normal_selected
+                has_variable = stv_lvm_tf_status_pending_selected
+                has_variable = stv_lvm_tf_status_blocked_selected
+            }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_status_normal_selected }
+            NOT = { stv_lvm_is_pending_title_trigger = yes }
+            NOT = { stv_lvm_is_blocked_title_trigger = yes }
+        }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_status_pending_selected } stv_lvm_is_pending_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_status_blocked_selected } stv_lvm_is_blocked_title_trigger = yes }
+    }
+}
+
+stv_lvm_title_matches_tier_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOR = {
+                has_variable = stv_lvm_tf_tier_barony_selected
+                has_variable = stv_lvm_tf_tier_county_selected
+                has_variable = stv_lvm_tf_tier_duchy_selected
+                has_variable = stv_lvm_tf_tier_kingdom_selected
+                has_variable = stv_lvm_tf_tier_empire_selected
+has_variable = stv_lvm_tf_tier_hegemony_selected
+            }
+        }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_barony_selected } tier = tier_barony }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_county_selected } tier = tier_county }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_duchy_selected } tier = tier_duchy }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_kingdom_selected } tier = tier_kingdom }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_empire_selected } tier = tier_empire }
+AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_tier_hegemony_selected } tier = tier_hegemony }
+    }
+}
+
+stv_lvm_title_matches_type_multiselect_trigger = {
+    OR = {
+        scope:stv_lvm_filter_player = {
+            NOR = {
+                has_variable = stv_lvm_tf_type_junfu_selected
+                has_variable = stv_lvm_tf_type_chaochen_selected
+                has_variable = stv_lvm_tf_type_noble_selected
+                has_variable = stv_lvm_tf_type_holy_order_selected
+                has_variable = stv_lvm_tf_type_mercenary_selected
+has_variable = stv_lvm_tf_type_landed_selected
+has_variable = stv_lvm_tf_type_adventurer_selected
+has_variable = stv_lvm_tf_type_nomad_selected
+                has_variable = stv_lvm_tf_type_company_selected
+                has_variable = stv_lvm_tf_type_religious_head_selected
+                has_variable = stv_lvm_tf_type_other_selected
+            }
+        }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_junfu_selected } stv_lvm_is_junfu_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_chaochen_selected } stv_lvm_is_chaochen_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_noble_selected } stv_lvm_is_noble_family_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_holy_order_selected } stv_lvm_is_holy_order_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_mercenary_selected } stv_lvm_is_mercenary_title_trigger = yes }
+AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_landed_selected } stv_lvm_is_landed_title_trigger = yes }
+AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_adventurer_selected } stv_lvm_is_adventurer_title_trigger = yes }
+AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_nomad_selected } stv_lvm_is_nomad_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_company_selected } gdp_merchant_company_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_religious_head_selected } stv_lvm_is_religious_head_title_trigger = yes }
+        AND = { scope:stv_lvm_filter_player = { has_variable = stv_lvm_tf_type_other_selected } stv_lvm_is_other_title_trigger = yes }
+    }
+}
+
+stv_lvm_treasury_is_junfu_character_trigger = {
+    stv_cmm_military_role_trigger = yes
+}
+
+stv_lvm_treasury_is_military_character_trigger = {
+    vassal_contract_has_flag = celestial_province_military
+    NOT = { stv_cmm_military_role_trigger = yes }
+}
+
+stv_lvm_v36_has_age_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_age_0_15_selected
+        has_variable = stv_lvm_hf_age_16_29_selected
+        has_variable = stv_lvm_hf_age_30_49_selected
+        has_variable = stv_lvm_hf_age_50_64_selected
+        has_variable = stv_lvm_hf_age_65_plus_selected
+    } }
+}
+
+stv_lvm_v36_has_base_pos_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        var:stv_lvm_hf_tok_brave = flag:pos
+        var:stv_lvm_hf_tok_cowardly = flag:pos
+        var:stv_lvm_hf_tok_martial_edu = flag:pos
+        var:stv_lvm_hf_tok_steward_edu = flag:pos
+        var:stv_lvm_hf_tok_good_genetic = flag:pos
+        var:stv_lvm_hf_tok_bad_genetic = flag:pos
+        var:stv_lvm_hf_tok_ambitious = flag:pos
+        var:stv_lvm_hf_tok_content = flag:pos
+        var:stv_lvm_hf_tok_just = flag:pos
+        var:stv_lvm_hf_tok_arbitrary = flag:pos
+        var:stv_lvm_hf_tok_calm = flag:pos
+        var:stv_lvm_hf_tok_wrathful = flag:pos
+        var:stv_lvm_hf_tok_patient = flag:pos
+        var:stv_lvm_hf_tok_impatient = flag:pos
+        var:stv_lvm_hf_tok_diligent = flag:pos
+        var:stv_lvm_hf_tok_lazy = flag:pos
+        var:stv_lvm_hf_tok_honest = flag:pos
+        var:stv_lvm_hf_tok_deceitful = flag:pos
+    } }
+}
+
+stv_lvm_v36_has_blocked_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_blocked_zero_selected
+        has_variable = stv_lvm_hf_blocked_one_selected
+        has_variable = stv_lvm_hf_blocked_two_plus_selected
+    } }
+}
+
+stv_lvm_v36_has_commander_pos_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        var:stv_lvm_hf_tok_logistician = flag:pos
+        var:stv_lvm_hf_tok_military_engineer = flag:pos
+        var:stv_lvm_hf_tok_aggressive_attacker = flag:pos
+        var:stv_lvm_hf_tok_unyielding_defender = flag:pos
+        var:stv_lvm_hf_tok_forder = flag:pos
+        var:stv_lvm_hf_tok_flexible_leader = flag:pos
+        var:stv_lvm_hf_tok_desert_warrior = flag:pos
+        var:stv_lvm_hf_tok_jungle_stalker = flag:pos
+        var:stv_lvm_hf_tok_reaver = flag:pos
+        var:stv_lvm_hf_tok_reckless = flag:pos
+        var:stv_lvm_hf_tok_holy_warrior = flag:pos
+        var:stv_lvm_hf_tok_open_terrain_expert = flag:pos
+        var:stv_lvm_hf_tok_rough_terrain_expert = flag:pos
+        var:stv_lvm_hf_tok_forest_fighter = flag:pos
+        var:stv_lvm_hf_tok_cautious_leader = flag:pos
+        var:stv_lvm_hf_tok_organizer = flag:pos
+        var:stv_lvm_hf_tok_winter_soldier = flag:pos
+    } }
+}
+
+stv_lvm_v36_has_efficiency_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_eff_na_selected
+        has_variable = stv_lvm_hf_eff_negative_selected
+        has_variable = stv_lvm_hf_eff_0_9_selected
+        has_variable = stv_lvm_hf_eff_10_24_selected
+        has_variable = stv_lvm_hf_eff_25_39_selected
+        has_variable = stv_lvm_hf_eff_40_50_selected
+    } }
+}
+
+stv_lvm_v36_has_gender_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_gender_male_selected
+        has_variable = stv_lvm_hf_gender_female_selected
+    } }
+}
+
+stv_lvm_v36_has_government_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_gov_feudal_selected
+        has_variable = stv_lvm_hf_gov_clan_selected
+        has_variable = stv_lvm_hf_gov_administrative_selected
+        has_variable = stv_lvm_hf_gov_celestial_selected
+        has_variable = stv_lvm_hf_gov_meritocratic_selected
+        has_variable = stv_lvm_hf_gov_steppe_admin_selected
+        has_variable = stv_lvm_hf_gov_japan_administrative_selected
+        has_variable = stv_lvm_hf_gov_japan_feudal_selected
+        has_variable = stv_lvm_hf_gov_tribal_selected
+        has_variable = stv_lvm_hf_gov_nomad_selected
+        has_variable = stv_lvm_hf_gov_republic_selected
+        has_variable = stv_lvm_hf_gov_merchant_selected
+        has_variable = stv_lvm_hf_gov_theocracy_selected
+        has_variable = stv_lvm_hf_gov_mercenary_selected
+        has_variable = stv_lvm_hf_gov_holy_order_selected
+        has_variable = stv_lvm_hf_gov_adventurer_selected
+        has_variable = stv_lvm_hf_gov_herder_selected
+        has_variable = stv_lvm_hf_gov_wanua_selected
+        has_variable = stv_lvm_hf_gov_mandala_selected
+    } }
+}
+
+stv_lvm_v36_has_lifestyle_pos_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        var:stv_lvm_hf_tok_lifestyle_physician = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_mystic = flag:pos
+        var:stv_lvm_hf_tok_governor = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_hunter = flag:pos
+        var:stv_lvm_hf_tok_tourney_participant = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_blademaster = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_reveler = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_traveler = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_herbalist = flag:pos
+        var:stv_lvm_hf_tok_diplomat = flag:pos
+        var:stv_lvm_hf_tok_family_first = flag:pos
+        var:stv_lvm_hf_tok_august = flag:pos
+        var:stv_lvm_hf_tok_strategist = flag:pos
+        var:stv_lvm_hf_tok_overseer = flag:pos
+        var:stv_lvm_hf_tok_gallant = flag:pos
+        var:stv_lvm_hf_tok_architect = flag:pos
+        var:stv_lvm_hf_tok_administrator = flag:pos
+        var:stv_lvm_hf_tok_avaricious = flag:pos
+        var:stv_lvm_hf_tok_schemer = flag:pos
+        var:stv_lvm_hf_tok_seducer = flag:pos
+        var:stv_lvm_hf_tok_torturer = flag:pos
+        var:stv_lvm_hf_tok_whole_of_body = flag:pos
+        var:stv_lvm_hf_tok_scholar = flag:pos
+        var:stv_lvm_hf_tok_theologian = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_voyager = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_wayfarer = flag:pos
+        var:stv_lvm_hf_tok_lifestyle_surveyor = flag:pos
+    } }
+}
+
+stv_lvm_v36_has_managed_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_managed_zero_selected
+        has_variable = stv_lvm_hf_managed_one_selected
+        has_variable = stv_lvm_hf_managed_two_three_selected
+        has_variable = stv_lvm_hf_managed_four_plus_selected
+    } }
+}
+
+stv_lvm_v36_has_merit_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_merit_0_selected
+        has_variable = stv_lvm_hf_merit_1_selected
+        has_variable = stv_lvm_hf_merit_2_selected
+        has_variable = stv_lvm_hf_merit_3_selected
+        has_variable = stv_lvm_hf_merit_4_selected
+        has_variable = stv_lvm_hf_merit_5_selected
+        has_variable = stv_lvm_hf_merit_6_selected
+        has_variable = stv_lvm_hf_merit_7_selected
+        has_variable = stv_lvm_hf_merit_8_selected
+        has_variable = stv_lvm_hf_merit_9_selected
+    } }
+}
+
+stv_lvm_v36_has_pending_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_pending_zero_selected
+        has_variable = stv_lvm_hf_pending_one_selected
+        has_variable = stv_lvm_hf_pending_two_plus_selected
+    } }
+}
+
+stv_lvm_v36_has_prison_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_free_selected
+        has_variable = stv_lvm_hf_imprisoned_selected
+    } }
+}
+
+stv_lvm_v36_has_title_type_selection_trigger = {
+    scope:stv_lvm_filter_player = { OR = {
+        has_variable = stv_lvm_hf_type_junfu_selected
+        has_variable = stv_lvm_hf_type_chaochen_selected
+        has_variable = stv_lvm_hf_type_noble_selected
+        has_variable = stv_lvm_hf_type_holy_order_selected
+        has_variable = stv_lvm_hf_type_mercenary_selected
+has_variable = stv_lvm_hf_type_landed_selected
+has_variable = stv_lvm_hf_type_adventurer_selected
+has_variable = stv_lvm_hf_type_nomad_selected
+        has_variable = stv_lvm_hf_type_company_selected
+        has_variable = stv_lvm_hf_type_religious_head_selected
+        has_variable = stv_lvm_hf_type_other_selected
+    } }
+}
+
+stv_lvm_v36_matches_age_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_age_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_age_0_15_selected }
+            age < 16
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_age_16_29_selected }
+            age >= 16
+                        age < 30
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_age_30_49_selected }
+            age >= 30
+                        age < 50
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_age_50_64_selected }
+            age >= 50
+                        age < 65
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_age_65_plus_selected }
+            age >= 65
+        }
+    }
+}
+
+stv_lvm_v36_matches_all_ordinary_filters_trigger = {
+    stv_lvm_v36_matches_age_trigger = yes
+    stv_lvm_v36_matches_blocked_trigger = yes
+    stv_lvm_v36_matches_efficiency_trigger = yes
+    stv_lvm_v36_matches_gender_trigger = yes
+    stv_lvm_v36_matches_government_trigger = yes
+    stv_lvm_v36_matches_managed_trigger = yes
+    stv_lvm_v36_matches_merit_trigger = yes
+    stv_lvm_v36_matches_pending_trigger = yes
+    stv_lvm_v36_matches_prison_trigger = yes
+    stv_lvm_v36_matches_title_type_trigger = yes
+}
+
+stv_lvm_v36_matches_all_trait_filters_trigger = {
+    stv_lvm_v36_matches_base_traits_trigger = yes
+    stv_lvm_v36_matches_commander_traits_trigger = yes
+    stv_lvm_v36_matches_lifestyle_traits_trigger = yes
+}
+
+stv_lvm_v36_matches_base_traits_trigger = {
+    trigger_if = {
+        limit = { NOT = { stv_lvm_v36_has_base_pos_trigger = yes } }
+        always = yes
+    }
+    trigger_else = {
+        OR = {
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_brave = flag:pos has_trait = brave }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_cowardly = flag:pos has_trait = craven }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_martial_edu = flag:pos has_education_martial_trigger = yes }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_steward_edu = flag:pos has_education_stewardship_trigger = yes }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_good_genetic = flag:pos num_of_good_genetic_traits > 0 }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_bad_genetic = flag:pos num_of_bad_genetic_traits > 0 }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_ambitious = flag:pos has_trait = ambitious }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_content = flag:pos has_trait = content }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_just = flag:pos has_trait = just }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_arbitrary = flag:pos has_trait = arbitrary }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_calm = flag:pos has_trait = calm }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_wrathful = flag:pos has_trait = wrathful }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_patient = flag:pos has_trait = patient }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_impatient = flag:pos has_trait = impatient }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_diligent = flag:pos has_trait = diligent }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lazy = flag:pos has_trait = lazy }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_honest = flag:pos has_trait = honest }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_deceitful = flag:pos has_trait = deceitful }
+        }
+    }
+    NOT = { OR = {
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_brave = flag:neg has_trait = brave }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_cowardly = flag:neg has_trait = craven }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_martial_edu = flag:neg has_education_martial_trigger = yes }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_steward_edu = flag:neg has_education_stewardship_trigger = yes }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_good_genetic = flag:neg num_of_good_genetic_traits > 0 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_bad_genetic = flag:neg num_of_bad_genetic_traits > 0 }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_ambitious = flag:neg has_trait = ambitious }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_content = flag:neg has_trait = content }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_just = flag:neg has_trait = just }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_arbitrary = flag:neg has_trait = arbitrary }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_calm = flag:neg has_trait = calm }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_wrathful = flag:neg has_trait = wrathful }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_patient = flag:neg has_trait = patient }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_impatient = flag:neg has_trait = impatient }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_diligent = flag:neg has_trait = diligent }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lazy = flag:neg has_trait = lazy }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_honest = flag:neg has_trait = honest }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_deceitful = flag:neg has_trait = deceitful }
+    } }
+}
+
+stv_lvm_v36_matches_blocked_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_blocked_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_blocked_zero_selected }
+            var:stv_lvm_blocked_title_count = 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_blocked_one_selected }
+            var:stv_lvm_blocked_title_count = 1
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_blocked_two_plus_selected }
+            var:stv_lvm_blocked_title_count >= 2
+        }
+    }
+}
+
+stv_lvm_v36_matches_commander_traits_trigger = {
+    trigger_if = {
+        limit = { NOT = { stv_lvm_v36_has_commander_pos_trigger = yes } }
+        always = yes
+    }
+    trigger_else = {
+        OR = {
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_logistician = flag:pos has_trait = logistician }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_military_engineer = flag:pos has_trait = military_engineer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_aggressive_attacker = flag:pos has_trait = aggressive_attacker }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_unyielding_defender = flag:pos has_trait = unyielding_defender }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_forder = flag:pos has_trait = forder }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_flexible_leader = flag:pos has_trait = flexible_leader }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_desert_warrior = flag:pos has_trait = desert_warrior }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_jungle_stalker = flag:pos has_trait = jungle_stalker }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_reaver = flag:pos has_trait = reaver }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_reckless = flag:pos has_trait = reckless }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_holy_warrior = flag:pos has_trait = holy_warrior }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_open_terrain_expert = flag:pos has_trait = open_terrain_expert }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_rough_terrain_expert = flag:pos has_trait = rough_terrain_expert }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_forest_fighter = flag:pos has_trait = forest_fighter }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_cautious_leader = flag:pos has_trait = cautious_leader }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_organizer = flag:pos has_trait = organizer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_winter_soldier = flag:pos has_trait = winter_soldier }
+        }
+    }
+    NOT = { OR = {
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_logistician = flag:neg has_trait = logistician }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_military_engineer = flag:neg has_trait = military_engineer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_aggressive_attacker = flag:neg has_trait = aggressive_attacker }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_unyielding_defender = flag:neg has_trait = unyielding_defender }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_forder = flag:neg has_trait = forder }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_flexible_leader = flag:neg has_trait = flexible_leader }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_desert_warrior = flag:neg has_trait = desert_warrior }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_jungle_stalker = flag:neg has_trait = jungle_stalker }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_reaver = flag:neg has_trait = reaver }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_reckless = flag:neg has_trait = reckless }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_holy_warrior = flag:neg has_trait = holy_warrior }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_open_terrain_expert = flag:neg has_trait = open_terrain_expert }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_rough_terrain_expert = flag:neg has_trait = rough_terrain_expert }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_forest_fighter = flag:neg has_trait = forest_fighter }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_cautious_leader = flag:neg has_trait = cautious_leader }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_organizer = flag:neg has_trait = organizer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_winter_soldier = flag:neg has_trait = winter_soldier }
+    } }
+}
+
+stv_lvm_v36_matches_efficiency_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_efficiency_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_na_selected }
+            NOT = { stv_lvm_holder_uses_governor_efficiency_trigger = yes }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_negative_selected }
+            stv_lvm_holder_uses_governor_efficiency_trigger = yes
+                        governor_efficiency_presented < 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_0_9_selected }
+            stv_lvm_holder_uses_governor_efficiency_trigger = yes
+                        governor_efficiency_presented >= 0
+                        governor_efficiency_presented < 10
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_10_24_selected }
+            stv_lvm_holder_uses_governor_efficiency_trigger = yes
+                        governor_efficiency_presented >= 10
+                        governor_efficiency_presented < 25
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_25_39_selected }
+            stv_lvm_holder_uses_governor_efficiency_trigger = yes
+                        governor_efficiency_presented >= 25
+                        governor_efficiency_presented < 40
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_eff_40_50_selected }
+            stv_lvm_holder_uses_governor_efficiency_trigger = yes
+                        governor_efficiency_presented >= 40
+        }
+    }
+}
+
+stv_lvm_v36_matches_gender_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_gender_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gender_male_selected }
+            is_female = no
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gender_female_selected }
+            is_female = yes
+        }
+    }
+}
+
+stv_lvm_v36_matches_government_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_government_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_feudal_selected }
+            has_government = feudal_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_clan_selected }
+            has_government = clan_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_administrative_selected }
+            has_government = administrative_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_celestial_selected }
+            has_government = celestial_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_meritocratic_selected }
+            has_government = meritocratic_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_steppe_admin_selected }
+            has_government = steppe_admin_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_japan_administrative_selected }
+            has_government = japan_administrative_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_japan_feudal_selected }
+            has_government = japan_feudal_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_tribal_selected }
+            has_government = tribal_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_nomad_selected }
+            has_government = nomad_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_republic_selected }
+            government_has_flag = government_is_republic
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_merchant_selected }
+            government_has_flag = government_is_merchant
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_theocracy_selected }
+            government_has_flag = government_is_theocracy
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_mercenary_selected }
+            has_government = mercenary_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_holy_order_selected }
+            has_government = holy_order_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_adventurer_selected }
+            has_government = landless_adventurer_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_herder_selected }
+            has_government = herder_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_wanua_selected }
+            has_government = wanua_government
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_gov_mandala_selected }
+            has_government = mandala_government
+        }
+    }
+}
+
+stv_lvm_v36_matches_lifestyle_traits_trigger = {
+    trigger_if = {
+        limit = { NOT = { stv_lvm_v36_has_lifestyle_pos_trigger = yes } }
+        always = yes
+    }
+    trigger_else = {
+        OR = {
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_physician = flag:pos has_trait = lifestyle_physician }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_mystic = flag:pos has_trait = lifestyle_mystic }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_governor = flag:pos has_trait = governor }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_hunter = flag:pos has_trait = lifestyle_hunter }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_tourney_participant = flag:pos has_trait = tourney_participant }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_blademaster = flag:pos has_trait = lifestyle_blademaster }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_reveler = flag:pos has_trait = lifestyle_reveler }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_traveler = flag:pos has_trait = lifestyle_traveler }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_herbalist = flag:pos has_trait = lifestyle_herbalist }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_diplomat = flag:pos has_trait = diplomat }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_family_first = flag:pos has_trait = family_first }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_august = flag:pos has_trait = august }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_strategist = flag:pos has_trait = strategist }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_overseer = flag:pos has_trait = overseer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_gallant = flag:pos has_trait = gallant }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_architect = flag:pos has_trait = architect }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_administrator = flag:pos has_trait = administrator }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_avaricious = flag:pos has_trait = avaricious }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_schemer = flag:pos has_trait = schemer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_seducer = flag:pos has_trait = seducer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_torturer = flag:pos has_trait = torturer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_whole_of_body = flag:pos has_trait = whole_of_body }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_scholar = flag:pos has_trait = erudite }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_theologian = flag:pos has_trait = theologian }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_voyager = flag:pos has_trait = lifestyle_voyager }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_wayfarer = flag:pos has_trait = lifestyle_wayfarer }
+            AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_surveyor = flag:pos has_trait = lifestyle_surveyor }
+        }
+    }
+    NOT = { OR = {
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_physician = flag:neg has_trait = lifestyle_physician }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_mystic = flag:neg has_trait = lifestyle_mystic }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_governor = flag:neg has_trait = governor }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_hunter = flag:neg has_trait = lifestyle_hunter }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_tourney_participant = flag:neg has_trait = tourney_participant }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_blademaster = flag:neg has_trait = lifestyle_blademaster }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_reveler = flag:neg has_trait = lifestyle_reveler }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_traveler = flag:neg has_trait = lifestyle_traveler }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_herbalist = flag:neg has_trait = lifestyle_herbalist }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_diplomat = flag:neg has_trait = diplomat }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_family_first = flag:neg has_trait = family_first }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_august = flag:neg has_trait = august }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_strategist = flag:neg has_trait = strategist }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_overseer = flag:neg has_trait = overseer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_gallant = flag:neg has_trait = gallant }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_architect = flag:neg has_trait = architect }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_administrator = flag:neg has_trait = administrator }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_avaricious = flag:neg has_trait = avaricious }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_schemer = flag:neg has_trait = schemer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_seducer = flag:neg has_trait = seducer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_torturer = flag:neg has_trait = torturer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_whole_of_body = flag:neg has_trait = whole_of_body }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_scholar = flag:neg has_trait = erudite }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_theologian = flag:neg has_trait = theologian }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_voyager = flag:neg has_trait = lifestyle_voyager }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_wayfarer = flag:neg has_trait = lifestyle_wayfarer }
+        AND = { scope:stv_lvm_filter_player.var:stv_lvm_hf_tok_lifestyle_surveyor = flag:neg has_trait = lifestyle_surveyor }
+    } }
+}
+
+stv_lvm_v36_matches_managed_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_managed_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_managed_zero_selected }
+            var:stv_lvm_total_managed_title_count = 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_managed_one_selected }
+            var:stv_lvm_total_managed_title_count = 1
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_managed_two_three_selected }
+            var:stv_lvm_total_managed_title_count >= 2
+                        var:stv_lvm_total_managed_title_count <= 3
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_managed_four_plus_selected }
+            var:stv_lvm_total_managed_title_count >= 4
+        }
+    }
+}
+
+stv_lvm_v36_matches_merit_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_merit_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_0_selected }
+            merit_level = 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_1_selected }
+            merit_level = 1
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_2_selected }
+            merit_level = 2
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_3_selected }
+            merit_level = 3
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_4_selected }
+            merit_level = 4
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_5_selected }
+            merit_level = 5
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_6_selected }
+            merit_level = 6
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_7_selected }
+            merit_level = 7
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_8_selected }
+            merit_level = 8
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_merit_9_selected }
+            merit_level = 9
+        }
+    }
+}
+
+stv_lvm_v36_matches_pending_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_pending_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_pending_zero_selected }
+            var:stv_lvm_pending_title_count = 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_pending_one_selected }
+            var:stv_lvm_pending_title_count = 1
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_pending_two_plus_selected }
+            var:stv_lvm_pending_title_count >= 2
+        }
+    }
+}
+
+stv_lvm_v36_matches_prison_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_prison_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_free_selected }
+            is_imprisoned = no
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_imprisoned_selected }
+            is_imprisoned = yes
+        }
+    }
+}
+
+stv_lvm_v36_matches_title_type_trigger = {
+    OR = {
+        NOT = { stv_lvm_v36_has_title_type_selection_trigger = yes }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_junfu_selected }
+            var:stv_lvm_junfu_title_count > 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_chaochen_selected }
+            var:stv_lvm_chaochen_title_count > 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_noble_selected }
+            var:stv_lvm_noble_title_count > 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_holy_order_selected }
+            var:stv_lvm_holy_order_title_count > 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_mercenary_selected }
+            var:stv_lvm_mercenary_title_count > 0
+        }
+AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_landed_selected }
+            any_held_title = { stv_lvm_is_landed_title_trigger = yes }
+        }
+AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_adventurer_selected }
+            any_held_title = { stv_lvm_is_adventurer_title_trigger = yes }
+        }
+AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_nomad_selected }
+            any_held_title = { stv_lvm_is_nomad_title_trigger = yes }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_company_selected }
+            any_held_title = { gdp_merchant_company_title_trigger = yes }
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_religious_head_selected }
+            var:stv_lvm_religious_head_title_count > 0
+        }
+        AND = {
+            scope:stv_lvm_filter_player = { has_variable = stv_lvm_hf_type_other_selected }
+            any_held_title = { stv_lvm_is_other_title_trigger = yes }
+        }
+    }
+}
+
+stv_lvm_is_landed_title_trigger = { is_landless_type_title = no gdp_merchant_company_title_trigger = no }
+stv_lvm_is_nomad_title_trigger = { is_nomad_title = yes }
+# Match the adventurer's actual primary carrier, not their other landless titles.
+stv_lvm_is_adventurer_title_trigger = {
+ is_landless_type_title = yes exists = holder
+ holder = { government_has_flag = government_is_landless_adventurer }
+ this = holder.primary_title
+}
+
+# Title scope. The standalone mod creates ordinary extra titles; it does not create domicile carriers.
+stv_lvm_may_destroy_title_trigger = {
+    exists = holder
+    NOR = {
+        exists = title_domicile
+        is_noble_family_title = yes
+        is_nomad_title = yes
+        stv_lvm_is_adventurer_title_trigger = yes
+        gdp_merchant_company_title_trigger = yes
+    }
+}

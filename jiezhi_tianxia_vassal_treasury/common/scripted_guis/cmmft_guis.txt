@@ -1,0 +1,891 @@
+﻿cmmft_open_from_character_gui = {
+scope = character
+saved_scopes = { player }
+effect = {
+save_temporary_scope_as = cmmft_clicked
+scope:player = { set_variable = { name = cmmft_target value = scope:cmmft_clicked } cmmft_open_effect = yes }
+}
+}
+
+cmmft_close_gui = {
+scope = character
+effect = {
+cmmft_reader_cleanup_effect = yes
+remove_variable = cmmft_window
+remove_variable = cmmft_dialog
+remove_variable = cmmft_draft_target
+remove_variable = cmmft_entered
+remove_variable = cmmft_edit
+remove_variable = cmmft_metrics_ready
+}
+}
+
+cmmft_cancel_gui = {
+scope = character
+effect = {
+cmmft_reader_cleanup_effect = yes
+remove_variable = cmmft_dialog
+remove_variable = cmmft_draft_target
+remove_variable = cmmft_entered
+remove_variable = cmmft_edit
+}
+}
+
+cmmft_select_military_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_selected value = 1 }
+cmmft_scopes_effect = yes
+}
+}
+
+cmmft_select_ministry_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_selected value = 2 }
+cmmft_scopes_effect = yes
+}
+}
+
+cmmft_select_salary_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_selected value = 3 }
+cmmft_scopes_effect = yes
+}
+}
+
+cmmft_begin_development_native_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 1 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_development_native > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_military_reserve_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 2 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_military_reserve > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_military_add_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 3 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_military_add > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_ministry_reserve_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 4 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_ministry_reserve > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_ministry_add_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 5 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_ministry_add > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_salary_reserve_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 6 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_salary_reserve > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_begin_salary_add_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_window NOT = { has_variable = cmmft_reading } NOT = { has_variable = cmmft_dialog } }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+set_variable = { name = cmmft_edit value = 7 }
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+set_variable = { name = cmmft_period value = 3 }
+set_variable = { name = cmmft_draft_target value = var:cmmft_target }
+remove_variable = cmmft_entered
+remove_variable = cmmft_decimal
+set_variable = cmmft_dialog
+if = { limit = { scope:cmmft_target.var:cmmft_salary_add > 0 } set_variable = { name = cmmft_period value = 1 } }
+if = { limit = { has_variable = cmmft_metrics_ready }
+cmmft_preview_effect = yes
+}
+else = {
+cmmft_view_effect = yes
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+
+cmmft_digit_0_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 0 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 0 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_1_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 1 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 1 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_2_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 2 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 2 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_3_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 3 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 3 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_4_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 4 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 4 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_5_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 5 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 5 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_6_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 6 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 6 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_7_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 7 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 7 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_8_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 8 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 8 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_digit_9_gui = {
+scope = character
+effect = {
+set_variable = cmmft_entered
+ if = { limit = { has_variable = cmmft_decimal }
+  if = { limit = { var:cmmft_precision < 5 }
+   change_variable = { name = cmmft_divisor multiply = 10 }
+   change_variable = { name = cmmft_precision add = 1 }
+   change_variable = { name = cmmft_digits multiply = 10 }
+   change_variable = { name = cmmft_digits add = 9 }
+  }
+ }
+ else = { change_variable = { name = cmmft_digits multiply = 10 } change_variable = { name = cmmft_digits add = 9 } }
+ cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_decimal_gui = {
+scope = character
+is_valid = { NOT = { has_variable = cmmft_decimal } }
+effect = {
+set_variable = cmmft_entered
+set_variable = cmmft_decimal
+cmmft_scopes_effect = yes
+cmmft_preview_effect = yes
+}
+}
+
+cmmft_clear_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_digits value = 0 }
+set_variable = { name = cmmft_divisor value = 1 }
+set_variable = { name = cmmft_precision value = 0 }
+remove_variable = cmmft_decimal
+remove_variable = cmmft_entered
+cmmft_scopes_effect = yes
+cmmft_preview_effect = yes
+}
+}
+
+cmmft_backspace_gui = {
+scope = character
+effect = {
+if = { limit = { has_variable = cmmft_decimal var:cmmft_precision = 0 } remove_variable = cmmft_decimal }
+else = {
+ set_variable = { name = cmmft_digits value = { value = var:cmmft_digits divide = 10 floor = yes } }
+ if = { limit = { var:cmmft_precision > 0 } change_variable = { name = cmmft_precision subtract = 1 } change_variable = { name = cmmft_divisor divide = 10 } }
+ else_if = { limit = { var:cmmft_digits = 0 } remove_variable = cmmft_entered }
+}
+cmmft_scopes_effect = yes cmmft_preview_effect = yes
+}
+}
+
+cmmft_period_keep_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_period value = 1 }
+}
+}
+
+cmmft_period_two_years_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_period value = 2 }
+}
+}
+
+cmmft_period_until_cancel_gui = {
+scope = character
+effect = {
+set_variable = { name = cmmft_period value = 3 }
+}
+}
+
+cmmft_confirm_gui = {
+scope = character
+is_valid = { has_variable = cmmft_dialog has_variable = cmmft_metrics_ready NOT = { has_variable = cmmft_reading } has_variable = cmmft_entered var:cmmft_valid = 1 exists = var:cmmft_draft_target }
+effect = {
+if = { limit = { has_variable = cmmft_dialog has_variable = cmmft_metrics_ready NOT = { has_variable = cmmft_reading } has_variable = cmmft_entered exists = var:cmmft_draft_target }
+set_variable = { name = cmmft_target value = var:cmmft_draft_target }
+cmmft_scopes_effect = yes
+cmmft_check_metrics_effect = yes
+# Preserve the preview the user saw. Do not recompute budgets before capturing it.
+if = { limit = { has_variable = cmmft_metrics_ready var:cmmft_valid = 1 }
+cmmft_capture_grant_preview_effect = yes
+if = { limit = { var:cmmft_edit = 1 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_development_native value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_development_native_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_development_native_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_development_native_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_development_native_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_development_native_days value = 3650 } }
+ if = { limit = { var:cmmft_development_native = 0 } set_variable = { name = cmmft_development_native_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 2 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_military_reserve value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_military_reserve_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_military_reserve_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_military_reserve_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_military_reserve_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_military_reserve_days value = 3650 } }
+ if = { limit = { var:cmmft_military_reserve = 0 } set_variable = { name = cmmft_military_reserve_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 3 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_military_add value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_military_add_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_military_add_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_military_add_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_military_add_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_military_add_days value = 3650 } }
+ if = { limit = { var:cmmft_military_add = 0 } set_variable = { name = cmmft_military_add_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 4 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_ministry_reserve value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_ministry_reserve_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_ministry_reserve_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_ministry_reserve_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_ministry_reserve_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_ministry_reserve_days value = 3650 } }
+ if = { limit = { var:cmmft_ministry_reserve = 0 } set_variable = { name = cmmft_ministry_reserve_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 5 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_ministry_add value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_ministry_add_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_ministry_add_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_ministry_add_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_ministry_add_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_ministry_add_days value = 3650 } }
+ if = { limit = { var:cmmft_ministry_add = 0 } set_variable = { name = cmmft_ministry_add_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 6 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_salary_reserve value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_salary_reserve_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_salary_reserve_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_salary_reserve_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_salary_reserve_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_salary_reserve_days value = 3650 } }
+ if = { limit = { var:cmmft_salary_reserve = 0 } set_variable = { name = cmmft_salary_reserve_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+if = { limit = { var:cmmft_edit = 7 }
+scope:cmmft_target = {
+set_variable = { name = cmmft_salary_add value = scope:cmmft_actor.var:cmmft_input }
+if = { limit = { scope:cmmft_actor.var:cmmft_period = 2 } set_variable = { name = cmmft_salary_add_days value = 730 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 3 } set_variable = { name = cmmft_salary_add_days value = -1 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 4 } set_variable = { name = cmmft_salary_add_days value = 365 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 5 } set_variable = { name = cmmft_salary_add_days value = 1825 } }
+ else_if = { limit = { scope:cmmft_actor.var:cmmft_period = 6 } set_variable = { name = cmmft_salary_add_days value = 3650 } }
+ if = { limit = { var:cmmft_salary_add = 0 } set_variable = { name = cmmft_salary_add_days value = 0 } }
+ set_variable = { name = cmmft_owner value = scope:cmmft_payer }
+}
+}
+scope:cmmft_payer = {
+if = { limit = { NOT = { any_in_list = { variable = cmmft_recipients this = scope:cmmft_target } } }
+ add_to_variable_list = { name = cmmft_recipients target = scope:cmmft_target }
+}
+if = { limit = { NOT = { has_variable = cmmft_loop } }
+ set_variable = cmmft_loop trigger_event = { id = cmmft.1 days = 1 }
+}
+}
+cmmft_write_ledger_effect = yes
+scope:cmmft_payer = {
+  set_variable = cmmft_preserve_budget_rate
+  if = { limit = { scope:cmmft_actor.var:cmmft_edit = 2 NOT = { scope:cmmft_actor.var:cmmft_input = scope:cmmft_actor.var:cmmft_current } NOT = { scope:cmmft_target.var:cmmft_payment_suspended = 1 } } remove_variable = cmmft_preserve_budget_rate }
+  cmmft_rebalance_military_effect = yes
+  set_variable = cmmft_preserve_budget_rate
+  if = { limit = { scope:cmmft_actor.var:cmmft_edit = 4 NOT = { scope:cmmft_actor.var:cmmft_input = scope:cmmft_actor.var:cmmft_current } NOT = { scope:cmmft_target.var:cmmft_payment_suspended = 1 } } remove_variable = cmmft_preserve_budget_rate }
+  cmmft_rebalance_ministry_effect = yes
+  set_variable = cmmft_preserve_budget_rate
+  if = { limit = { scope:cmmft_actor.var:cmmft_edit = 6 NOT = { scope:cmmft_actor.var:cmmft_input = scope:cmmft_actor.var:cmmft_current } NOT = { scope:cmmft_target.var:cmmft_payment_suspended = 1 } } remove_variable = cmmft_preserve_budget_rate }
+  cmmft_rebalance_salary_effect = yes
+  remove_variable = cmmft_preserve_budget_rate
+  set_variable = { name = cmmft_last_sync_date value = current_date }
+  set_variable = { name = cmmft_days_sample_date value = current_date }
+ }
+cmmft_view_effect = yes
+remove_variable = cmmft_dialog
+cmmft_request_reader_effect = yes
+}
+
+}
+}
+}
+cmmft_refresh_gui = { scope = character effect = {
+if = { limit = { has_variable = cmmft_window exists = var:cmmft_target NOT = { has_variable = cmmft_reading } } cmmft_view_effect = yes cmmft_request_reader_effect = yes 
+}
+} }
+# Finance measurement schema2: rebuild consumers after scripted-effect changes.
+
+# GRANT-CONTINUITY-01
+cmmft_period_one_year_gui = { scope = character effect = { set_variable = { name = cmmft_period value = 4 } } }
+cmmft_period_five_years_gui = { scope = character effect = { set_variable = { name = cmmft_period value = 5 } } }
+cmmft_period_ten_years_gui = { scope = character effect = { set_variable = { name = cmmft_period value = 6 } } }
+
+# Native budget window transaction. Root payer comes from the native window title holder.
+cmmft_budget_prepare_gui = { scope = character saved_scopes = { player } effect = {
+ scope:player = { cmmft_reader_cleanup_effect = yes }
+ cmmft_maybe_sync_effect = yes
+ scope:player = { set_variable = cmmft_native_category_request }
+remove_variable = cmmft_military_draft_budget
+remove_variable = cmmft_bo_military_draft_fraction
+remove_variable = cmmft_military_draft_expense
+remove_variable = cmmft_ministry_draft_budget
+remove_variable = cmmft_bo_ministry_draft_fraction
+remove_variable = cmmft_ministry_draft_expense
+remove_variable = cmmft_salary_draft_budget
+remove_variable = cmmft_bo_salary_draft_fraction
+remove_variable = cmmft_salary_draft_expense
+} }
+cmmft_budget_pre_enact_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        scope:player = { cmmft_reader_cleanup_effect = yes }
+        remove_variable = cmmft_military_audit_expected_budget
+        remove_variable = cmmft_military_audit_expected_expense
+        if = {
+            limit = {
+                government_has_flag = government_uses_military_budget
+                has_variable = cmmft_military_draft_budget
+                has_variable = cmmft_military_draft_expense
+            }
+            set_variable = { name = cmmft_military_audit_expected_budget value = var:cmmft_military_draft_budget }
+            set_variable = { name = cmmft_military_audit_expected_expense value = var:cmmft_military_draft_expense }
+        }
+        remove_variable = cmmft_ministry_audit_expected_budget
+        remove_variable = cmmft_ministry_audit_expected_expense
+        if = {
+            limit = {
+                government_has_flag = government_uses_ministry_budget
+                has_variable = cmmft_ministry_draft_budget
+                has_variable = cmmft_ministry_draft_expense
+            }
+            set_variable = { name = cmmft_ministry_audit_expected_budget value = var:cmmft_ministry_draft_budget }
+            set_variable = { name = cmmft_ministry_audit_expected_expense value = var:cmmft_ministry_draft_expense }
+        }
+        remove_variable = cmmft_salary_audit_expected_budget
+        remove_variable = cmmft_salary_audit_expected_expense
+        if = {
+            limit = {
+                government_has_flag = government_uses_salary_budget
+                has_variable = cmmft_salary_draft_budget
+                has_variable = cmmft_salary_draft_expense
+            }
+            set_variable = { name = cmmft_salary_audit_expected_budget value = var:cmmft_salary_draft_budget }
+            set_variable = { name = cmmft_salary_audit_expected_expense value = var:cmmft_salary_draft_expense }
+        }
+    }
+}
+cmmft_budget_post_enact_gui = {
+    scope = character
+    saved_scopes = { player }
+    effect = {
+        cmmft_budget_sync_effect = yes
+        remove_variable = cmmft_budget_audit_ready
+        if = {
+            limit = {
+                has_variable = cmmft_military_audit_expected_budget
+                has_variable = cmmft_military_audit_expected_expense
+                has_variable = cmmft_military_base
+                has_variable = cmmft_military_actual_expense
+            }
+            set_variable = { name = cmmft_military_audit_actual_budget value = var:cmmft_military_base }
+            set_variable = { name = cmmft_military_audit_actual_expense value = var:cmmft_military_actual_expense }
+            set_variable = {
+                name = cmmft_military_audit_delta
+                value = { value = var:cmmft_military_actual_expense subtract = var:cmmft_military_audit_expected_expense }
+            }
+            set_variable = cmmft_military_audit_sampled
+            set_variable = cmmft_budget_audit_ready
+        }
+        else = {
+            remove_variable = cmmft_military_audit_sampled
+            remove_variable = cmmft_military_audit_actual_budget
+            remove_variable = cmmft_military_audit_actual_expense
+            remove_variable = cmmft_military_audit_delta
+        }
+        if = {
+            limit = {
+                has_variable = cmmft_ministry_audit_expected_budget
+                has_variable = cmmft_ministry_audit_expected_expense
+                has_variable = cmmft_ministry_base
+                has_variable = cmmft_ministry_actual_expense
+            }
+            set_variable = { name = cmmft_ministry_audit_actual_budget value = var:cmmft_ministry_base }
+            set_variable = { name = cmmft_ministry_audit_actual_expense value = var:cmmft_ministry_actual_expense }
+            set_variable = {
+                name = cmmft_ministry_audit_delta
+                value = { value = var:cmmft_ministry_actual_expense subtract = var:cmmft_ministry_audit_expected_expense }
+            }
+            set_variable = cmmft_ministry_audit_sampled
+            set_variable = cmmft_budget_audit_ready
+        }
+        else = {
+            remove_variable = cmmft_ministry_audit_sampled
+            remove_variable = cmmft_ministry_audit_actual_budget
+            remove_variable = cmmft_ministry_audit_actual_expense
+            remove_variable = cmmft_ministry_audit_delta
+        }
+        if = {
+            limit = {
+                has_variable = cmmft_salary_audit_expected_budget
+                has_variable = cmmft_salary_audit_expected_expense
+                has_variable = cmmft_salary_base
+                has_variable = cmmft_salary_actual_expense
+            }
+            set_variable = { name = cmmft_salary_audit_actual_budget value = var:cmmft_salary_base }
+            set_variable = { name = cmmft_salary_audit_actual_expense value = var:cmmft_salary_actual_expense }
+            set_variable = {
+                name = cmmft_salary_audit_delta
+                value = { value = var:cmmft_salary_actual_expense subtract = var:cmmft_salary_audit_expected_expense }
+            }
+            set_variable = cmmft_salary_audit_sampled
+            set_variable = cmmft_budget_audit_ready
+        }
+        else = {
+            remove_variable = cmmft_salary_audit_sampled
+            remove_variable = cmmft_salary_audit_actual_budget
+            remove_variable = cmmft_salary_audit_actual_expense
+            remove_variable = cmmft_salary_audit_delta
+        }
+        scope:player = {
+            remove_variable = cmmft_metrics_ready
+            remove_variable = cmmft_hud_resets_done
+            set_variable = cmmft_hud_refresh_pending
+        }
+    }
+}
+cmmft_record_preview_military = { scope = character saved_scopes = { budget_value } effect = {
+ set_variable = { name = cmmft_military_draft_budget value = scope:budget_value }
+ set_variable = { name = cmmft_military_capture_date value = current_date }
+ set_variable = { name = cmmft_military_draft_expense value = { value = scope:budget_value subtract = var:cmmft_military_fixed min = 0 add = var:cmmft_military_fixed_cost add = var:cmmft_military_extra_cost } }
+ if = { limit = { var:cmmft_military_weight <= 0 } set_variable = { name = cmmft_military_draft_expense value = { value = var:cmmft_military_fixed_cost add = var:cmmft_military_extra_cost } } }
+} }
+cmmft_record_preview_ministry = { scope = character saved_scopes = { budget_value } effect = {
+ set_variable = { name = cmmft_ministry_draft_budget value = scope:budget_value }
+ set_variable = { name = cmmft_ministry_capture_date value = current_date }
+ set_variable = { name = cmmft_ministry_draft_expense value = { value = scope:budget_value subtract = var:cmmft_ministry_fixed min = 0 add = var:cmmft_ministry_fixed_cost add = var:cmmft_ministry_extra_cost } }
+ if = { limit = { var:cmmft_ministry_weight <= 0 } set_variable = { name = cmmft_ministry_draft_expense value = { value = var:cmmft_ministry_fixed_cost add = var:cmmft_ministry_extra_cost } } }
+} }
+cmmft_record_preview_salary = { scope = character saved_scopes = { budget_value } effect = {
+ set_variable = { name = cmmft_salary_draft_budget value = scope:budget_value }
+ set_variable = { name = cmmft_salary_capture_date value = current_date }
+ set_variable = { name = cmmft_salary_draft_expense value = { value = scope:budget_value subtract = var:cmmft_salary_fixed min = 0 add = var:cmmft_salary_fixed_cost add = var:cmmft_salary_extra_cost } }
+ if = { limit = { var:cmmft_salary_weight <= 0 } set_variable = { name = cmmft_salary_draft_expense value = { value = var:cmmft_salary_fixed_cost add = var:cmmft_salary_extra_cost } } }
+} }
+
+cmmft_title_holder_changed_gui = { scope = landed_title saved_scopes = { player } effect = {
+ if = { limit = { OR = {
+   AND = { exists = holder NOT = { exists = var:cmmft_observed_holder } }
+   AND = { exists = holder exists = var:cmmft_observed_holder NOT = { holder = var:cmmft_observed_holder } }
+   AND = { NOT = { exists = holder } exists = var:cmmft_observed_holder }
+   AND = { exists = holder NOT = { exists = var:cmmft_observed_top_liege } }
+   AND = { exists = holder exists = var:cmmft_observed_top_liege NOT = { holder.top_liege = var:cmmft_observed_top_liege } }
+ } }
+  scope:player = { cmmft_reader_cleanup_effect = yes remove_variable = cmmft_metrics_ready }
+  cmmft_title_transition_effect = yes
+ }
+} }
+
+cmmft_capture_visible_preview_gui = { scope = character saved_scopes = { budget_value category allocation_value } effect = {
+if = { limit = { scope:category = 1 }
+set_variable = { name = cmmft_military_draft_budget value = scope:budget_value }
+set_variable = { name = cmmft_bo_military_draft_fraction value = scope:allocation_value }
+set_variable = { name = cmmft_military_draft_expense value = { value = scope:budget_value subtract = var:cmmft_military_fixed min = 0 add = var:cmmft_military_fixed_cost add = var:cmmft_military_extra_cost } }
+if = { limit = { var:cmmft_military_weight <= 0 } set_variable = { name = cmmft_military_draft_expense value = { value = var:cmmft_military_fixed_cost add = var:cmmft_military_extra_cost } } }
+set_variable = { name = cmmft_military_capture_date value = current_date }
+}
+if = { limit = { scope:category = 2 }
+set_variable = { name = cmmft_ministry_draft_budget value = scope:budget_value }
+set_variable = { name = cmmft_bo_ministry_draft_fraction value = scope:allocation_value }
+set_variable = { name = cmmft_ministry_draft_expense value = { value = scope:budget_value subtract = var:cmmft_ministry_fixed min = 0 add = var:cmmft_ministry_fixed_cost add = var:cmmft_ministry_extra_cost } }
+if = { limit = { var:cmmft_ministry_weight <= 0 } set_variable = { name = cmmft_ministry_draft_expense value = { value = var:cmmft_ministry_fixed_cost add = var:cmmft_ministry_extra_cost } } }
+set_variable = { name = cmmft_ministry_capture_date value = current_date }
+}
+if = { limit = { scope:category = 3 }
+set_variable = { name = cmmft_salary_draft_budget value = scope:budget_value }
+set_variable = { name = cmmft_bo_salary_draft_fraction value = scope:allocation_value }
+set_variable = { name = cmmft_salary_draft_expense value = { value = scope:budget_value subtract = var:cmmft_salary_fixed min = 0 add = var:cmmft_salary_fixed_cost add = var:cmmft_salary_extra_cost } }
+if = { limit = { var:cmmft_salary_weight <= 0 } set_variable = { name = cmmft_salary_draft_expense value = { value = var:cmmft_salary_fixed_cost add = var:cmmft_salary_extra_cost } } }
+set_variable = { name = cmmft_salary_capture_date value = current_date }
+}
+} }
+
+# Called only by an in-game GUI instance becoming valid, not by every page opening.
+cmmft_session_start_gui = { scope = character
+ effect = {
+  # Forecast state is session-local; a restored save must begin a fresh request.
+  # RF17: quick-forecast state is also serialized; never resume a saved GUI request.
+  remove_variable = cmmft_qf_native_active
+  remove_variable = cmmft_qf_match_active
+  remove_variable = cmmft_qf_amount_active
+  remove_variable = cmmft_qf_names_done
+  remove_variable = cmmft_qf_match_done
+  remove_variable = cmmft_qf_amount_done
+  remove_variable = cmmft_qf_ready
+  remove_variable = cmmft_qf_sample_active
+  remove_variable = cmmft_qf_final_pending
+  remove_variable = cmmft_qf_failed
+  remove_variable = cmmft_qf_cancelled
+  remove_variable = cmmft_qf_open
+  remove_variable = cmmft_qf_payer
+  clear_variable_list = cmmft_qf_sample_queue
+  clear_variable_list = cmmft_qf_name_mount
+  clear_variable_list = cmmft_qf_amount_mount
+  clear_variable_list = cmmft_qf_pool
+
+  remove_variable = cmmft_fc_active
+  remove_variable = cmmft_fc_ready
+  remove_variable = cmmft_fc_open
+  remove_variable = cmmft_fc_cancelled
+  remove_variable = cmmft_fc_failed
+  remove_variable = cmmft_fc_expanded
+  remove_variable = cmmft_fc_payer
+  clear_variable_list = cmmft_fc_queue
+  clear_variable_list = cmmft_fc_seen
+  clear_variable_list = cmmft_fc_recipients
+  clear_variable_list = cmmft_fc_military_top
+  clear_variable_list = cmmft_fc_military_rest
+  clear_variable_list = cmmft_fc_ministry_top
+  clear_variable_list = cmmft_fc_ministry_rest
+  clear_variable_list = cmmft_fc_salary_top
+  clear_variable_list = cmmft_fc_salary_rest
+
+  if = { limit = { exists = var:cmmft_target OR = { has_variable = cmmft_window has_variable = cmmft_dialog } }
+   cmmft_open_effect = yes
+  }
+  else = {
+   cmmft_reader_cleanup_effect = yes
+   remove_variable = cmmft_metrics_ready
+   remove_variable = cmmft_window
+   remove_variable = cmmft_dialog
+   remove_variable = cmmft_draft_target
+   remove_variable = cmmft_entered
+   remove_variable = cmmft_edit
+  }
+ }
+}
+
+# Player-owned native expense categories. Foreign payers retain their scoped
+# synchronization result; never assign the player's breakdown to another payer.
+cmmft_native_category_gui = { scope = character saved_scopes = { category amount }
+ effect = { if = { limit = { OR = { has_variable = cmmft_native_category_request AND = { has_variable = cmmft_reading var:cmmft_read_phase = 12 var:cmmft_read_payer = this } } }
+ if = { limit = { scope:category = 1 }
+  set_variable = { name = cmmft_military_actual_expense value = { value = scope:amount multiply = -1 } }
+  if = { limit = { treasury_budget_base_rate_military > 0 has_variable = cmmft_military_fixed_cost has_variable = cmmft_military_extra_cost }
+   set_variable = { name = cmmft_military_ordinary_expense value = { value = var:cmmft_military_actual_expense subtract = var:cmmft_military_fixed_cost subtract = var:cmmft_military_extra_cost min = 0 } }
+   set_variable = { name = cmmft_military_weight value = { value = var:cmmft_military_ordinary_expense divide = treasury_budget_base_rate_military } }
+  }
+ }
+ if = { limit = { scope:category = 2 }
+  set_variable = { name = cmmft_ministry_actual_expense value = { value = scope:amount multiply = -1 } }
+  if = { limit = { treasury_budget_base_rate_ministries > 0 has_variable = cmmft_ministry_fixed_cost has_variable = cmmft_ministry_extra_cost }
+   set_variable = { name = cmmft_ministry_ordinary_expense value = { value = var:cmmft_ministry_actual_expense subtract = var:cmmft_ministry_fixed_cost subtract = var:cmmft_ministry_extra_cost min = 0 } }
+   set_variable = { name = cmmft_ministry_weight value = { value = var:cmmft_ministry_ordinary_expense divide = treasury_budget_base_rate_ministries } }
+  }
+ }
+ if = { limit = { scope:category = 3 }
+  set_variable = { name = cmmft_salary_actual_expense value = { value = scope:amount multiply = -1 } }
+  if = { limit = { treasury_budget_base_rate_salaries > 0 has_variable = cmmft_salary_fixed_cost has_variable = cmmft_salary_extra_cost }
+   set_variable = { name = cmmft_salary_ordinary_expense value = { value = var:cmmft_salary_actual_expense subtract = var:cmmft_salary_fixed_cost subtract = var:cmmft_salary_extra_cost min = 0 } }
+   set_variable = { name = cmmft_salary_weight value = { value = var:cmmft_salary_ordinary_expense divide = treasury_budget_base_rate_salaries } }
+  }
+ }
+ } }
+}
+cmmft_native_category_finish_gui = { scope = character effect = { remove_variable = cmmft_native_category_request } }

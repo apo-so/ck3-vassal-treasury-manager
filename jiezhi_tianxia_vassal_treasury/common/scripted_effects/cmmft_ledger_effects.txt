@@ -1,0 +1,378 @@
+﻿# GRANT-CONTINUITY-01. Ledger scopes are landed_title; character fields are rebuilt caches.
+# Finite grants use absolute game dates. Repeated same-day rebuilds never consume days.
+# Funding title and recipient title persist through death; actual holder resolves the parties.
+cmmft_clear_account_cache_effect = {
+set_variable = { name = cmmft_development_native value = 0 }
+set_variable = { name = cmmft_development_native_days value = 0 }
+set_variable = { name = cmmft_development_native_weight value = 0 }
+remove_character_modifier = cmmft_development_native_modifier
+set_variable = { name = cmmft_military_reserve value = 0 }
+set_variable = { name = cmmft_military_reserve_days value = 0 }
+set_variable = { name = cmmft_military_reserve_weight value = 0 }
+remove_character_modifier = cmmft_military_reserve_modifier
+set_variable = { name = cmmft_military_add value = 0 }
+set_variable = { name = cmmft_military_add_days value = 0 }
+set_variable = { name = cmmft_military_add_weight value = 0 }
+remove_character_modifier = cmmft_military_add_modifier
+set_variable = { name = cmmft_ministry_reserve value = 0 }
+set_variable = { name = cmmft_ministry_reserve_days value = 0 }
+set_variable = { name = cmmft_ministry_reserve_weight value = 0 }
+remove_character_modifier = cmmft_ministry_reserve_modifier
+set_variable = { name = cmmft_ministry_add value = 0 }
+set_variable = { name = cmmft_ministry_add_days value = 0 }
+set_variable = { name = cmmft_ministry_add_weight value = 0 }
+remove_character_modifier = cmmft_ministry_add_modifier
+set_variable = { name = cmmft_salary_reserve value = 0 }
+set_variable = { name = cmmft_salary_reserve_days value = 0 }
+set_variable = { name = cmmft_salary_reserve_weight value = 0 }
+remove_character_modifier = cmmft_salary_reserve_modifier
+set_variable = { name = cmmft_salary_add value = 0 }
+set_variable = { name = cmmft_salary_add_days value = 0 }
+set_variable = { name = cmmft_salary_add_weight value = 0 }
+remove_character_modifier = cmmft_salary_add_modifier
+scriptedtests_recalculate_character_modifier = yes
+}
+cmmft_migrate_ledger_effect = {
+save_temporary_scope_as = cmmft_ledger_payer
+if = { limit = { exists = primary_title }
+ if = { limit = { NOT = { exists = var:cmmft_ledger_title } } set_variable = { name = cmmft_ledger_title value = primary_title } }
+ else_if = { limit = { NOT = { var:cmmft_ledger_title.holder = this } } set_variable = { name = cmmft_ledger_title value = primary_title } }
+ var:cmmft_ledger_title = { save_temporary_scope_as = cmmft_funding_title set_variable = cmmft_funding_ledger cmmft_register_watch_title_effect = yes }
+ every_in_list = { variable = cmmft_recipients
+  limit = { NOT = { has_variable = cmmft_ledger_migrated } exists = primary_title }
+  cmmft_init_recipient_effect = yes
+  save_temporary_scope_as = cmmft_legacy_recipient
+  primary_title = {
+   # A title already registered is authoritative, never overwrite it from a stale character cache.
+   if = { limit = { NOT = { has_variable = cmmft_record_payer_title } }
+    set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+    set_variable = { name = cmmft_record_holder value = scope:cmmft_legacy_recipient }
+set_variable = { name = cmmft_record_development_native value = scope:cmmft_legacy_recipient.var:cmmft_development_native }
+set_variable = { name = cmmft_expiry_development_native value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_development_native_days >= 0 } set_variable = { name = cmmft_expiry_development_native value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_development_native_days } }
+}
+set_variable = { name = cmmft_record_military_reserve value = scope:cmmft_legacy_recipient.var:cmmft_military_reserve }
+set_variable = { name = cmmft_expiry_military_reserve value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_military_reserve_days >= 0 } set_variable = { name = cmmft_expiry_military_reserve value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_military_reserve_days } }
+}
+set_variable = { name = cmmft_record_military_add value = scope:cmmft_legacy_recipient.var:cmmft_military_add }
+set_variable = { name = cmmft_expiry_military_add value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_military_add_days >= 0 } set_variable = { name = cmmft_expiry_military_add value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_military_add_days } }
+}
+set_variable = { name = cmmft_record_ministry_reserve value = scope:cmmft_legacy_recipient.var:cmmft_ministry_reserve }
+set_variable = { name = cmmft_expiry_ministry_reserve value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_ministry_reserve_days >= 0 } set_variable = { name = cmmft_expiry_ministry_reserve value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_ministry_reserve_days } }
+}
+set_variable = { name = cmmft_record_ministry_add value = scope:cmmft_legacy_recipient.var:cmmft_ministry_add }
+set_variable = { name = cmmft_expiry_ministry_add value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_ministry_add_days >= 0 } set_variable = { name = cmmft_expiry_ministry_add value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_ministry_add_days } }
+}
+set_variable = { name = cmmft_record_salary_reserve value = scope:cmmft_legacy_recipient.var:cmmft_salary_reserve }
+set_variable = { name = cmmft_expiry_salary_reserve value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_salary_reserve_days >= 0 } set_variable = { name = cmmft_expiry_salary_reserve value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_salary_reserve_days } }
+}
+set_variable = { name = cmmft_record_salary_add value = scope:cmmft_legacy_recipient.var:cmmft_salary_add }
+set_variable = { name = cmmft_expiry_salary_add value = -1 }
+if = { limit = { scope:cmmft_legacy_recipient.var:cmmft_salary_add_days >= 0 } set_variable = { name = cmmft_expiry_salary_add value = { value = current_date add = scope:cmmft_legacy_recipient.var:cmmft_salary_add_days } }
+}
+   }
+   save_temporary_scope_as = cmmft_record_title
+   if = { limit = { var:cmmft_record_payer_title = scope:cmmft_funding_title }
+    scope:cmmft_funding_title = { if = { limit = { NOT = { any_in_list = { variable = cmmft_grant_titles this = scope:cmmft_record_title } } } add_to_variable_list = { name = cmmft_grant_titles target = scope:cmmft_record_title } } }
+   }
+  }
+  set_variable = cmmft_ledger_migrated
+  set_variable = { name = cmmft_cache_payer_title value = scope:cmmft_funding_title }
+ }
+}
+}
+
+cmmft_rebuild_ledger_effect = {
+cmmft_migrate_ledger_effect = yes
+if = { limit = { exists = var:cmmft_ledger_title var:cmmft_ledger_title.holder = this }
+ save_temporary_scope_as = cmmft_ledger_payer
+ var:cmmft_ledger_title = { save_temporary_scope_as = cmmft_funding_title }
+ clear_variable_list = cmmft_rebuild_characters
+ # Both former and current holders must have obsolete modifiers removed before aggregation.
+ every_in_list = { variable = cmmft_recipients
+  save_temporary_scope_as = cmmft_rebuild_character
+  scope:cmmft_ledger_payer = { add_to_variable_list = { name = cmmft_rebuild_characters target = scope:cmmft_rebuild_character } }
+ }
+ scope:cmmft_funding_title = {
+  every_in_list = { variable = cmmft_grant_titles
+   limit = { var:cmmft_record_payer_title = scope:cmmft_funding_title }
+   cmmft_register_watch_title_effect = yes
+   if = { limit = { exists = var:cmmft_record_holder }
+    var:cmmft_record_holder = { save_temporary_scope_as = cmmft_rebuild_character }
+    scope:cmmft_ledger_payer = { if = { limit = { NOT = { any_in_list = { variable = cmmft_rebuild_characters this = scope:cmmft_rebuild_character } } } add_to_variable_list = { name = cmmft_rebuild_characters target = scope:cmmft_rebuild_character } } }
+   }
+   if = { limit = { exists = holder holder = { is_alive = yes } }
+    holder = { save_temporary_scope_as = cmmft_rebuild_character }
+    scope:cmmft_ledger_payer = { if = { limit = { NOT = { any_in_list = { variable = cmmft_rebuild_characters this = scope:cmmft_rebuild_character } } } add_to_variable_list = { name = cmmft_rebuild_characters target = scope:cmmft_rebuild_character } } }
+   }
+  }
+ }
+ every_in_list = { variable = cmmft_rebuild_characters cmmft_clear_account_cache_effect = yes }
+ clear_variable_list = cmmft_recipients
+ scope:cmmft_funding_title = {
+  every_in_list = { variable = cmmft_grant_titles
+   limit = { var:cmmft_record_payer_title = scope:cmmft_funding_title exists = holder holder = { is_alive = yes } }
+   save_temporary_scope_as = cmmft_record_title
+   set_variable = { name = cmmft_record_holder value = holder }
+   holder = {
+    save_temporary_scope_as = cmmft_live_recipient
+    set_variable = { name = cmmft_payment_suspended value = 0 }
+    if = { limit = { NOT = { top_liege = scope:cmmft_ledger_payer } } set_variable = { name = cmmft_payment_suspended value = 1 } }
+    set_variable = cmmft_ledger_migrated
+    set_variable = { name = cmmft_cache_payer_title value = scope:cmmft_funding_title }
+    set_variable = { name = cmmft_owner value = scope:cmmft_ledger_payer }
+    scope:cmmft_ledger_payer = { if = { limit = { NOT = { any_in_list = { variable = cmmft_recipients this = scope:cmmft_live_recipient } } } add_to_variable_list = { name = cmmft_recipients target = scope:cmmft_live_recipient } } }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_development_native > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_development_native < 0 scope:cmmft_record_title.var:cmmft_expiry_development_native > current_date } }
+     change_variable = { name = cmmft_development_native add = scope:cmmft_record_title.var:cmmft_record_development_native }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_development_native < 0 var:cmmft_development_native_days = 0 } set_variable = { name = cmmft_development_native_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_development_native >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_development_native subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_development_native_days <= 0 var:cmmft_development_native_days > var:cmmft_record_days } } set_variable = { name = cmmft_development_native_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_military_reserve > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_military_reserve < 0 scope:cmmft_record_title.var:cmmft_expiry_military_reserve > current_date } }
+     change_variable = { name = cmmft_military_reserve add = scope:cmmft_record_title.var:cmmft_record_military_reserve }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_military_reserve < 0 var:cmmft_military_reserve_days = 0 } set_variable = { name = cmmft_military_reserve_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_military_reserve >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_military_reserve subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_military_reserve_days <= 0 var:cmmft_military_reserve_days > var:cmmft_record_days } } set_variable = { name = cmmft_military_reserve_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_military_add > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_military_add < 0 scope:cmmft_record_title.var:cmmft_expiry_military_add > current_date } }
+     change_variable = { name = cmmft_military_add add = scope:cmmft_record_title.var:cmmft_record_military_add }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_military_add < 0 var:cmmft_military_add_days = 0 } set_variable = { name = cmmft_military_add_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_military_add >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_military_add subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_military_add_days <= 0 var:cmmft_military_add_days > var:cmmft_record_days } } set_variable = { name = cmmft_military_add_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_ministry_reserve > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_ministry_reserve < 0 scope:cmmft_record_title.var:cmmft_expiry_ministry_reserve > current_date } }
+     change_variable = { name = cmmft_ministry_reserve add = scope:cmmft_record_title.var:cmmft_record_ministry_reserve }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_ministry_reserve < 0 var:cmmft_ministry_reserve_days = 0 } set_variable = { name = cmmft_ministry_reserve_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_ministry_reserve >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_ministry_reserve subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_ministry_reserve_days <= 0 var:cmmft_ministry_reserve_days > var:cmmft_record_days } } set_variable = { name = cmmft_ministry_reserve_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_ministry_add > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_ministry_add < 0 scope:cmmft_record_title.var:cmmft_expiry_ministry_add > current_date } }
+     change_variable = { name = cmmft_ministry_add add = scope:cmmft_record_title.var:cmmft_record_ministry_add }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_ministry_add < 0 var:cmmft_ministry_add_days = 0 } set_variable = { name = cmmft_ministry_add_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_ministry_add >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_ministry_add subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_ministry_add_days <= 0 var:cmmft_ministry_add_days > var:cmmft_record_days } } set_variable = { name = cmmft_ministry_add_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_salary_reserve > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_salary_reserve < 0 scope:cmmft_record_title.var:cmmft_expiry_salary_reserve > current_date } }
+     change_variable = { name = cmmft_salary_reserve add = scope:cmmft_record_title.var:cmmft_record_salary_reserve }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_salary_reserve < 0 var:cmmft_salary_reserve_days = 0 } set_variable = { name = cmmft_salary_reserve_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_salary_reserve >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_salary_reserve subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_salary_reserve_days <= 0 var:cmmft_salary_reserve_days > var:cmmft_record_days } } set_variable = { name = cmmft_salary_reserve_days value = var:cmmft_record_days } }
+     }
+    }
+    if = { limit = { scope:cmmft_record_title.var:cmmft_record_salary_add > 0 OR = { scope:cmmft_record_title.var:cmmft_expiry_salary_add < 0 scope:cmmft_record_title.var:cmmft_expiry_salary_add > current_date } }
+     change_variable = { name = cmmft_salary_add add = scope:cmmft_record_title.var:cmmft_record_salary_add }
+     if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_salary_add < 0 var:cmmft_salary_add_days = 0 } set_variable = { name = cmmft_salary_add_days value = -1 } }
+     else_if = { limit = { scope:cmmft_record_title.var:cmmft_expiry_salary_add >= 0 }
+      set_variable = { name = cmmft_record_days value = { value = scope:cmmft_record_title.var:cmmft_expiry_salary_add subtract = current_date min = 0 } }
+      if = { limit = { OR = { var:cmmft_salary_add_days <= 0 var:cmmft_salary_add_days > var:cmmft_record_days } } set_variable = { name = cmmft_salary_add_days value = var:cmmft_record_days } }
+     }
+    }
+   }
+  }
+ }
+ every_in_list = { variable = cmmft_recipients cmmft_apply_development_effect = yes }
+ clear_variable_list = cmmft_rebuild_characters
+ if = { limit = { is_alive = yes NOT = { has_variable = cmmft_loop } } set_variable = cmmft_loop trigger_event = { id = cmmft.1 days = 1 } }
+}
+}
+
+# Called after the editor updates the character cache; only the edited channel changes.
+cmmft_write_ledger_effect = {
+scope:cmmft_payer = { var:cmmft_ledger_title = { save_temporary_scope_as = cmmft_funding_title } }
+scope:cmmft_target = { primary_title = { save_temporary_scope_as = cmmft_record_anchor } }
+scope:cmmft_record_anchor = {
+ if = { limit = { NOT = { has_variable = cmmft_record_payer_title } }
+  set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+set_variable = { name = cmmft_record_development_native value = 0 }
+set_variable = { name = cmmft_expiry_development_native value = -1 }
+set_variable = { name = cmmft_record_military_reserve value = 0 }
+set_variable = { name = cmmft_expiry_military_reserve value = -1 }
+set_variable = { name = cmmft_record_military_add value = 0 }
+set_variable = { name = cmmft_expiry_military_add value = -1 }
+set_variable = { name = cmmft_record_ministry_reserve value = 0 }
+set_variable = { name = cmmft_expiry_ministry_reserve value = -1 }
+set_variable = { name = cmmft_record_ministry_add value = 0 }
+set_variable = { name = cmmft_expiry_ministry_add value = -1 }
+set_variable = { name = cmmft_record_salary_reserve value = 0 }
+set_variable = { name = cmmft_expiry_salary_reserve value = -1 }
+set_variable = { name = cmmft_record_salary_add value = 0 }
+set_variable = { name = cmmft_expiry_salary_add value = -1 }
+ }
+}
+scope:cmmft_funding_title = { if = { limit = { NOT = { any_in_list = { variable = cmmft_grant_titles this = scope:cmmft_record_anchor } } } add_to_variable_list = { name = cmmft_grant_titles target = scope:cmmft_record_anchor } } }
+if = { limit = { var:cmmft_edit = 1 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_development_native < 0 var:cmmft_expiry_development_native > current_date } }
+   set_variable = { name = cmmft_record_development_native value = { value = var:cmmft_record_development_native multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_development_native value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_development_native value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_development_native value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_development_native_days >= 0 } set_variable = { name = cmmft_expiry_development_native value = { value = current_date add = scope:cmmft_target.var:cmmft_development_native_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 2 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_military_reserve < 0 var:cmmft_expiry_military_reserve > current_date } }
+   set_variable = { name = cmmft_record_military_reserve value = { value = var:cmmft_record_military_reserve multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_military_reserve value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_military_reserve value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_military_reserve value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_military_reserve_days >= 0 } set_variable = { name = cmmft_expiry_military_reserve value = { value = current_date add = scope:cmmft_target.var:cmmft_military_reserve_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 3 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_military_add < 0 var:cmmft_expiry_military_add > current_date } }
+   set_variable = { name = cmmft_record_military_add value = { value = var:cmmft_record_military_add multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_military_add value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_military_add value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_military_add value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_military_add_days >= 0 } set_variable = { name = cmmft_expiry_military_add value = { value = current_date add = scope:cmmft_target.var:cmmft_military_add_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 4 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_ministry_reserve < 0 var:cmmft_expiry_ministry_reserve > current_date } }
+   set_variable = { name = cmmft_record_ministry_reserve value = { value = var:cmmft_record_ministry_reserve multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_ministry_reserve value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_ministry_reserve value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_ministry_reserve value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_ministry_reserve_days >= 0 } set_variable = { name = cmmft_expiry_ministry_reserve value = { value = current_date add = scope:cmmft_target.var:cmmft_ministry_reserve_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 5 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_ministry_add < 0 var:cmmft_expiry_ministry_add > current_date } }
+   set_variable = { name = cmmft_record_ministry_add value = { value = var:cmmft_record_ministry_add multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_ministry_add value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_ministry_add value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_ministry_add value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_ministry_add_days >= 0 } set_variable = { name = cmmft_expiry_ministry_add value = { value = current_date add = scope:cmmft_target.var:cmmft_ministry_add_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 6 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_salary_reserve < 0 var:cmmft_expiry_salary_reserve > current_date } }
+   set_variable = { name = cmmft_record_salary_reserve value = { value = var:cmmft_record_salary_reserve multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_salary_reserve value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_salary_reserve value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_salary_reserve value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_salary_reserve_days >= 0 } set_variable = { name = cmmft_expiry_salary_reserve value = { value = current_date add = scope:cmmft_target.var:cmmft_salary_reserve_days } } }
+  }
+ }
+}
+if = { limit = { var:cmmft_edit = 7 }
+ if = { limit = { var:cmmft_period = 1 var:cmmft_current > 0 }
+  # Keep each inherited record's own deadline when adjusting a combined amount.
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles
+   limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title OR = { var:cmmft_expiry_salary_add < 0 var:cmmft_expiry_salary_add > current_date } }
+   set_variable = { name = cmmft_record_salary_add value = { value = var:cmmft_record_salary_add multiply = scope:cmmft_actor.var:cmmft_input divide = scope:cmmft_actor.var:cmmft_current } }
+  } }
+ }
+ else = {
+  scope:cmmft_funding_title = { every_in_list = { variable = cmmft_grant_titles limit = { holder = scope:cmmft_target var:cmmft_record_payer_title = scope:cmmft_funding_title } set_variable = { name = cmmft_record_salary_add value = 0 } } }
+  scope:cmmft_record_anchor = {
+   set_variable = { name = cmmft_record_payer_title value = scope:cmmft_funding_title }
+   set_variable = { name = cmmft_record_salary_add value = scope:cmmft_actor.var:cmmft_input }
+   set_variable = { name = cmmft_expiry_salary_add value = -1 }
+   if = { limit = { scope:cmmft_target.var:cmmft_salary_add_days >= 0 } set_variable = { name = cmmft_expiry_salary_add value = { value = current_date add = scope:cmmft_target.var:cmmft_salary_add_days } } }
+  }
+ }
+}
+scope:cmmft_payer = { cmmft_rebuild_ledger_effect = yes }
+}
+cmmft_successor_sync_effect = {
+# scope:cmmft_funding_title is the actual title whose holder owns the outgoing account.
+if = { limit = { exists = scope:cmmft_funding_title.holder }
+ scope:cmmft_funding_title.holder = {
+  set_variable = { name = cmmft_ledger_title value = scope:cmmft_funding_title }
+  cmmft_budget_sync_effect = yes
+ }
+}
+}
+
+# Registered title list contains only accounts used by this mod. GUI checks native holder
+# identity; no effect, recalculation or whole-realm search occurs while holders are unchanged.
+cmmft_register_watch_title_effect = {
+save_temporary_scope_as = cmmft_watch_title
+if = { limit = { NOT = { any_in_global_list = { variable = cmmft_watch_titles this = scope:cmmft_watch_title } } }
+ add_to_global_variable_list = { name = cmmft_watch_titles target = scope:cmmft_watch_title }
+}
+if = { limit = { exists = holder } set_variable = { name = cmmft_observed_holder value = holder } set_variable = { name = cmmft_observed_top_liege value = holder.top_liege } }
+else = { remove_variable = cmmft_observed_holder remove_variable = cmmft_observed_top_liege }
+}
+cmmft_title_transition_effect = {
+if = { limit = { exists = holder } set_variable = { name = cmmft_observed_holder value = holder } set_variable = { name = cmmft_observed_top_liege value = holder.top_liege } }
+else = { remove_variable = cmmft_observed_holder remove_variable = cmmft_observed_top_liege }
+if = { limit = { has_variable = cmmft_funding_ledger }
+ save_temporary_scope_as = cmmft_funding_title
+ cmmft_successor_sync_effect = yes
+}
+else_if = { limit = { exists = var:cmmft_record_payer_title }
+ var:cmmft_record_payer_title = { save_temporary_scope_as = cmmft_funding_title }
+ cmmft_successor_sync_effect = yes
+}
+}

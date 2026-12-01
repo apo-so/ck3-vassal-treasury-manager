@@ -1,0 +1,9 @@
+﻿namespace = cmmft
+cmmft.1 = { type = character_event hidden = yes immediate = {
+ if = { limit = { is_alive = yes has_variable = cmmft_loop OR = { NOT = { exists = var:cmmft_ledger_title } var:cmmft_ledger_title.holder = this } } cmmft_daily_effect = yes trigger_event = { id = cmmft.1 days = 1 } }
+} }
+
+# Reconcile after the engine has completed all title/liege succession callbacks.
+cmmft.2 = { type = character_event hidden = yes immediate = {
+ if = { limit = { is_alive = yes exists = var:cmmft_ledger_title } cmmft_daily_effect = yes }
+} }

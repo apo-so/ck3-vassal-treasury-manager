@@ -1,0 +1,941 @@
+######################################################
+############### CHANGE TREASURY BUDGET ###############
+######################################################
+
+window = {
+	name = "window_treasury_budget_change"
+	widgetid = "window_treasury_budget_change"
+
+    # AccessLawGroups also contains groups without a selected law. Their normal budget row is hidden.
+    vbox = {
+        name = "cmmft_qf_missing_law_groups"
+        size = { 0 0 }
+        alwaystransparent = yes
+        datamodel = "[GetPlayer.MakeScope.GetList('cmmft_qf_name_mount')]"
+        item = {
+            vbox = {
+                size = { 0 0 }
+                datamodel = "[TreasuryBudgetChangeWindow.AccessLawGroups]"
+                item = {
+                    vbox = {
+                        size = { 0 0 }
+                        datamodel = "[RepeatedItem(Select_int32(TreasuryBudgetChangeWindow.AccessSelectedLaw(GuiLawGroup.AccessSelf).GetLaw.IsValid,'(int32)0','(int32)1'))]"
+                        item = {
+                            widget = {
+                                size = { 0 0 }
+                                alwaystransparent = yes
+                                state = {
+                                    name = "cmmft_qf_absent_law"
+                                    trigger_on_create = yes
+                                    delay = 0.01
+                                    duration = 0.01
+                                    on_finish = "[GetScriptedGui('cmmft_qf_native_meta_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_key',MakeScopeFlag(GuiLawGroup.GetLawGroup.GetKey)).AddScope('category',MakeScopeValue('(CFixedPoint)0')).AddScope('native_nodes',MakeScopeValue('(CFixedPoint)0')).AddScope('native_rate',MakeScopeValue('(CFixedPoint)0')).AddScope('native_count',MakeScopeValue('(CFixedPoint)0')).AddScope('native_budget',MakeScopeValue('(CFixedPoint)0')).AddScope('native_receivers',MakeScopeValue('(CFixedPoint)0')).End)]"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+	size = { 1200 875 }
+	parentanchor = center
+	layer = middle
+
+	using = Window_Background
+	using = Window_Decoration
+	using = Animation_ShowHide_Standard
+
+	datacontext = "[TreasuryBudgetChangeWindow.GetTitle]"
+	datacontext = "[Title.GetHolder]"
+
+widget = { size = {0 0} alwaystransparent = yes visible = "[GetPlayer.MakeScope.Var('cmmft_qf_names_done').IsSet]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_retire_names_timer')]" }
+ state = { name = "cmmft_qf_retire_names_timer" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_retire_names_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+widget = { size = {0 0} alwaystransparent = yes visible = "[GetPlayer.MakeScope.Var('cmmft_qf_match_done').IsSet]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_retire_match_timer')]" }
+ state = { name = "cmmft_qf_retire_match_timer" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_retire_match_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+widget = { size = {0 0} alwaystransparent = yes visible = "[GetPlayer.MakeScope.Var('cmmft_qf_amount_done').IsSet]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_retire_amount_timer')]" }
+ state = { name = "cmmft_qf_retire_amount_timer" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_retire_amount_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+
+widget = { name = "cmmft_qf_collector" size = {1 1} alwaystransparent = yes
+ visible = "[GetPlayer.MakeScope.Var('cmmft_qf_match_active').IsSet]"
+ state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_qf_name_match_timer')]" }
+ vbox = { datamodel = "[GetPlayer.MakeScope.GetList('cmmft_qf_pool')]" item = { widget = { size = {0 0} alwaystransparent = yes datacontext = "[Scope.Char]"
+ state = { name = "cmmft_qf_name_match_timer" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_match_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('recipient',Character.MakeScope).AddScope('a',MakeScopeFlag(Character.GetName)).AddScope('b',MakeScopeFlag(Character.GetPrimaryTitle.GetName)).AddScope('c',MakeScopeFlag(Character.GetPrimaryTitle.GetNameNoTier)).End)]" }
+ } } }
+}
+
+widget = { name = "cmmft_qf_sample_0" size = {0 0} alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_qf_sample_active').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_qf_sample_phase').GetValue,'(CFixedPoint)0'))]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_sample_timer_0')]" }
+ state = { name = "cmmft_qf_sample_timer_0" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_sample_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+widget = { name = "cmmft_qf_sample_1" size = {0 0} alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_qf_sample_active').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_qf_sample_phase').GetValue,'(CFixedPoint)1'))]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_sample_timer_1')]" }
+ state = { name = "cmmft_qf_sample_timer_1" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_sample_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+widget = { name = "cmmft_qf_finalizer" size = {0 0} alwaystransparent = yes
+ visible = "[GetPlayer.MakeScope.Var('cmmft_qf_final_pending').IsSet]"
+ state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_final_timer')]" }
+ state = { name = "cmmft_qf_final_timer" trigger_on_create = yes delay = 0.03 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_finalize_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+	state = { name = "cmmft_qf_draft_timer" delay = 0.10 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_start_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('payer',TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('row_total',MakeScopeValue(IntToFixedPoint(GetDataModelSize(TreasuryBudgetChangeWindow.AccessLawGroups)))).End)]" }
+state = { name = _show on_start = "[GetScriptedGui('cmmft_budget_prepare_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"  on_start = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" on_start = "[GetScriptedGui('cmmft_qf_open_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('payer',TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('row_total',MakeScopeValue(IntToFixedPoint(GetDataModelSize(TreasuryBudgetChangeWindow.AccessLawGroups)))).End)]" }
+	state = { name = _hide on_start = "[GetScriptedGui('cmmft_qf_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+
+
+	# RF14: UI state belongs to the fast reader, not the retired full-recipient processor.
+widget = { name = "cmmft_fc_read_status" position = {50 700} size = {700 32}
+ visible = "[Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget')))]"
+text_single = { size = {450 30} visible = "[And(GetPlayer.MakeScope.Var('cmmft_qf_open').IsSet,And(Not(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet),Not(GetPlayer.MakeScope.Var('cmmft_qf_cancelled').IsSet)))]" text = "CMMFT_QF_FAST_LOADING" fontsize = 16 autoresize = no }
+text_single = { size = {450 30} visible = "[GetPlayer.MakeScope.Var('cmmft_qf_cancelled').IsSet]" text = "CMMFT_FC_CANCELLED" fontsize = 16 autoresize = no }
+button_standard = { position = {470 0} size = {120 30} visible = "[And(GetPlayer.MakeScope.Var('cmmft_qf_open').IsSet,And(Not(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet),Not(GetPlayer.MakeScope.Var('cmmft_qf_cancelled').IsSet)))]" text = "CMMFT_FC_CANCEL_READ" onclick = "[GetScriptedGui('cmmft_qf_stop_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { position = {470 0} size = {120 30} visible = "[GetPlayer.MakeScope.Var('cmmft_qf_cancelled').IsSet]" text = "CMMFT_FC_RETRY_READ" onclick = "[GetScriptedGui('cmmft_qf_invalidate_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" onclick = "[PdxGuiTriggerAllAnimations('cmmft_qf_draft_timer')]" }
+}	vbox = {
+		using = Window_Margins
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "header_text"
+			{
+				text = "WINDOW_TREASURY_BUDGET_CHANGE_TITLE"
+			}
+
+			blockoverride "button_close"
+			{
+				onclick = "[GetScriptedGui('cmmft_qf_stop_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[TreasuryBudgetChangeWindow.Close]"
+				onclick = "[GetScriptedGui('cmmft_refresh_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				## Left Side
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						minimumsize = { 0 312 }
+						margin = { 14 14 }
+						spacing = 10
+
+						background = {
+							using = Background_Area
+						}
+
+						hbox = {
+							datacontext = "[TreasuryBudgetChangeWindow.GetTitle.GetHolder]"
+							layoutpolicy_horizontal = expanding
+							margin = { 10 10 }
+
+							background = {
+								using = Background_Area
+							}
+
+							portrait_head = {}
+
+							vbox = {
+								layoutpolicy_vertical = expanding
+								layoutpolicy_horizontal = expanding
+								margin_left = 10
+								margin_top = 5
+
+								text_single = {
+									text = "[Character.GetNameNoTooltip]"
+									align = left
+									default_format = "#high"
+									using = Font_Size_Medium
+									autoresize = no
+									layoutpolicy_horizontal = expanding
+								}
+								text_single = {
+									text = "WINDOW_TREASURY_BUDGET_CHANGE_TREASURY_LABEL"
+									align = left
+									autoresize = no
+									layoutpolicy_horizontal = expanding
+								}
+#								text_single = {
+#									text = "WINDOW_TREASURY_BUDGET_CHANGE_MONTHLY_INCOME_LABEL"
+#								}
+
+								text_single = {
+									text = "WINDOW_TREASURY_BUDGET_CHANGE_PREVIOUS_BUDGET"
+									align = left
+									autoresize = no
+									layoutpolicy_horizontal = expanding
+								}
+								text_single = {
+									text = "[SelectLocalization(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),'CMMFT_BUDGET_PAYOUT_CAPACITY','WINDOW_TREASURY_BUDGET_CHANGE_BUDGET_CAPACITY')]"
+									align = left
+									using = Font_Size_Small
+									autoresize = no
+									layoutpolicy_horizontal = expanding
+								}
+
+								expand = {}
+							}
+						}
+
+
+						text_label_center = {
+							text = "WINDOW_TREASURY_BUDGET_CHANGE_ALLOCATED"
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[TreasuryBudgetChangeWindow.AccessLawGroups]"
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								min_height = 40
+
+								background = {
+									using = Background_Area
+								}
+
+								text_single = {
+									min_width = 160
+									max_width = 160
+									margin_left = 20
+									text = ""
+									align = left
+								}
+								text_single = {
+									min_width = 100
+									max_width = 100
+									margin_left = 10
+									text = "WINDOW_TREASURY_BUDGET_CHANGE_CHARACTERS_HEADER"
+								}
+								text_single = {
+									min_width = 110
+									max_width = 100
+									margin_right = 20
+
+									text = "WINDOW_TREASURY_BUDGET_CHANGE_ALLOCATION_HEADER"
+								}
+								text_single = {
+									min_width = 100
+									max_width = 100
+									text = "[SelectLocalization(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),'CMMFT_BP10_BUDGET_HEADER','CMMFT_BUDGET_PAYOUT_COLUMN')]"
+									align = left
+								}
+								text_single = {
+									min_width = 100
+									max_width = 100
+									text = "CMMFT_BP10_RATE_HEADER"
+									align = left
+								}
+								text_single = {
+									min_width = 100
+									max_width = 100
+									text = "CMMFT_NATIVE_EXPENSE_DELTA_HEADER"
+									align = left
+								}
+								expand = {}
+							}
+
+							item = {
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									ignoreinvisible = yes
+									min_height = 40
+									visible = "[TreasuryBudgetChangeWindow.AccessSelectedLaw( GuiLawGroup.AccessSelf ).GetLaw.IsValid]"
+
+									text_single = {
+										layoutpolicy_vertical = expanding
+										min_width = 160
+										max_width = 160
+										min_height = 40
+										margin_left = 20
+
+										text = "[Localize( Concatenate( 'WINDOW_TREASURY_BUDGET_CATEGORY_', TreasuryBudgetChangeWindow.GetBudgetCategoryKey( GuiLawGroup.Self ) ) )]"
+										align = left|nobaseline
+
+										background = {
+											using = Background_Area
+										}
+									}
+vbox = { name = "cmmft_qf_name_mount_host" datamodel = "[GetPlayer.MakeScope.GetList('cmmft_qf_name_mount')]" item = {
+widget = { name = "cmmft_qf_native_name_collector" size = {0 0} alwaystransparent = yes
+ visible = "[GetPlayer.MakeScope.Var('cmmft_qf_native_active').IsSet]"
+ datacontext = "[TreasuryBudgetChangeWindow.AccessNewBudgetTooltip(GuiLawGroup.Self)]"
+ state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_qf_native_name_timer')]" }
+ state = { name = "cmmft_qf_native_meta" trigger_on_create = yes delay = 0.01 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_native_meta_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_key',MakeScopeFlag(GuiLawGroup.GetLawGroup.GetKey)).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'),'(CFixedPoint)3','(CFixedPoint)0'))))).AddScope('native_nodes',MakeScopeValue(IntToFixedPoint(GetDataModelSize(ValueBreakdown.GetSubValues)))).AddScope('native_rate',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetBaseRate(GuiLawGroup.Self))).AddScope('native_count',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetBaseRateCount(GuiLawGroup.Self))).AddScope('native_receivers',MakeScopeValue(IntToFixedPoint(TreasuryBudgetChangeWindow.GetNewBudgetReceiverCount(GuiLawGroup.Self)))).AddScope('native_budget',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetTotal(GuiLawGroup.Self))).End)]" }
+ vbox = { datamodel = "[ValueBreakdown.GetSubValues]" item = { widget = { size = {0 0} alwaystransparent = yes
+ state = { name = "cmmft_qf_native_name_timer" trigger_on_create = yes delay = 0.02 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_native_name_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'),'(CFixedPoint)3','(CFixedPoint)0'))))).AddScope('native_name',MakeScopeFlag(ValueBreakdown.GetName)).AddScope('native_amount',MakeScopeValue(ValueBreakdown.GetFixedPointValue)).End)]" }
+ } } }
+}
+} }
+vbox = { name = "cmmft_qf_amount_mount_host" datamodel = "[GetPlayer.MakeScope.GetList('cmmft_qf_amount_mount')]" item = {
+widget = { name = "cmmft_qf_amount_collector" size = {0 0} alwaystransparent = yes
+ visible = "[GetPlayer.MakeScope.Var('cmmft_qf_amount_active').IsSet]"
+ datacontext = "[TreasuryBudgetChangeWindow.AccessNewBudgetTooltip(GuiLawGroup.Self)]"
+ state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_qf_amount_timer')]" }
+ vbox = { datamodel = "[ValueBreakdown.GetSubValues]" item = { widget = { size = {0 0} alwaystransparent = yes
+ state = { name = "cmmft_qf_amount_timer" trigger_on_create = yes delay = 0.02 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_qf_amount_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'),'(CFixedPoint)3','(CFixedPoint)0'))))).AddScope('native_name',MakeScopeFlag(ValueBreakdown.GetName)).AddScope('native_amount',MakeScopeValue(ValueBreakdown.GetFixedPointValue)).AddScope('native_rate',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetBaseRate(GuiLawGroup.Self))).AddScope('native_count',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetBaseRateCount(GuiLawGroup.Self))).AddScope('native_budget',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetTotal(GuiLawGroup.Self))).End)]" }
+ } } }
+}
+} }
+									text_single = {
+										min_width = 100
+										margin_left = 10
+										text = "[TreasuryBudgetChangeWindow.GetNewBudgetReceiverCount( GuiLawGroup.Self )]"
+										align = left|nobaseline
+										tooltip = "WINDOW_TREASURY_BUDGET_CHANGE_RECEIVER_TOOLTIP"
+										using = tooltip_se
+									}
+									hbox = {
+										min_width = 110
+										margin_right = 20
+										button_round = {
+											raw_text = "<"
+											size = { 20 20 }
+											
+                                         
+											enabled = "[TreasuryBudgetChangeWindow.CanDecreaseBudgetGroupLaw( GuiLawGroup.Self )]"
+										
+ onclick = "[GetScriptedGui('cmmft_qf_invalidate_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+ onclick = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_decrease_deferred')]"
+ state = { name = "cmmft_qf_decrease_deferred" delay = 0.03 duration = 0.01 on_finish = "[TreasuryBudgetChangeWindow.DecreaseBudgetGroupLaw( GuiLawGroup.AccessSelf )]" on_finish = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" on_finish = "[PdxGuiTriggerAllAnimations('cmmft_qf_draft_timer')]" }
+}
+										text_single = {
+											min_width = 50
+											text = "[TreasuryBudgetChangeWindow.AccessSelectedLaw( GuiLawGroup.AccessSelf ).GetLaw.GetShortName]"
+											align = center|nobaseline
+											default_format = "#high"
+										}
+										button_round = {
+											raw_text = ">"
+											size = { 20 20 }
+											
+                                         
+											enabled = "[TreasuryBudgetChangeWindow.CanIncreaseBudgetGroupLaw( GuiLawGroup.Self )]"
+										
+ onclick = "[GetScriptedGui('cmmft_qf_invalidate_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+ onclick = "[PdxGuiWidget.TriggerAnimation('cmmft_qf_increase_deferred')]"
+ state = { name = "cmmft_qf_increase_deferred" delay = 0.03 duration = 0.01 on_finish = "[TreasuryBudgetChangeWindow.IncreaseBudgetGroupLaw( GuiLawGroup.AccessSelf )]" on_finish = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" on_finish = "[PdxGuiTriggerAllAnimations('cmmft_qf_draft_timer')]" }
+}
+									}
+									widget = { size = {100 40}
+text_single = {
+ visible = "[And(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'))),Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))))]"
+										size = {100 40} position = {0 8}
+
+										raw_text = "[treasury_i] [Select_CFixedPoint(And(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY')))),Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),GetPlayer.MakeScope.Var('cmmft_bo_military_payout').GetValue,Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout').GetValue,GetPlayer.MakeScope.Var('cmmft_bo_salary_payout').GetValue)),TreasuryBudgetChangeWindow.GetNewBudgetTotal(GuiLawGroup.Self))|2L]"
+										align = left|vcenter|nobaseline
+										default_format = "#high"
+
+										using = tooltip_se
+ tooltipwidget = { cmmft_qf_fast_tooltip = {} }
+									}
+									text_single = {
+										visible = "[And(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'))),Not(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))))))]"
+										size = { 100 40 } position = { 0 8 }
+										raw_text = "—"
+										align = left|vcenter|nobaseline
+									}
+									text_single = {
+ visible = "[Not(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'))))]"
+										size = {100 40} position = {0 8}
+
+ raw_text = "[treasury_i] [TreasuryBudgetChangeWindow.GetNewBudgetTotal(GuiLawGroup.Self)|2L]"
+										align = left|vcenter|nobaseline
+										default_format = "#high"
+
+										using = tooltip_se
+ tooltipwidget = { widget_value_breakdown_tooltip = { datacontext = "[TreasuryBudgetChangeWindow.AccessNewBudgetTooltip(GuiLawGroup.Self)]" } }
+									}
+}
+									widget = {
+										size = { 100 40 }
+										text_single = {
+											visible = "[Or(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))),Not(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY')))))]"
+											size = { 100 40 }
+											raw_text = "[Select_CFixedPoint(And(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY')))),Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),GetPlayer.MakeScope.Var('cmmft_bo_military_draft_rate').GetValue,Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),GetPlayer.MakeScope.Var('cmmft_bo_ministry_draft_rate').GetValue,GetPlayer.MakeScope.Var('cmmft_bo_salary_draft_rate').GetValue)),TreasuryBudgetChangeWindow.GetNewBudgetBaseRate(GuiLawGroup.Self))|5]"
+	                                        tooltip = "[SelectLocalization(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),'CMMFT_BUDGET_PAYOUT_ROW',Concatenate('CMMFT_BP10_DETAIL_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]"
+											align = left|nobaseline
+										}
+										text_single = {
+											visible = "[Not(Or(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))),Not(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'))))))]"
+											size = { 100 40 }
+											raw_text = "—"
+											align = left|nobaseline
+										}
+									}
+									widget = {
+										size = { 100 40 }
+										text_single = {
+											visible = "[Or(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))),Not(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY')))))]"
+											size = { 100 40 }
+											text = "[Select_CFixedPoint(And(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY')))),Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),GetPlayer.MakeScope.Var('cmmft_bo_military_payout_delta').GetValue,Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout_delta').GetValue,GetPlayer.MakeScope.Var('cmmft_bo_salary_payout_delta').GetValue)),TreasuryBudgetChangeWindow.GetBudgetTotalDiff(GuiLawGroup.Self))|2+=]"
+											align = left|nobaseline
+										}
+										text_single = {
+											visible = "[Not(Or(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))),Not(Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),Or(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'))))))]"
+											size = { 100 40 }
+											raw_text = "—"
+											align = left|nobaseline
+										}
+									}
+									expand = {}
+								}
+							}
+						}
+
+						divider_light = {
+							layoutpolicy_horizontal = expanding
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+
+							# Summary
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								min_height = 40
+
+								text_single = {
+									layoutpolicy_vertical = expanding
+									min_width = 160
+									max_width = 160
+									min_height = 40
+									margin_left = 20
+
+									text = "[SelectLocalization(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),'WINDOW_TREASURY_BUDGET_CHANGE_SUMMARY_TOTAL','CMMFT_BUDGET_PAYOUT_TOTAL')]"
+									align = left|nobaseline
+
+									background = {
+										using = Background_Area
+									}
+								}
+								text_single = {
+									min_width = 100
+									margin_left = 10
+									text = ""
+									align = left|nobaseline
+								}
+								hbox = {
+									min_width = 110
+									margin_left = 20
+									margin_right = 40
+
+									text_single = {
+										min_width = 50
+
+										text = "[TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage|%0]"
+										align = center|nobaseline
+										default_format = "#high"
+									}
+								}
+								widget = {
+									size = { 100 40 }
+									text_single = {
+										visible = "[Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))))]"
+										size = { 100 40 }
+	
+										raw_text = "[treasury_i] [Select_CFixedPoint(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),GetPlayer.MakeScope.Var('cmmft_bo_total_payout').GetValue,Multiply_CFixedPoint(TreasuryBudgetChangeWindow.GetNewBudgetCapacity,TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage))|1]"
+										align = left|nobaseline
+										default_format = "#high"
+									}
+									text_single = {
+										visible = "[Not(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))))]"
+										size = { 100 40 }
+										raw_text = "—"
+										align = left|nobaseline
+									}
+								}
+								text_single = {
+									min_width = 100
+									text = ""
+									align = left|nobaseline
+								}
+								widget = {
+									size = { 100 40 }
+									text_single = {
+										visible = "[Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))))]"
+										size = { 100 40 }
+										text = "[Select_CFixedPoint(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),TreasuryBudgetChangeWindow.GetBudgetTotalSumDiff(),Select_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,GetPlayer.MakeScope.Var('cmmft_bo_total_delta').GetValue,'(CFixedPoint)0'))|2+=]"
+	                                    tooltip = "[SelectLocalization(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),'CMMFT_BP10_TOTAL_DETAIL','CMMFT_BUDGET_PAYOUT_RECONCILIATION')]"
+										align = left|nobaseline
+									}
+									text_single = {
+										visible = "[Not(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))))]"
+										size = { 100 40 }
+										raw_text = "—"
+										align = left|nobaseline
+									}
+								}
+								expand = {}
+							}
+
+							# Summary
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								min_height = 40
+
+								text_single = {
+									layoutpolicy_vertical = expanding
+									min_width = 160
+									max_width = 160
+									min_height = 40
+									margin_left = 20
+
+									raw_text = "[SelectLocalization( LessThan_CFixedPoint( Multiply_CFixedPoint(Select_CFixedPoint(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope.Var('cmmft_bo_forecast_capacity').GetValue,TreasuryBudgetChangeWindow.GetNewBudgetCapacity),Subtract_CFixedPoint('(CFixedPoint)1',TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage)), '(CFixedPoint)0'), 'WINDOW_TREASURY_BUDGET_CHANGE_SUMMARY_DEFICIT', 'WINDOW_TREASURY_BUDGET_CHANGE_SUMMARY_UNALLOCATED')]"
+									align = left|nobaseline
+
+									background = {
+										using = Background_Area
+									}
+								}
+								text_single = {
+									min_width = 100
+									margin_left = 10
+									text = ""
+									align = left|nobaseline
+								}
+								hbox = {
+									min_width = 110
+									margin_left = 20
+									margin_right = 40
+
+									text_single = {
+										min_width = 50
+
+										text = "[Subtract_CFixedPoint('(CFixedPoint)1.0', TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage)|%0]"
+										align = center|nobaseline
+										default_format = "#high"
+									}
+								}
+								widget = {
+									size = { 100 40 }
+									text_single = {
+										visible = "[Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))))]"
+										size = { 100 40 }
+	
+										raw_text = "[treasury_i] [Multiply_CFixedPoint(Select_CFixedPoint(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope.Var('cmmft_bo_forecast_capacity').GetValue,TreasuryBudgetChangeWindow.GetNewBudgetCapacity),Subtract_CFixedPoint('(CFixedPoint)1',TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage))|1]"
+										align = left|nobaseline
+										default_format = "#high"
+									}
+									text_single = {
+										visible = "[Not(Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))))]"
+										size = { 100 40 }
+										raw_text = "—"
+										align = left|nobaseline
+									}
+								}
+								text_single = {
+									min_width = 100
+									text = ""
+									align = left|nobaseline
+								}
+								text_single = {
+									min_width = 100
+									text = "" # BP10: unallocated budget is not an expense delta
+									align = left|nobaseline
+								}
+								expand = {}
+							}
+						}
+
+
+						text_multi = {
+							visible = "[And(Not( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_ecclesiastical' ) ),Or(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))))]"
+							layoutpolicy_horizontal = expanding
+							size = { 0 90 }
+							max_width = 630
+							align = center
+							autoresize = yes
+							text = "[SelectLocalization(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),'CMMFT_BP10_EXPLANATION','CMMFT_BUDGET_PAYOUT_NOTE_WITH_HIDDEN')]"
+						}
+
+						text_multi = {
+							visible = "[GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_ecclesiastical' )]"
+							layoutpolicy_horizontal = expanding
+							size = { 0 90 }
+							max_width = 630
+							align = center
+							autoresize = yes
+							text = "CMMFT_RF18_NATIVE_BUDGET_EXPLANATION"
+						}
+
+						text_multi = {
+							visible = "[LessThan_CFixedPoint( Multiply_CFixedPoint(Select_CFixedPoint(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope.Var('cmmft_bo_forecast_capacity').GetValue,TreasuryBudgetChangeWindow.GetNewBudgetCapacity),Subtract_CFixedPoint('(CFixedPoint)1',TreasuryBudgetChangeWindow.GetNewAllocationTotalPercentage)), '(CFixedPoint)0' )]"
+							layoutpolicy_horizontal = expanding
+							size = { 0 90 }
+							max_width = 450
+							align = center
+							autoresize = yes
+							text = "WINDOW_TREASURY_BUDGET_CHANGE_DEFICIT_WARNING"
+						}
+
+						expand = {}
+					}
+
+				}
+
+				## Right Side
+				vbox_changes_desc = {
+					max_width = 300
+					min_width = 300
+					margin = { 15 15 }
+					spacing = 10
+
+					background = {
+						using = Background_Area
+					}
+				}
+			}
+
+			# Buttons when character can change laws manually
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 10
+				margin_bottom = 12
+
+				text_single = {
+					text = "WINDOW_TREASURY_BUDGET_CHANGE_ENACT_COST"
+					tooltip = "WINDOW_TREASURY_BUDGET_CHANGE_ENACT_COST_TOOLTIP"
+					using = Font_Size_Medium
+				}
+
+				hbox = {
+					spacing = 20
+
+					button_standard = {
+						onclick = "[GetScriptedGui('cmmft_qf_stop_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[TreasuryBudgetChangeWindow.Close]"
+				onclick = "[GetScriptedGui('cmmft_refresh_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "CANCEL"
+						using = tooltip_above
+					}
+
+					button_primary = {
+						visible = no
+						enabled = "[TreasuryBudgetChangeWindow.CanEnact]"
+						onclick = "[TreasuryBudgetChangeWindow.EnactBudgetLaws]"
+
+						text = "WINDOW_TREASURY_BUDGET_CHANGE_ALLOCATION_LAWS"
+
+						using = tooltip_above
+					}
+
+					button_primary = {
+						visible = "[Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))]"
+						enabled = "[TreasuryBudgetChangeWindow.CanEnact]"
+						onclick = "[GetScriptedGui('cmmft_budget_pre_enact_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+						onclick = "[TreasuryBudgetChangeWindow.EnactBudget]"
+						onclick = "[GetScriptedGui('cmmft_budget_post_enact_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cmmft_qf_invalidate_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" onclick = "[PdxGuiTriggerAllAnimations('cmmft_qf_draft_timer')]"
+
+						text = "WINDOW_TREASURY_BUDGET_CHANGE_ENACT_BUDGET"
+
+						using = tooltip_above
+						tooltip = "[TreasuryBudgetChangeWindow.GetCanEnactBudgetDescription]"
+					}
+
+					button_primary = {
+						visible = "[And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))]"
+						enabled = "[TreasuryBudgetChangeWindow.CanEnact]"
+						onclick = "[GetScriptedGui('cmmft_budget_pre_enact_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('cmmft_budget_opinion_hold_native_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+						onclick = "[TreasuryBudgetChangeWindow.EnactBudget]"
+						onclick = "[GetScriptedGui('cmmft_budget_post_enact_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('cmmft_budget_opinion_enact_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]"
+                        onclick = "[GetScriptedGui('cmmft_qf_invalidate_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        onclick = "[PdxGuiTriggerAllAnimations('cmmft_capture_visible_preview')]" onclick = "[PdxGuiTriggerAllAnimations('cmmft_qf_draft_timer')]"
+
+						text = "WINDOW_TREASURY_BUDGET_CHANGE_ENACT_BUDGET"
+
+						using = tooltip_above
+						tooltip = "[TreasuryBudgetChangeWindow.GetCanEnactBudgetDescription]"
+					}
+				}
+			}
+		}
+	}
+}
+
+
+types TreasuryBudgetChangeLawTypes
+{
+	type vbox_changes_desc = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		margin = { 10 10 }
+		vbox = {
+			text_single = {
+				text = "WINDOW_TREASURY_BUDGET_CHANGE_EFFECTS"
+				margin = { 10 10 }
+				tooltipwidget = { cmmft_rf16_reconciliation_tooltip = {} }
+			}
+		}
+		
+		scrollbox = {
+			min_width = 350
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content"
+			{
+				vbox = {
+					layoutpolicy_horizontal = expanding
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 350
+						margin_right = 40
+						visible = "[Not(And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))))]"
+						text = "[TreasuryBudgetChangeWindow.GetBudgetEnactEffectDescription]"
+					}
+                    vbox = {
+                        visible = "[And(Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_military_budget'),Or(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_ministry_budget'),TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_salary_budget'))),Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget')))]"
+                        layoutpolicy_horizontal = expanding
+                        margin_right = 40
+                        spacing = 0
+                        text_multi = {
+                            layoutpolicy_horizontal = expanding
+                            autoresize = yes
+                            max_width = 350
+                            margin_bottom = -22
+                            text = "WINDOW_TREASURY_BUDGET_CHANGE_EFFECT"
+                        }
+                        text_multi = {
+                            visible = "[Not(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet)]"
+                            layoutpolicy_horizontal = expanding
+                            autoresize = yes
+                            max_width = 350
+                            text = "[SelectLocalization(Or(GetPlayer.MakeScope.Var('cmmft_qf_cancelled').IsSet,GetPlayer.MakeScope.Var('cmmft_qf_failed').IsSet),'CMMFT_BUDGET_OPINION_NONE','CMMFT_BUDGET_OPINION_WAIT')]"
+                        }
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            visible = "[GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet]"
+                            spacing = 0
+                            text_multi = {
+                                visible = "[And(GetPlayer.MakeScope.Var('cmmft_bo_display_any_income').IsSet,Or(Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_salary_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_salary_payout_delta').GetValue)),Or(Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout_delta').GetValue)),Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_military_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_military_payout_delta').GetValue)))))]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                margin_bottom = -22
+                                text = "WINDOW_TREASURY_BUDGET_CHANGE_EFFECT_CATEGORY_BASE_RATE_TITLE"
+                            }
+                            text_multi = {
+                                visible = "[And(GetPlayer.MakeScope.Var('cmmft_bo_salary_display_income').IsSet,Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_salary_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_salary_payout_delta').GetValue)))]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_NATIVE_SALARY_INCOME_LINE"
+                            }
+                            text_multi = {
+                                visible = "[And(GetPlayer.MakeScope.Var('cmmft_bo_ministry_display_income').IsSet,Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout_delta').GetValue)))]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_NATIVE_MINISTRY_INCOME_LINE"
+                            }
+                            text_multi = {
+                                visible = "[And(GetPlayer.MakeScope.Var('cmmft_bo_military_display_income').IsSet,Or(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_bo_military_payout_delta').GetValue,'(CFixedPoint)0.00499'),GreaterThan_CFixedPoint('(CFixedPoint)-0.00499',GetPlayer.MakeScope.Var('cmmft_bo_military_payout_delta').GetValue)))]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_NATIVE_MILITARY_INCOME_LINE"
+                            }
+                            text_multi = {
+                                visible = "[GetPlayer.MakeScope.Var('cmmft_bo_display_any_opinion').IsSet]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                margin_bottom = -22
+                                text = "WINDOW_TREASURY_BUDGET_CHANGE_EFFECT_CATEGORY_OPINION_TITLE"
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('cmmft_bo_salary_rows')),'(int32)0')]"
+                                spacing = 0
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_SALARY_GROUP_TITLE"
+                                }
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_SALARY_GROUP_ROW"
+                                }
+                            }
+                            text_multi = {
+                                visible = "[GetPlayer.MakeScope.Var('cmmft_bo_salary_unresolved').IsSet]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_OPINION_UNRESOLVED_SALARY"
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('cmmft_bo_ministry_rows')),'(int32)0')]"
+                                spacing = 0
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_MINISTRY_GROUP_TITLE"
+                                }
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_MINISTRY_GROUP_ROW"
+                                }
+                            }
+                            text_multi = {
+                                visible = "[GetPlayer.MakeScope.Var('cmmft_bo_ministry_unresolved').IsSet]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_OPINION_UNRESOLVED_MINISTRY"
+                            }
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('cmmft_bo_military_rows')),'(int32)0')]"
+                                spacing = 0
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_MILITARY_GROUP_TITLE"
+                                }
+                                text_multi = {
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "CMMFT_BUDGET_NATIVE_MILITARY_GROUP_ROW"
+                                }
+                            }
+                            text_multi = {
+                                visible = "[GetPlayer.MakeScope.Var('cmmft_bo_military_unresolved').IsSet]"
+                                layoutpolicy_horizontal = expanding
+                                autoresize = yes
+                                max_width = 350
+                                text = "CMMFT_BUDGET_OPINION_UNRESOLVED_MILITARY"
+                            }
+                        }
+                        text_multi = {
+                            visible = "[And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,GetPlayer.MakeScope.Var('cmmft_bo_display_any_law').IsSet)]"
+                            layoutpolicy_horizontal = expanding
+                            autoresize = yes
+                            max_width = 350
+                            margin_bottom = -22
+                            text = "WINDOW_TREASURY_BUDGET_CHANGE_EFFECT_CATEGORY_EFFECTS_TITLE"
+                        }
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            datamodel = "[TreasuryBudgetChangeWindow.AccessLawGroups]"
+                            item = {
+                                text_multi = {
+                                    visible = "[And(GuiLaw.GetLaw.IsValid,Not(GuiLaw.IsEnacted))]"
+                                    datacontext = "[TreasuryBudgetChangeWindow.AccessSelectedLaw(GuiLawGroup.AccessSelf)]"
+                                    layoutpolicy_horizontal = expanding
+                                    autoresize = yes
+                                    max_width = 350
+                                    text = "[GuiLaw.GetLaw.GetEffectDescription][AddLine(GuiLaw.GetEnactEffectDescription)]"
+                                }
+                            }
+                        }
+                    }
+				}
+			}
+		}
+
+		#expand = {}
+
+		# Keep preview capture mounted even when the reconciliation tooltip is closed.
+		widget = { name = "cmmft_rf16_preview_capture_host" size = { 0 0 } alwaystransparent = yes
+			vbox = { datamodel = "[TreasuryBudgetChangeWindow.AccessLawGroups]"
+				item = { widget = { size = { 0 0 } alwaystransparent = yes
+					visible = "[TreasuryBudgetChangeWindow.AccessSelectedLaw(GuiLawGroup.AccessSelf).GetLaw.IsValid]"
+state = { name = _show on_start = "[PdxGuiWidget.TriggerAnimation('cmmft_capture_visible_preview')]" }
+                                state = { name = "cmmft_capture_visible_preview" delay = 0.05 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_capture_visible_preview_gui').Execute(GuiScope.SetRoot(TreasuryBudgetChangeWindow.GetTitle.GetHolder.MakeScope).AddScope('allocation_value',MakeScopeValue(TreasuryBudgetChangeWindow.GetNewBudgetAllocation(GuiLawGroup.Self))).AddScope('budget_value',MakeScopeValue(Multiply_CFixedPoint(TreasuryBudgetChangeWindow.GetNewBudgetCapacity,TreasuryBudgetChangeWindow.GetNewBudgetAllocation(GuiLawGroup.Self)))).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'),'(CFixedPoint)3','(CFixedPoint)0'))))).End)]"    }
+				} }
+			}
+		}
+	}
+}
+
+types CMMFTBudgetReconciliation {
+	type cmmft_rf16_reconciliation_tooltip = widget {
+		name = "cmmft_rf16_reconciliation"
+		size = { 50 50 }
+		using = DefaultTooltipBackground
+		alwaystransparent = no
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 14 }
+			margin_bottom = 26
+			spacing = 10
+			text_label_left = { text = "[Select_CString(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),Localize('WINDOW_TREASURY_BUDGET_CATEGORY_CARDINAL'),Localize('CMMFT_RF16_RECONCILIATION_TITLE'))]" default_format = "#T" }
+			text_multi = { size = { 430 0 } max_width = 430 autoresize = yes text = "[Select_CString(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'),Localize('CMMFT_RF18_NATIVE_BUDGET_EXPLANATION'),Localize('CMMFT_RF16_RECONCILIATION_HINT'))]" using = Font_Size_Small }
+			vbox = {
+				datamodel = "[TreasuryBudgetChangeWindow.AccessLawGroups]"
+				spacing = 12
+				item = { text_multi = {
+					visible = "[TreasuryBudgetChangeWindow.AccessSelectedLaw(GuiLawGroup.AccessSelf).GetLaw.IsValid]"
+					size = { 430 0 }
+					max_width = 430
+					autoresize = yes
+					align = left
+					text = "[SelectLocalization(And(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet,Not(TreasuryBudgetChangeWindow.GetTitle.GetHolder.GetGovernment.HasGovernmentFlag('government_uses_cardinal_budget'))),'CMMFT_BUDGET_PAYOUT_ROW',Concatenate('CMMFT_BP10_SUMMARY_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]"
+					using = Font_Size_Small
+				} }
+			}
+		}
+	}
+}
+
+
+types CMMFTQuickForecast {
+type cmmft_qf_fast_tooltip = widget { name = "cmmft_qf_fast_tip" size = {50 50} using = DefaultTooltipBackground alwaystransparent = no
+vbox = { set_parent_size_to_minimum = yes margin = {18 14} margin_bottom = 26 spacing = 5
+text_label_left = { text = "CMMFT_QF_FAST_TITLE" default_format = "#T" tooltip = "CMMFT_QF_FAST_SCOPE" }
+text_multi = { visible = "[Not(GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet)]" size = {350 30} text = "CMMFT_QF_FAST_LOADING" }
+vbox = { visible = "[GetPlayer.MakeScope.Var('cmmft_qf_ready').IsSet]" spacing = 5
+text_multi = { visible = "[GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_bo_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_bo_ministry','cmmft_bo_salary')),'_unresolved')).IsSet]" max_width = 290 autoresize = yes text = "CMMFT_BUDGET_PAYOUT_UNRESOLVED" }
+vbox = { visible = "[Not(GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_bo_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_bo_ministry','cmmft_bo_salary')),'_unresolved')).IsSet)]" datamodel = "[GetPlayer.MakeScope.GetList(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_display'))]" spacing = 5 item = { hbox = { datacontext = "[Scope.Char]" layoutpolicy_horizontal = expanding
+text_single = { min_width = 220 max_width = 285 margin_right = 10 text = "[Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'SALARY'),Character.GetName,Character.GetPrimaryTitle.GetName)]" }
+text_single = { min_width = 65 align = right default_format = "#N" text = "[Multiply_CFixedPoint(Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_prediction_display')).GetValue,'(CFixedPoint)-1')|2]" using = tooltip_es tooltipwidget = { cmmft_qf_fast_person_tooltip = {} } }
+} } }
+hbox = { visible = "[And(Not(GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_bo_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_bo_ministry','cmmft_bo_salary')),'_unresolved')).IsSet),GreaterThan_int32(TreasuryBudgetChangeWindow.GetNewBudgetReceiverCount(GuiLawGroup.Self),'(int32)10'))]" layoutpolicy_horizontal = expanding text_single = { min_width = 220 text = "CMMFT_QF_FAST_OTHER" } text_single = { min_width = 65 align = right default_format = "#N" text = "[Multiply_CFixedPoint(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),GetPlayer.MakeScope.Var('cmmft_bo_military_remaining').GetValue,Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),GetPlayer.MakeScope.Var('cmmft_bo_ministry_remaining').GetValue,GetPlayer.MakeScope.Var('cmmft_bo_salary_remaining').GetValue)),'(CFixedPoint)-1')|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 220 text = "CMMFT_FC_FINAL" } text_single = { min_width = 65 align = right default_format = "#N" text = "[Multiply_CFixedPoint(Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),GetPlayer.MakeScope.Var('cmmft_bo_military_payout').GetValue,Select_CFixedPoint(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),GetPlayer.MakeScope.Var('cmmft_bo_ministry_payout').GetValue,GetPlayer.MakeScope.Var('cmmft_bo_salary_payout').GetValue)),'(CFixedPoint)-1')|2]" } }
+}
+} }
+type cmmft_qf_fast_person_tooltip = widget { name = "cmmft_qf_fast_person" size = {50 50} datacontext = "[Scope.Char]" using = DefaultTooltipBackground alwaystransparent = no
+vbox = { set_parent_size_to_minimum = yes margin = {18 14} margin_bottom = 26 spacing = 5
+text_label_left = { text = "[Character.GetNameNoTooltip]" default_format = "#T" }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_ORDINARY" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_ordinary_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_FIXED" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_fixed_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_EXTRA" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_extra_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTION" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_qf_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_qf_ministry','cmmft_qf_salary')),'_prediction_display')).GetValue|2]" } }
+} }
+}

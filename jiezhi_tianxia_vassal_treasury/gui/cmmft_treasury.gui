@@ -1,0 +1,256 @@
+﻿# apo-so | Approved R6 geometry, native runtime data and original SGUI callbacks.
+# Display-only integration; no offline JavaScript formulas or sample values.
+window = {
+ name = "cmmft_vassal_treasury"
+ size = { 1400 770 }
+ parentanchor = center
+ layer = windows_layer
+ state = { name = _show on_start = "[PdxGuiWidget.StackTop]" }
+ using = Window_Background
+ using = Window_Decoration
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_window').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_dialog').IsSet))]"
+icon = { name = "treasury_icon" position = { 32 24 } size = { 36 36 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+text_single = { name = "main_title" position = { 82 20 } size = { 720 46 } text = "CMMFT_R6_MAIN_TITLE" fontsize = 32 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "main_identity" position = { 34 74 } size = { 700 32 } text = "CMMFT_MAIN_IDENTITY" fontsize = 24 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_IDENTITY_TIP" alwaystransparent = no }
+text_single = { name = "main_payer" position = { 966 75 } size = { 392 29 } text = "CMMFT_MAIN_PAYER" fontsize = 20 default_format = "#high" align = left autoresize = no alwaystransparent = no 
+ datacontext = "[AccessTopBar]"
+ state = { name = _mouse_enter on_start = "[InGameTopbar.ResetLastUpdateFrame]" }
+ tooltipwidget = {
+  widget_gold_breakdown_tooltip = {
+   blockoverride "my_gold" { text_single = { layoutpolicy_horizontal = expanding text = "[treasury_i] [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip] [treasury|E]" default_format = "#T" } }
+   blockoverride "income" { datacontext = "[InGameTopbar.GetTreasuryIncomeBreakdown]" }
+   blockoverride "expenses" { datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]" }
+   blockoverride "extra_info" {}
+  }
+ }
+ }
+button_standard = { name = "refresh_main" position = { 1180 28 } size = { 92 32 } text = "CMMFT_R6_BUTTON_REFRESH_MAIN" tooltip = "CMMFT_R6_REFRESH_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_refresh_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "close_main" position = { 1286 28 } size = { 80 32 } text = "CMMFT_R6_BUTTON_CLOSE_MAIN" onclick = "[GetScriptedGui('cmmft_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+widget = { name = "recipient_treasury_card" position = { 30 124 } size = { 438 140 } background = { using = Background_Area } }
+widget = { name = "recipient_gold_card" position = { 486 124 } size = { 438 140 } background = { using = Background_Area } }
+icon = { name = "recipient_treasury_icon" position = { 48 140 } size = { 26 26 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+icon = { name = "recipient_gold_icon" position = { 504 140 } size = { 26 26 } texture = "gfx/interface/icons/icon_gold.dds" alwaystransparent = yes }
+text_single = { name = "recipient_treasury_title" position = { 84 139 } size = { 320 30 } text = "CMMFT_R6_TREASURY_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_TREASURY_TIP" alwaystransparent = no }
+text_single = { name = "recipient_gold_title" position = { 540 139 } size = { 340 30 } text = "CMMFT_R6_GOLD_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_GOLD_TIP" alwaystransparent = no }
+text_single = { name = "treasury_balance_label" position = { 50 180 } size = { 160 25 } text = "CMMFT_R6_LABEL_TREASURY_BALANCE_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "treasury_net_label" position = { 278 180 } size = { 160 25 } text = "CMMFT_R6_LABEL_TREASURY_NET_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "treasury_balance" position = { 50 207 } size = { 202 35 } text = "CMMFT_TREASURY_BALANCE" fontsize = 27 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_TREASURY_TIP" alwaystransparent = no }
+text_single = { name = "treasury_net" position = { 278 207 } size = { 170 35 } text = "CMMFT_TREASURY_NET" fontsize = 27 default_format = "#P" align = left autoresize = no tooltip = "CMMFT_R6_TREASURY_TIP" alwaystransparent = no }
+text_single = { name = "gold_balance_label" position = { 506 180 } size = { 160 25 } text = "CMMFT_R6_LABEL_GOLD_BALANCE_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "gold_net_label" position = { 734 180 } size = { 160 25 } text = "CMMFT_R6_LABEL_GOLD_NET_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "gold_balance" position = { 506 207 } size = { 202 35 } text = "CMMFT_GOLD_BALANCE" fontsize = 27 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_GOLD_TIP" alwaystransparent = no }
+text_single = { name = "gold_income" position = { 734 207 } size = { 170 35 } text = "CMMFT_GOLD_INCOME" fontsize = 27 default_format = "#P" align = left autoresize = no tooltip = "CMMFT_R6_GOLD_TIP" alwaystransparent = no }
+text_single = { name = "funding_title" position = { 34 288 } size = { 225 38 } text = "CMMFT_R6_LABEL_FUNDING_TITLE" fontsize = 25 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "ordinary_header" position = { 285 298 } size = { 100 26 } text = "CMMFT_R6_COL_ORDINARY" fontsize = 18 default_format = "#medium" align = right autoresize = no tooltip = "CMMFT_R6_COL_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "increase_header" position = { 401 298 } size = { 110 26 } text = "CMMFT_R6_COL_INCREASE" fontsize = 18 default_format = "#medium" align = right autoresize = no tooltip = "CMMFT_R6_COL_INCREASE_TIP" alwaystransparent = no }
+text_single = { name = "receipt_header" position = { 527 298 } size = { 112 26 } text = "CMMFT_R6_COL_TOTAL" fontsize = 18 default_format = "#medium" align = right autoresize = no tooltip = "CMMFT_R6_COL_TOTAL_TIP" alwaystransparent = no }
+text_single = { name = "edit_header" position = { 670 298 } size = { 224 26 } text = "CMMFT_R6_LABEL_EDIT_HEADER" fontsize = 18 default_format = "#medium" align = center autoresize = no alwaystransparent = yes }
+widget = { name = "development_row" position = { 30 338 } size = { 894 70 } background = { using = Background_Area_Dark } }
+icon = { name = "development_icon" position = { 48 358 } size = { 27 27 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+text_single = { name = "development_title" position = { 89 346 } size = { 190 29 } text = "CMMFT_R6_LABEL_DEVELOPMENT_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_DEVELOPMENT_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "development_account" position = { 89 378 } size = { 190 23 } text = "CMMFT_R6_RECIPIENT_ACCOUNT" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_DEVELOPMENT_TOTAL_TIP" alwaystransparent = no }
+text_single = { name = "development_ordinary" position = { 285 353 } size = { 100 39 } text = "CMMFT_LEDGER_DEVELOPMENT" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_DEVELOPMENT_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "development_increase" position = { 401 353 } size = { 110 39 } text = "CMMFT_R6_ZERO" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_DEVELOPMENT_INCREASE_TIP" alwaystransparent = no }
+text_single = { name = "development_total" position = { 527 353 } size = { 112 39 } text = "CMMFT_LEDGER_DEVELOPMENT" fontsize = 27 default_format = "#P" align = right autoresize = no tooltip = "CMMFT_R6_DEVELOPMENT_TOTAL_TIP" alwaystransparent = no }
+button_standard = { name = "edit_development_native" position = { 670 355 } size = { 224 36 } text = "CMMFT_R6_BUTTON_EDIT_DEVELOPMENT" tooltip = "CMMFT_R6_DEVELOPMENT_ORDINARY_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_development_native_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+widget = { name = "military_row" position = { 30 416 } size = { 894 70 } background = { using = Background_Area } }
+icon = { name = "military_icon" position = { 48 436 } size = { 27 27 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+text_single = { name = "military_title" position = { 89 424 } size = { 190 29 } text = "CMMFT_R6_LABEL_MILITARY_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_MILITARY_BUDGET_TIP" alwaystransparent = no }
+text_single = { name = "military_account" position = { 89 456 } size = { 190 23 } text = "CMMFT_R6_RECIPIENT_ACCOUNT" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_MILITARY_TOTAL_TIP" alwaystransparent = no }
+text_single = { name = "military_ordinary" position = { 285 431 } size = { 100 39 } text = "CMMFT_MILITARY_ORDINARY" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_MILITARY_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "military_increase" position = { 401 431 } size = { 110 39 } text = "CMMFT_R6_MILITARY_INCREASE" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_MILITARY_INCREASE_TIP" alwaystransparent = no }
+text_single = { name = "military_total" position = { 527 431 } size = { 112 39 } text = "CMMFT_R6_MILITARY_TOTAL" fontsize = 27 default_format = "#P" align = right autoresize = no tooltip = "CMMFT_R6_MILITARY_TOTAL_TIP" alwaystransparent = no }
+button_standard = { name = "edit_military_reserve" position = { 670 433 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_MILITARY_RESERVE" tooltip = "CMMFT_R6_MILITARY_RESERVE_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_military_reserve_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "edit_military_add" position = { 788 433 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_MILITARY_ADD" tooltip = "CMMFT_R6_MILITARY_ADD_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_military_add_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+widget = { name = "ministry_row" position = { 30 494 } size = { 894 70 } background = { using = Background_Area_Dark } }
+icon = { name = "ministry_icon" position = { 48 514 } size = { 27 27 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+text_single = { name = "ministry_title" position = { 89 502 } size = { 190 29 } text = "CMMFT_R6_LABEL_MINISTRY_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_MINISTRY_BUDGET_TIP" alwaystransparent = no }
+text_single = { name = "ministry_account" position = { 89 534 } size = { 190 23 } text = "CMMFT_R6_RECIPIENT_ACCOUNT" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_MINISTRY_TOTAL_TIP" alwaystransparent = no }
+text_single = { name = "ministry_ordinary" position = { 285 509 } size = { 100 39 } text = "CMMFT_MINISTRY_ORDINARY" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_MINISTRY_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "ministry_increase" position = { 401 509 } size = { 110 39 } text = "CMMFT_R6_MINISTRY_INCREASE" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_MINISTRY_INCREASE_TIP" alwaystransparent = no }
+text_single = { name = "ministry_total" position = { 527 509 } size = { 112 39 } text = "CMMFT_R6_MINISTRY_TOTAL" fontsize = 27 default_format = "#P" align = right autoresize = no tooltip = "CMMFT_R6_MINISTRY_TOTAL_TIP" alwaystransparent = no }
+button_standard = { name = "edit_ministry_reserve" position = { 670 511 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_MINISTRY_RESERVE" tooltip = "CMMFT_R6_MINISTRY_RESERVE_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_ministry_reserve_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "edit_ministry_add" position = { 788 511 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_MINISTRY_ADD" tooltip = "CMMFT_R6_MINISTRY_ADD_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_ministry_add_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+widget = { name = "salary_row" position = { 30 572 } size = { 894 70 } background = { using = Background_Area } }
+icon = { name = "salary_icon" position = { 48 592 } size = { 27 27 } texture = "gfx/interface/icons/icon_gold.dds" alwaystransparent = yes }
+text_single = { name = "salary_title" position = { 89 580 } size = { 190 29 } text = "CMMFT_R6_LABEL_SALARY_TITLE" fontsize = 22 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_SALARY_BUDGET_TIP" alwaystransparent = no }
+text_single = { name = "salary_account" position = { 89 612 } size = { 190 23 } text = "CMMFT_R6_PERSONAL_ACCOUNT" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_SALARY_TOTAL_TIP" alwaystransparent = no }
+text_single = { name = "salary_ordinary" position = { 285 587 } size = { 100 39 } text = "CMMFT_SALARY_ORDINARY" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_SALARY_ORDINARY_TIP" alwaystransparent = no }
+text_single = { name = "salary_increase" position = { 401 587 } size = { 110 39 } text = "CMMFT_R6_SALARY_INCREASE" fontsize = 24 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_SALARY_INCREASE_TIP" alwaystransparent = no }
+text_single = { name = "salary_total" position = { 527 587 } size = { 112 39 } text = "CMMFT_R6_SALARY_TOTAL" fontsize = 27 default_format = "#P" align = right autoresize = no tooltip = "CMMFT_R6_SALARY_TOTAL_TIP" alwaystransparent = no }
+button_standard = { name = "edit_salary_reserve" position = { 670 589 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_SALARY_RESERVE" tooltip = "CMMFT_R6_SALARY_RESERVE_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_salary_reserve_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "edit_salary_add" position = { 788 589 } size = { 106 36 } text = "CMMFT_R6_BUTTON_EDIT_SALARY_ADD" tooltip = "CMMFT_R6_SALARY_ADD_TIP" alwaystransparent = no enabled = "[Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)]" onclick = "[GetScriptedGui('cmmft_begin_salary_add_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+text_single = { name = "hover_guide" position = { 36 664 } size = { 884 29 } text = "CMMFT_R6_HOVER_GUIDE" fontsize = 18 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+widget = { name = "national_panel" position = { 954 124 } size = { 416 568 } background = { using = Background_Area } }
+icon = { name = "national_icon" position = { 975 142 } size = { 29 29 } texture = "gfx/interface/icons/icon_imperial_treasury.dds" alwaystransparent = yes }
+text_single = { name = "national_title" position = { 1014 140 } size = { 320 36 } text = "CMMFT_R6_NATIONAL_TITLE" fontsize = 25 default_format = "#high" align = left autoresize = no alwaystransparent = no 
+ datacontext = "[AccessTopBar]"
+ state = { name = _mouse_enter on_start = "[InGameTopbar.ResetLastUpdateFrame]" }
+ tooltipwidget = {
+  widget_gold_breakdown_tooltip = {
+   blockoverride "my_gold" { text_single = { layoutpolicy_horizontal = expanding text = "[treasury_i] [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip] [treasury|E]" default_format = "#T" } }
+   blockoverride "income" { datacontext = "[InGameTopbar.GetTreasuryIncomeBreakdown]" }
+   blockoverride "expenses" { datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]" }
+   blockoverride "extra_info" {}
+  }
+ }
+ }
+text_single = { name = "national_balance_label" position = { 978 191 } size = { 172 25 } text = "CMMFT_R6_LABEL_NATIONAL_BALANCE_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "national_net_label" position = { 1198 191 } size = { 145 25 } text = "CMMFT_R6_LABEL_NATIONAL_NET_LABEL" fontsize = 17 default_format = "#medium" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "national_balance" position = { 978 220 } size = { 190 39 } text = "CMMFT_R6_NATIONAL_BALANCE" fontsize = 27 default_format = "#high" align = left autoresize = no alwaystransparent = no 
+ datacontext = "[AccessTopBar]"
+ state = { name = _mouse_enter on_start = "[InGameTopbar.ResetLastUpdateFrame]" }
+ tooltipwidget = {
+  widget_gold_breakdown_tooltip = {
+   blockoverride "my_gold" { text_single = { layoutpolicy_horizontal = expanding text = "[treasury_i] [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip] [treasury|E]" default_format = "#T" } }
+   blockoverride "income" { datacontext = "[InGameTopbar.GetTreasuryIncomeBreakdown]" }
+   blockoverride "expenses" { datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]" }
+   blockoverride "extra_info" {}
+  }
+ }
+ }
+text_single = { name = "national_net" position = { 1198 220 } size = { 145 39 } text = "CMMFT_R6_NATIONAL_NET" fontsize = 27 default_format = "#P" align = right autoresize = no alwaystransparent = no 
+ datacontext = "[AccessTopBar]"
+ state = { name = _mouse_enter on_start = "[InGameTopbar.ResetLastUpdateFrame]" }
+ tooltipwidget = {
+  widget_gold_breakdown_tooltip = {
+   blockoverride "my_gold" { text_single = { layoutpolicy_horizontal = expanding text = "[treasury_i] [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip] [treasury|E]" default_format = "#T" } }
+   blockoverride "income" { datacontext = "[InGameTopbar.GetTreasuryIncomeBreakdown]" }
+   blockoverride "expenses" { datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]" }
+   blockoverride "extra_info" {}
+  }
+ }
+ }
+text_single = { name = "national_expenses_label" position = { 978 287 } size = { 362 29 } text = "CMMFT_R6_LABEL_NATIONAL_EXPENSES_LABEL" fontsize = 21 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "main_status" position = { 34 714 } size = { 950 27 } text = "CMMFT_R6_STATUS" fontsize = 18 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_REFRESH_TIP" alwaystransparent = no }
+button_standard = { name = "last_grant_reconcile" position = { 1130 711 } size = { 237 34 } text = "CMMFT_R6_BUTTON_LAST_AUDIT" tooltip = "CMMFT_GRANT_RECONCILIATION" alwaystransparent = no visible = "[GetPlayer.MakeScope.Var('cmmft_audit_ready').IsSet]" }
+scrollbox = {
+ name = "expense_full_scroll" position = { 978 334 } size = { 365 230 }
+ scrollbarpolicy_horizontal = always_off
+ datacontext = "[AccessTopBar]"
+ datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]"
+ blockoverride "scrollbox_replace_vbox" {
+    vbox = { margin = { 4 4 } spacing = 0
+     datamodel = "[ValueBreakdown.GetSubValues]"
+     item = {
+      widget = { size = { 335 43 }
+       text_single = { position = { 0 4 } size = { 215 34 } text = "[ValueBreakdown.GetName]" fontsize = 21 default_format = "#high" align = left autoresize = no }
+       text_single = { position = { 215 4 } size = { 120 34 } visible = "[And(ValueBreakdown.HasTooltip, ValueBreakdown.ShouldShowValue)]" text = "[ValueBreakdown.GetValue|L]" fontsize = 21 default_format = "#high" align = right autoresize = no using = tooltip_below tooltipwidget = { recursive = yes widget_value_breakdown_tooltip = {} } }
+       text_single = { position = { 215 4 } size = { 120 34 } visible = "[And(Not(ValueBreakdown.HasTooltip),ValueBreakdown.ShouldShowValue)]" text = "[ValueBreakdown.GetValue]" fontsize = 21 default_format = "#high" align = right autoresize = no }
+      }
+     }
+    }
+ }
+}
+widget = { name = "national_total_owner" position = { 978 577 } size = { 345 36 } datacontext = "[AccessTopBar]" datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]"
+ hbox = { size = { 345 36 } text_single = { size = { 195 36 } raw_text = "总计" fontsize = 23 default_format = "#high" autoresize = no } text_single = { size = { 150 36 } text = "[ValueBreakdown.GetValue]" fontsize = 26 default_format = "#high" align = right autoresize = no } }
+}
+button_standard = { name = "open_national_budget" position = { 978 638 } size = { 365 32 } text = "CMMFT_R6_OPEN_BUDGET" enabled = "[GetPlayer.GetTopLiege.HasTreasury]" onclick = "[OpenGameViewData('treasury_budget_change', GetPlayer.GetTopLiege.Self)]" }
+
+}
+window = {
+ name = "cmmft_custom_grant"
+ size = { 1120 750 }
+ parentanchor = center
+ layer = windows_layer
+ state = { name = _show on_start = "[PdxGuiWidget.StackTop]" }
+ using = Window_Background
+ using = Window_Decoration
+ visible = "[GetPlayer.MakeScope.Var('cmmft_dialog').IsSet]"
+text_single = { name = "input_title" position = { 34 24 } size = { 930 46 } text = "[GetPlayer.Custom('cmmft_input_title')]" fontsize = 29 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+button_standard = { name = "close_input" position = { 1000 30 } size = { 86 32 } text = "CMMFT_R6_BUTTON_CLOSE_INPUT" onclick = "[GetScriptedGui('cmmft_cancel_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+text_single = { name = "input_account" position = { 36 82 } size = { 1048 30 } text = "CMMFT_R6_INPUT_ACCOUNT" fontsize = 21 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+widget = { name = "amount_panel" position = { 30 132 } size = { 372 501 } background = { using = Background_Area } }
+text_single = { name = "amount_label" position = { 50 150 } size = { 330 30 } text = "CMMFT_R6_LABEL_AMOUNT_LABEL" fontsize = 21 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "input_amount" position = { 50 190 } size = { 330 52 } text = "[GetPlayer.Custom('cmmft_input_amount')]" fontsize = 34 default_format = "#high" align = right autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "input_current" position = { 50 249 } size = { 220 27 } text = "CMMFT_R6_INPUT_CURRENT" fontsize = 18 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+button_standard = { name = "digit_1" position = { 50 292 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_0" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_1_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_2" position = { 161 292 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_1" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_2_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_3" position = { 272 292 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_2" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_3_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_4" position = { 50 341 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_3" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_4_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_5" position = { 161 341 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_4" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_5_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_6" position = { 272 341 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_5" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_6_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_7" position = { 50 390 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_6" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_7_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_8" position = { 161 390 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_7" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_8_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "digit_9" position = { 272 390 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_8" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_9_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "decimal" position = { 50 439 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_9" onclick = "[GetScriptedGui('cmmft_decimal_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[And(GetScriptedGui('cmmft_decimal_gui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End),And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)))]" }
+button_standard = { name = "digit_0" position = { 161 439 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_10" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_digit_0_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "backspace" position = { 272 439 } size = { 104 42 } text = "CMMFT_R6_BUTTON_KEY_11" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_backspace_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+text_single = { name = "term_label" position = { 50 505 } size = { 330 27 } text = "CMMFT_R6_LABEL_TERM_LABEL" fontsize = 20 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+button_standard = { name = "period_keep" position = { 50 543 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_KEEP" onclick = "[GetScriptedGui('cmmft_period_keep_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)1')]" enabled = "[And(GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_current').GetValue, '(CFixedPoint)0'),And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet)))]" }
+button_standard = { name = "period_one_year" position = { 161 543 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_1" onclick = "[GetScriptedGui('cmmft_period_one_year_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)4')]" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" }
+button_standard = { name = "period_two_years" position = { 272 543 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_2" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_period_two_years_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)2')]" }
+button_standard = { name = "period_five_years" position = { 50 582 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_5" onclick = "[GetScriptedGui('cmmft_period_five_years_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)5')]" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" }
+button_standard = { name = "period_ten_years" position = { 161 582 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_10" onclick = "[GetScriptedGui('cmmft_period_ten_years_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)6')]" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" }
+button_standard = { name = "period_until_cancel" position = { 272 582 } size = { 104 32 } text = "CMMFT_R6_BUTTON_TERM_FOREVER" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" onclick = "[GetScriptedGui('cmmft_period_until_cancel_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_period').GetValue, '(CFixedPoint)3')]" }
+widget = { name = "comparison_panel" position = { 420 132 } size = { 670 501 } background = { using = Background_Area } }
+text_single = { name = "comparison_title" position = { 442 150 } size = { 626 33 } text = "CMMFT_R6_LABEL_COMPARISON_TITLE" fontsize = 24 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "comparison_before_label" position = { 691 203 } size = { 111 26 } text = "CMMFT_R6_LABEL_COMPARISON_BEFORE_LABEL" fontsize = 18 default_format = "#medium" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "comparison_after_label" position = { 824 203 } size = { 111 26 } text = "CMMFT_R6_LABEL_COMPARISON_AFTER_LABEL" fontsize = 18 default_format = "#medium" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "comparison_delta_label" position = { 955 203 } size = { 111 26 } text = "CMMFT_R6_LABEL_COMPARISON_DELTA_LABEL" fontsize = 18 default_format = "#medium" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_payer_label" position = { 442 248 } size = { 239 35 } text = "CMMFT_R6_COMPARE_PAYER" fontsize = 21 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "preview_payer_before" position = { 691 248 } size = { 111 35 } text = "CMMFT_PREVIEW_PAYER_BEFORE" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_payer_after" position = { 824 248 } size = { 111 35 } text = "CMMFT_PREVIEW_PAYER_AFTER" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_payer_delta" position = { 955 248 } size = { 111 35 } text = "CMMFT_PREVIEW_PAYER_DELTA" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_receipt_label" position = { 442 310 } size = { 239 35 } text = "CMMFT_PREVIEW_RECEIPT_LABEL" fontsize = 21 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "preview_receipt_before" position = { 691 310 } size = { 111 35 } text = "CMMFT_PREVIEW_RECEIPT_BEFORE" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_receipt_after" position = { 824 310 } size = { 111 35 } text = "CMMFT_PREVIEW_RECEIPT_AFTER" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+text_single = { name = "preview_receipt_delta" position = { 955 310 } size = { 111 35 } text = "CMMFT_PREVIEW_RECEIPT_DELTA" fontsize = 22 default_format = "#high" align = right autoresize = no alwaystransparent = yes }
+widget = { name = "compare_line" position = { 442 369 } size = { 626 2 } background = { using = Background_Area_Dark } }
+text_single = { name = "comparison_budget_label" position = { 442 391 } size = { 626 30 } text = "CMMFT_R6_BUDGET_AFTER" fontsize = 21 default_format = "#high" align = left autoresize = no alwaystransparent = yes }
+text_single = { name = "draft_budget_label" position = { 442 437 } size = { 294 24 } text = "CMMFT_R6_CARD_BUDGET_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_budget_value" position = { 442 463 } size = { 294 35 } text = "CMMFT_R6_CARD_BUDGET_VALUE" fontsize = 25 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_fixed_label" position = { 759 437 } size = { 294 24 } text = "CMMFT_R6_CARD_FIXED_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_fixed_value" position = { 759 463 } size = { 294 35 } text = "CMMFT_R6_CARD_FIXED_VALUE" fontsize = 25 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_add_label" position = { 442 510 } size = { 294 24 } text = "CMMFT_R6_CARD_ADD_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_add_value" position = { 442 536 } size = { 294 35 } text = "CMMFT_R6_CARD_ADD_VALUE" fontsize = 25 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_actual_label" position = { 759 510 } size = { 294 24 } text = "CMMFT_R6_LABEL_DRAFT_ACTUAL_LABEL" fontsize = 17 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "draft_actual_value" position = { 759 536 } size = { 294 35 } text = "CMMFT_R6_CARD_ACTUAL_VALUE" fontsize = 25 default_format = "#high" align = left autoresize = no tooltip = "CMMFT_R6_PREVIEW_TIP" alwaystransparent = no }
+text_single = { name = "input_period" position = { 35 650 } size = { 1050 28 } text = "CMMFT_R6_INPUT_TERM" fontsize = 19 default_format = "#medium" align = left autoresize = no alwaystransparent = yes }
+button_standard = { name = "cancel_input" position = { 35 691 } size = { 220 39 } text = "CMMFT_R6_BUTTON_CANCEL_INPUT" onclick = "[GetScriptedGui('cmmft_cancel_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+text_single = { name = "confirm_note" position = { 278 699 } size = { 560 29 } text = "CMMFT_R6_LABEL_CONFIRM_NOTE" fontsize = 18 default_format = "#medium" align = left autoresize = no tooltip = "CMMFT_R6_CONFIRM_TIP" alwaystransparent = no }
+button_standard = { name = "confirm_input" position = { 853 691 } size = { 235 39 } text = "[GetPlayer.Custom('cmmft_confirm_input')]" onclick = "[GetScriptedGui('cmmft_confirm_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('cmmft_confirm_gui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+button_standard = { name = "clear_amount" enabled = "[And(GetPlayer.MakeScope.Var('cmmft_metrics_ready').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]" position = { 282 249 } size = { 98 27 } text = "CMMFT_R6_CLEAR"  onclick = "[GetScriptedGui('cmmft_clear_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+
+# Native treasury recipient forecast tooltips.
+types CMMFTForecast { 
+type cmmft_fc_tooltip = widget { name = "cmmft_fc_forecast_tip" size = { 50 50 } alwaystransparent = no using = DefaultTooltipBackground
+ vbox = { set_parent_size_to_minimum = yes margin = { 18 14 } margin_bottom = 26 spacing = 5
+ text_label_left = { text = "[Localize(Concatenate('CMMFT_FC_TITLE_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]" default_format = "#T" }
+ text_multi = { visible = "[GetPlayer.MakeScope.Var('cmmft_fc_ready').IsSet]" size = { 380 68 } text = "[Localize(Concatenate('CMMFT_FC_SUMMARY_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]" fontsize = 16 autoresize = no }
+ text_single = { visible = "[Not(GetPlayer.MakeScope.Var('cmmft_fc_ready').IsSet)]" text = "[SelectLocalization(GetPlayer.MakeScope.Var('cmmft_fc_active').IsSet,'CMMFT_FC_LOADING','CMMFT_FC_UNAVAILABLE')]" fontsize = 16 }
+divider_light = { layoutpolicy_horizontal = expanding }
+ vbox = { layoutpolicy_horizontal = expanding alwaystransparent = no datamodel = "[GetPlayer.MakeScope.GetList(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_top'))]" spacing = 5 item = { hbox = { name = "cmmft_fc_row" layoutpolicy_horizontal = expanding datacontext = "[Scope.Char]"
+ text_single = { layoutpolicy_horizontal = expanding text = "[Character.GetName]" min_width = 220 max_width = 290 margin_right = 10 fontsize = 17 }
+ text_single = { text = "[Multiply_CFixedPoint(Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_prediction_display')).GetValue,'(CFixedPoint)-1')|2]" align = right min_width = 65 default_format = "#N" fontsize = 17 using = tooltip_es tooltipwidget = { cmmft_fc_person_tooltip = { } } }
+ } } }
+ hbox = { layoutpolicy_horizontal = expanding visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_forecast_count')).GetValue,'(CFixedPoint)10')]" using = tooltip_es
+  tooltipwidget = { cmmft_fc_remainder_tooltip = { } }
+  text_single = { layoutpolicy_horizontal = expanding text = "[Localize(Concatenate('CMMFT_FC_REST_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]" default_format = "#high" fontsize = 17 }
+  text_single = { text = "[Multiply_CFixedPoint(GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_remaining_sum_display')).GetValue,'(CFixedPoint)-1')|2]" align = right default_format = "#N" fontsize = 17 }
+ }
+ divider_light = { layoutpolicy_horizontal = expanding }
+ hbox = { visible = "[GetPlayer.MakeScope.Var('cmmft_fc_ready').IsSet]" layoutpolicy_horizontal = expanding text_single = { layoutpolicy_horizontal = expanding text = "CMMFT_FC_FINAL" } text_single = { text = "[Multiply_CFixedPoint(GetPlayer.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_predicted_sum_display')).GetValue,'(CFixedPoint)-1')|2]" align = right default_format = "#N" } }
+ text_single = { text = "CMMFT_FC_FOOTNOTE" default_format = "#weak" fontsize = 14 }
+ }
+}
+type cmmft_fc_remainder_tooltip = widget { name = "cmmft_fc_remainder_tip" size = { 50 50 } alwaystransparent = no using = DefaultTooltipBackground
+ vbox = { set_parent_size_to_minimum = yes margin = {18 14} margin_bottom = 26 spacing = 6
+ text_label_left = { text = "[Localize(Concatenate('CMMFT_FC_REST_',TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self)))]" default_format = "#T" }
+ scrollbox = { size = {410 440} blockoverride "scrollbox_background" { } blockoverride "scrollbox_background_fade" { } blockoverride "scrollbox_replace_vbox" { vbox = { layoutpolicy_horizontal = expanding datamodel = "[GetPlayer.MakeScope.GetList(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_rest'))]" spacing = 6 item = { hbox = { name = "cmmft_fc_row" layoutpolicy_horizontal = expanding datacontext = "[Scope.Char]"
+ text_single = { layoutpolicy_horizontal = expanding text = "[Character.GetName]" min_width = 220 max_width = 290 margin_right = 10 fontsize = 17 }
+ text_single = { text = "[Multiply_CFixedPoint(Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_prediction_display')).GetValue,'(CFixedPoint)-1')|2]" align = right min_width = 65 default_format = "#N" fontsize = 17 using = tooltip_es tooltipwidget = { cmmft_fc_person_tooltip = { } } }
+ } } } } }
+ }
+}
+type cmmft_fc_person_tooltip = widget { name = "cmmft_fc_person_tip" size = {50 50} alwaystransparent = no datacontext = "[Scope.Char]" using = DefaultTooltipBackground
+vbox = { set_parent_size_to_minimum = yes margin = {18 14} margin_bottom = 26 spacing = 5
+text_label_left = { text = "[Character.GetNameNoTooltip]" default_format = "#T" }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_ORDINARY" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_predicted_ordinary_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_FIXED" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_predicted_fixed_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTED_EXTRA" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_predicted_extra_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_PREDICTION" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_prediction_display')).GetValue|2]" } }
+hbox = { layoutpolicy_horizontal = expanding text_single = { min_width = 150 text = "CMMFT_FC_LABEL_COST_DIRECT" } text_single = { min_width = 70 align = right text = "[Character.MakeScope.Var(Concatenate(Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MILITARY'),'cmmft_fc_military',Select_CString(EqualTo_string(TreasuryBudgetChangeWindow.GetBudgetCategoryKey(GuiLawGroup.Self),'MINISTRY'),'cmmft_fc_ministry','cmmft_fc_salary')),'_cost_direct_display')).GetValue|2]" } }
+} }
+}

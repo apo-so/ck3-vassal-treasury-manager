@@ -1,0 +1,143 @@
+﻿# Internal reader; no displayed third page. All transient values are restored before completion.
+widget = { name = "cmmft_reader" size = { 1 1 } alwaystransparent = yes
+ # Initialization runs when the in-game widget is created, including a restored save.
+ # _show alone is not fired for an initially visible widget.
+ vbox = {
+        name = "cmmft_florin_player_reader"
+        size = { 1 1 }
+        datamodel = "[RepeatedItem(Select_int32(GetPlayer.IsValid, '(int32)1', '(int32)0'))]"
+        item = {
+            widget = {
+                size = { 1 1 }
+                alwaystransparent = yes
+                widget = { name = "cmmft_session_start" size = { 1 1 } alwaystransparent = yes
+  visible = "[GetPlayer.IsValid]"
+  state = { name = "cmmft_session_created" trigger_on_create = yes delay = 0.05 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_session_start_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+ }
+ # Root stays active so phase-child visibility transitions can start their timers.
+ widget = { size = { 1 1 } alwaystransparent = yes visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,Not(IsGamePaused))]"
+  state = { name = _show on_start = "[OnPause]" }
+ }
+widget = { name = "cmmft_read_phase_0" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)0'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_0')]" }
+state = { name = "cmmft_phase_timer_0" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_0_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_1" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)1'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_1')]" }
+state = { name = "cmmft_phase_timer_1" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_1_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_2" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)2'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_2')]" }
+state = { name = "cmmft_phase_timer_2" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_2_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_3" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)3'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_3')]" }
+state = { name = "cmmft_phase_timer_3" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_3_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_4" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)4'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_4')]" }
+state = { name = "cmmft_phase_timer_4" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_4_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_5" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)5'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_5')]" }
+state = { name = "cmmft_phase_timer_5" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_5_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_6" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)6'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_6')]" }
+state = { name = "cmmft_phase_timer_6" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_6_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_7" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)7'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_7')]" }
+state = { name = "cmmft_phase_timer_7" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_7_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_8" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)8'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_8')]" }
+state = { name = "cmmft_phase_timer_8" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_8_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_9" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)9'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_9')]" }
+state = { name = "cmmft_phase_timer_9" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_9_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_10" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)10'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_10')]" }
+state = { name = "cmmft_phase_timer_10" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_10_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_11" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)11'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_11')]" }
+state = { name = "cmmft_phase_timer_11" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_11_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]" }
+}
+widget = { name = "cmmft_read_phase_12" size = { 1 1 } alwaystransparent = yes
+ visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue, '(CFixedPoint)12'))]"
+state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_phase_timer_12')]" }
+state = { name = "cmmft_phase_timer_12" delay = 0 duration = 0 on_finish = "[GetScriptedGui('cmmft_read_12_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('treasury_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetTreasuryBalance)).AddScope('gold_net',MakeScopeValue(GetPlayer.MakeScope.Var('cmmft_read_target').Char.GetBalance)).End)]"  }
+}
+# The context root stays active; request and acknowledgement own their visibility transitions.
+widget = { name = "cmmft_hud_context" size = { 1 1 } alwaystransparent = yes datacontext = "[AccessTopBar]"
+ # All budget-channel probes have been removed before phase9. Invalidate the
+ # topbar cache now, three frames before native categories are captured.
+ widget = { name = "cmmft_native_category_reset" size = { 1 1 } alwaystransparent = yes
+  visible = "[And(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue,'(CFixedPoint)9'))]"
+  state = { name = _show on_start = "[InGameTopbar.ResetLastUpdateFrame]" }
+ }
+
+ widget = { name = "cmmft_hud_refresh" size = { 1 1 } alwaystransparent = yes
+  visible = "[And(GetPlayer.MakeScope.Var('cmmft_hud_refresh_pending').IsSet,Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet))]"
+  state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_hud_reset_1')]" }
+  state = { name = "cmmft_hud_reset_1" delay = 0.10 duration = 0.01 on_finish = "[InGameTopbar.ResetLastUpdateFrame]" next = "cmmft_hud_publish_1" }
+  state = { name = "cmmft_hud_publish_1" duration = 0.01 on_finish = "[GetScriptedGui('cmmft_hud_cache_poll_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('hud_income',MakeScopeValue(InGameTopbar.GetTreasuryIncomeBreakdown.GetFixedPointValue)).AddScope('hud_expense',MakeScopeValue(InGameTopbar.GetTreasuryExpensesBreakdown.GetFixedPointValue)).End)]" next = "cmmft_hud_reset_2" }
+  state = { name = "cmmft_hud_reset_2" delay = 0.10 duration = 0.01 on_finish = "[InGameTopbar.ResetLastUpdateFrame]" next = "cmmft_hud_publish_2" }
+  state = { name = "cmmft_hud_publish_2" duration = 0.01 on_finish = "[GetScriptedGui('cmmft_hud_cache_poll_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('hud_income',MakeScopeValue(InGameTopbar.GetTreasuryIncomeBreakdown.GetFixedPointValue)).AddScope('hud_expense',MakeScopeValue(InGameTopbar.GetTreasuryExpensesBreakdown.GetFixedPointValue)).End)]" next = "cmmft_hud_reset_3" }
+  state = { name = "cmmft_hud_reset_3" delay = 0.10 duration = 0.01 on_finish = "[InGameTopbar.ResetLastUpdateFrame]" next = "cmmft_hud_publish_3" }
+  state = { name = "cmmft_hud_publish_3" duration = 0.01 on_finish = "[GetScriptedGui('cmmft_hud_cache_poll_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('hud_income',MakeScopeValue(InGameTopbar.GetTreasuryIncomeBreakdown.GetFixedPointValue)).AddScope('hud_expense',MakeScopeValue(InGameTopbar.GetTreasuryExpensesBreakdown.GetFixedPointValue)).End)]" }
+ }
+ widget = { name = "cmmft_hud_ack" size = { 1 1 } alwaystransparent = yes
+  visible = "[And(GetPlayer.MakeScope.Var('cmmft_hud_resets_done').IsSet,And(GetPlayer.MakeScope.Var('cmmft_hud_refresh_pending').IsSet,And(Not(GetPlayer.MakeScope.Var('cmmft_reading').IsSet),EqualTo_CFixedPoint(InGameTopbar.GetTreasuryBalance,GetPlayer.GetTreasuryBalance))))]"
+  state = { name = _show on_start = "[GetScriptedGui('cmmft_hud_refresh_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+ }
+}
+
+# Title transition observer also works in an already-running game after a mod update.
+# on_action remains the primary cold-load route; this catches final holder identity after
+# the engine completes nested succession transactions. No timer or daily polling here.
+widget = { name = "cmmft_title_transition_observer" size = { 1 1 } alwaystransparent = yes
+ fixedgridbox = { size = { 1 1 } addcolumn = 1 addrow = 1 datamodel_reuse_widgets = yes
+  datamodel = "[GetGlobalList('cmmft_watch_titles')]"
+  item = { widget = { size = { 1 1 } alwaystransparent = yes datacontext = "[Scope.Title]"
+   widget = { size = { 1 1 } alwaystransparent = yes
+    visible = "[Or(Not(ObjectsEqual(Title.GetHolder,Title.MakeScope.Var('cmmft_observed_holder').Char)),Not(ObjectsEqual(Title.GetHolder.GetTopLiege,Title.MakeScope.Var('cmmft_observed_top_liege').Char)))]"
+    state = { name = _show on_start = "[GetScriptedGui('cmmft_title_holder_changed_gui').Execute(GuiScope.SetRoot(Title.MakeScope).AddScope('player',GetPlayer.MakeScope).End)]" }
+   }
+  } }
+ }
+}
+
+
+widget = { name = "cmmft_native_category_capture" size = { 1 1 } alwaystransparent = yes datacontext = "[AccessTopBar]"
+ datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]"
+ vbox = { datamodel = "[ValueBreakdown.GetSubValues]"
+  item = { widget = { size = { 1 1 } alwaystransparent = yes visible = "[Or(GetPlayer.MakeScope.Var('cmmft_native_category_request').IsSet,And3(GetPlayer.MakeScope.Var('cmmft_reading').IsSet,EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('cmmft_read_phase').GetValue,'(CFixedPoint)12'),ObjectsEqual(GetPlayer.MakeScope.Var('cmmft_read_payer').Char,GetPlayer)))]"
+   state = { name = _show on_start = "[GetScriptedGui('cmmft_native_category_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_MILITARY_BUDGET')),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_MINISTRY_BUDGET')),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_SALARY_BUDGET')),'(CFixedPoint)3','(CFixedPoint)0'))))).AddScope('amount',MakeScopeValue(ValueBreakdown.GetFixedPointValue)).End)]" }
+   state = { name = "cmmft_native_category_created" trigger_on_create = yes delay = 0.02 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_native_category_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('category',MakeScopeValue(Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_MILITARY_BUDGET')),'(CFixedPoint)1',Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_MINISTRY_BUDGET')),'(CFixedPoint)2',Select_CFixedPoint(EqualTo_string(ValueBreakdown.GetName,Localize('BREAKDOWN_ENTRY_TREASURY_SALARY_BUDGET')),'(CFixedPoint)3','(CFixedPoint)0'))))).AddScope('amount',MakeScopeValue(ValueBreakdown.GetFixedPointValue)).End)]" }
+  } }
+ }
+}
+widget = { name = "cmmft_native_category_request_end" size = { 1 1 } alwaystransparent = yes visible = "[GetPlayer.MakeScope.Var('cmmft_native_category_request').IsSet]"
+ state = { name = _show on_start = "[PdxGuiTriggerAllAnimations('cmmft_native_category_finish')]" }
+ state = { name = "cmmft_native_category_finish" delay = 0.15 duration = 0.01 on_finish = "[GetScriptedGui('cmmft_native_category_finish_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+            }
+        }
+    }
+}

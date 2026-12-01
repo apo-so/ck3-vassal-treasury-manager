@@ -1,0 +1,182 @@
+﻿# ROOT is the player taking this decision.
+vtmboc_clear_inbound_budget_opinions = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	is_shown = { is_ai = no }
+	ai_check_interval = 0
+	effect = {
+		hidden_effect = {
+			every_living_character = {
+				limit = { NOT = { this = root } }
+				# THIS holds the modifier. ROOT is its opinion target.
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_reduction_large } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_reduction_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_reduction_small } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_increase_small } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_increase_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_cardinal_increase_large } }
+					remove_opinion = { target = root modifier = treasury_budget_cardinal_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_reduction_large } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_reduction_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_reduction_small } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_increase_small } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_increase_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_ministry_increase_large } }
+					remove_opinion = { target = root modifier = treasury_budget_ministry_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_reduction_large } }
+					remove_opinion = { target = root modifier = treasury_budget_military_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_reduction_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_military_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_reduction_small } }
+					remove_opinion = { target = root modifier = treasury_budget_military_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_increase_small } }
+					remove_opinion = { target = root modifier = treasury_budget_military_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_increase_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_military_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_military_increase_large } }
+					remove_opinion = { target = root modifier = treasury_budget_military_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_reduction_large } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_reduction_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_reduction_small } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_increase_small } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_increase_medium } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = treasury_budget_salary_increase_large } }
+					remove_opinion = { target = root modifier = treasury_budget_salary_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_reduction_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_reduction_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_reduction_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_increase_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_increase_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_military_increase_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_military_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_reduction_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_reduction_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_reduction_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_increase_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_increase_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_ministry_increase_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_ministry_increase_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_reduction_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_reduction_large }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_reduction_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_reduction_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_reduction_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_reduction_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_increase_small } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_increase_small }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_increase_medium } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_increase_medium }
+				}
+				if = {
+					limit = { has_opinion_modifier = { target = root modifier = cmmft_budget_salary_increase_large } }
+					remove_opinion = { target = root modifier = cmmft_budget_salary_increase_large }
+				}
+			}
+		}
+	}
+}

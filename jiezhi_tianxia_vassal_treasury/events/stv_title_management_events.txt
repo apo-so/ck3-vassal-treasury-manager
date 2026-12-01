@@ -1,0 +1,491 @@
+﻿namespace = stv_legacy_custom_title_name_event
+
+stv_legacy_custom_title_name_event.0011 = {
+	type = character_event
+	title = stv_legacy_title_manager_create_honor_title_event.title
+	desc = {
+		triggered_desc = {
+			trigger = {
+				exists = scope:stv_legacy_designee_title
+			}
+			desc = stv_legacy_title_manager_event_base.stv_legacy_designee_title_desc
+		}
+		desc = stv_legacy_title_manager_create_honor_title_event.desc
+	}
+	theme = realm
+	window = stv_legacy_realm_character_event
+	widget = {
+		gui = "event_window_widget_enter_text"
+		container = "dynamic_birth_name"
+		controller = {
+			type = text
+			data = {
+				key = new_realm_title_name
+				default = stv_legacy_rename_title_text_default
+				default = stv_legacy_rename_title_text_old
+			}
+		}
+		setup_scope = {
+			root = { save_scope_as = text_target }
+		}
+	}
+	
+	# ========================================================================
+	# 核心新增：四个创立官职头衔（继承机制放松版无地头衔）的专属按钮
+	# ========================================================================
+		# 2. 创立官职公爵
+option = {
+    name = stv_legacy_create_official_title_duchy
+    hidden_effect = {
+        save_scope_as = founder
+        scope:stv_legacy_target_title = { save_scope_as = old_title }
+        if = {
+            limit = { exists = var:new_realm_title_name }
+            if = {
+                limit = { var:new_realm_title_name = flag:stv_legacy_rename_title_text_default }
+                stv_legacy_create_custom_landless_title_effect = { TIER = duchy NAME = stv_legacy_new_official_title_name PRIMARY = scope:old_title }
+            }
+            else = {
+                stv_legacy_create_custom_landless_title_effect = { TIER = duchy NAME = stv_imported_cmm_create_title_original_name PRIMARY = scope:old_title }
+            }
+        }
+        else = {
+            stv_legacy_create_custom_landless_title_effect = { TIER = duchy NAME = stv_imported_cmm_title_name_entered_text PRIMARY = scope:old_title }
+        }
+    }
+
+    stv_legacy_create_dynamic_title_cost_effect = {
+        TIER = tier_duchy
+    }
+
+    trigger_event = stv_legacy_custom_title_name_event.0011
+}
+	# 3. 创立官职国王
+option = {
+    name = stv_legacy_create_official_title_kingdom
+    hidden_effect = {
+        save_scope_as = founder
+        scope:stv_legacy_target_title = { save_scope_as = old_title }
+        if = {
+            limit = { exists = var:new_realm_title_name }
+            if = {
+                limit = { var:new_realm_title_name = flag:stv_legacy_rename_title_text_default }
+                stv_legacy_create_custom_landless_title_effect = { TIER = kingdom NAME = stv_legacy_new_official_title_name PRIMARY = scope:old_title }
+            }
+            else = {
+                stv_legacy_create_custom_landless_title_effect = { TIER = kingdom NAME = stv_imported_cmm_create_title_original_name PRIMARY = scope:old_title }
+            }
+        }
+        else = {
+            stv_legacy_create_custom_landless_title_effect = { TIER = kingdom NAME = stv_imported_cmm_title_name_entered_text PRIMARY = scope:old_title }
+        }
+    }
+
+    stv_legacy_create_dynamic_title_cost_effect = {
+        TIER = tier_kingdom
+    }
+
+    trigger_event = stv_legacy_custom_title_name_event.0011
+}
+	# 4. 创立官职皇帝
+option = {
+    name = stv_legacy_create_official_title_empire
+    hidden_effect = {
+        save_scope_as = founder
+        scope:stv_legacy_target_title = { save_scope_as = old_title }
+        if = {
+            limit = { exists = var:new_realm_title_name }
+            if = {
+                limit = { var:new_realm_title_name = flag:stv_legacy_rename_title_text_default }
+                stv_legacy_create_custom_landless_title_effect = { TIER = empire NAME = stv_legacy_new_official_title_name PRIMARY = scope:old_title }
+            }
+            else = {
+                stv_legacy_create_custom_landless_title_effect = { TIER = empire NAME = stv_imported_cmm_create_title_original_name PRIMARY = scope:old_title }
+            }
+        }
+        else = {
+            stv_legacy_create_custom_landless_title_effect = { TIER = empire NAME = stv_imported_cmm_title_name_entered_text PRIMARY = scope:old_title }
+        }
+    }
+
+    stv_legacy_create_dynamic_title_cost_effect = {
+        TIER = tier_empire
+    }
+
+    trigger_event = stv_legacy_custom_title_name_event.0011
+}
+	# ========================================================================
+	# 以下完全保留你原有的按钮（原版荣誉头衔、原本的无地头衔等）与关闭逻辑
+	# ========================================================================
+
+	#创建荣誉头衔 公国
+	option = {
+		name = stv_legacy_create_honor_new_title_duchy
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = duchy
+						NAME = stv_legacy_new_honor_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = duchy
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = duchy
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_duchy
+		}
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建荣誉头衔 王国
+	option = {
+		name = stv_legacy_create_honor_new_title_kingdom
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = kingdom
+						NAME = stv_legacy_new_honor_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = kingdom
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = kingdom
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_kingdom
+		}
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建荣誉头衔 帝国
+	option = {
+		name = stv_legacy_create_honor_new_title_empire
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = empire
+						NAME = stv_legacy_new_honor_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = empire
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = empire
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_empire
+		}
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建荣誉头衔 霸权
+	option = {
+		name = stv_legacy_create_honor_new_title_hegemony
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = hegemony
+						NAME = stv_legacy_new_honor_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = hegemony
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = hegemony
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_hegemony
+		}
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	## 无地头衔 ##
+	#创建无地头衔 公国
+	option = {
+		name = stv_legacy_create_landless_new_title_duchy
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = duchy
+						NAME = stv_legacy_new_landless_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = duchy
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = duchy
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_landless_title_cost_effect = yes
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_duchy
+		}
+		custom_tooltip = stv_legacy_create_landless_tt
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建无地头衔 王国
+	option = {
+		name = stv_legacy_create_landless_new_title_kingdom
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = kingdom
+						NAME = stv_legacy_new_landless_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = kingdom
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = kingdom
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_landless_title_cost_effect = yes
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_kingdom
+		}
+		custom_tooltip = stv_legacy_create_landless_tt
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建无地头衔 帝国
+	option = {
+		name = stv_legacy_create_landless_new_title_empire
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = empire
+						NAME = stv_legacy_new_landless_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = empire
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = empire
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_landless_title_cost_effect = yes
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_empire
+		}
+		custom_tooltip = stv_legacy_create_landless_tt
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#创建无地头衔 霸权
+	option = {
+		name = stv_legacy_create_landless_new_title_hegemony
+		hidden_effect = {
+			save_scope_as = founder
+			scope:stv_legacy_target_title = {
+				save_scope_as = old_title
+			}
+			if = {
+				limit = {
+					exists = var:new_realm_title_name
+				}
+				if = {
+					limit = {
+						var:new_realm_title_name = flag:stv_legacy_rename_title_text_default
+					}
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = hegemony
+						NAME = stv_legacy_new_landless_title_name
+						PRIMARY = scope:old_title
+					}
+				}
+				else = {
+					stv_legacy_create_dynamic_title_effect = {
+						TIER = hegemony
+						NAME = stv_imported_cmm_create_title_original_name
+						PRIMARY = scope:old_title
+					}
+				}
+			}
+			else = {
+				stv_legacy_create_dynamic_title_effect = {
+					TIER = hegemony
+					NAME = stv_imported_cmm_title_name_entered_text
+					PRIMARY = scope:old_title
+				}
+			}
+			stv_legacy_create_landless_title_cost_effect = yes
+			stv_legacy_create_dynamic_title_send_interface_effect = yes
+		}
+		stv_legacy_create_dynamic_title_cost_effect = {
+			TIER = tier_hegemony
+		}
+		custom_tooltip = stv_legacy_create_landless_tt
+		trigger_event = stv_legacy_custom_title_name_event.0011
+	}
+	#无事发生
+	option = {
+		name = CLOSE_LABEL
+		ai_chance = { base = 100 }
+	}
+	after = {
+		remove_variable = new_realm_title_name
+		remove_localized_text = new_realm_title_name
+	}
+}

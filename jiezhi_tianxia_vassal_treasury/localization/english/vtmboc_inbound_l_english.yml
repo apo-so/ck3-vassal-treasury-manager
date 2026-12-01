@@ -1,0 +1,5 @@
+﻿l_english:
+ vtmboc_clear_inbound_budget_opinions: "Clear Budget Opinion Modifiers"
+ vtmboc_clear_inbound_budget_opinions_desc: "Remove existing positive and negative budget adjustment opinions all living characters hold of you. Future budgets can still create new modifiers."
+ vtmboc_clear_inbound_budget_opinions_tooltip: "Clear existing budget adjustment opinions others hold of you"
+ vtmboc_clear_inbound_budget_opinions_confirm: "Clear Opinions"

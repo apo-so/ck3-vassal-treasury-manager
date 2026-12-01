@@ -1,0 +1,17 @@
+﻿# Additive on_action hooks; do not replace vanilla succession.
+on_title_gain = { on_actions = { cmmft_title_gain } }
+cmmft_title_gain = {
+ trigger = { OR = { scope:title = { has_variable = cmmft_funding_ledger } scope:title = { has_variable = cmmft_record_payer_title } } }
+ effect = {
+  if = { limit = { scope:title = { has_variable = cmmft_funding_ledger } }
+   scope:title = { save_temporary_scope_as = cmmft_funding_title }
+   cmmft_successor_sync_effect = yes
+   trigger_event = { id = cmmft.2 days = 1 }
+  }
+  if = { limit = { scope:title = { exists = var:cmmft_record_payer_title } }
+   scope:title.var:cmmft_record_payer_title = { save_temporary_scope_as = cmmft_funding_title }
+   cmmft_successor_sync_effect = yes
+   scope:cmmft_funding_title.holder ?= { trigger_event = { id = cmmft.2 days = 1 } }
+  }
+ }
+}
