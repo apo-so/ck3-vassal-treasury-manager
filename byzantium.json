@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-20T02:13:22+08:00",
+  "payer_id": 35058,
+  "title_id": 1368,
+  "date": "1066.9.15",
+  "receivers": 15,
+  "from_percent": 25,
+  "to_percent": 30,
+  "before": "4.9869",
+  "audit_expected": "4.9869",
+  "audit_actual": "4.9869",
+  "difference": "0",
+  "readback": "30%, 4.99, change 0.00; current and draft capacity 16.6",
+  "ledger": {
+    "VTM23_OPINION_FIXTURE_BEGIN": 2,
+    "VTM23_OPINION_ADDED_0": 13,
+    "VTM23_OPINION_ADDED_1": 4,
+    "VTM23_OPINION_RESTORED_0": 13,
+    "VTM23_OPINION_RESTORED_1": 4,
+    "VTM23_OPINION_UNDO_FINISHED": 2
+  },
+  "errors": 0,
+  "two_save_hashes": [
+    "d9c0dd4893730f91d3281d8724c1cba49caefa44a64c59c655d7a4aa29bbf956",
+    "02704366032f422c9c7b312e7efc512631ff341777cd4f210cf7257f7a1a0b16"
+  ],
+  "frames": {
+    "stable-settled": "1cf3ac29e53cf086fe83eff1c69def83a8dea4eaba290b73e1cb5f27ec731c03",
+    "stable-draft": "55098c18aae02f37ad8e436857996e0deef313cb5f989f66045810786923a544",
+    "stable-final": "09d1433cb907654541943cdfe0828f316719ce5e90701de699cd4319900c7fe9"
+  }
+}

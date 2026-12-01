@@ -1,0 +1,34 @@
+{
+  "source_file": "A16-rate-data.json",
+  "source_sha256": "3f94db971ebeaf17463313367545f6d11df232142d5f24c936d961f1dc0f539e",
+  "status": "PASSED",
+  "window_cut": {
+    "before_rate": "14.1923",
+    "forecast_rate": "7.8929",
+    "actual_rate": "7.8929",
+    "before_military_expense": "20.06337",
+    "after_military_expense": "14.70889",
+    "recipients": [
+      "50894",
+      "59424"
+    ],
+    "common_score": -50,
+    "fixed_and_extra": [
+      "4",
+      "4"
+    ],
+    "native_payee_amounts": [
+      "9.97315",
+      "4.73574"
+    ]
+  },
+  "event": {
+    "gain_rate": "9.02644",
+    "gain_score": 5,
+    "stable_before_rate": "9.02644",
+    "kept_rate": "9.02644",
+    "preset_rate": "22.75878",
+    "common_score": 30
+  },
+  "zero_start_common": 30
+}

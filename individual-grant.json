@@ -1,0 +1,45 @@
+{
+  "scale": 100000,
+  "records": [
+    {
+      "source_file": "a03_fixed_late-payments.json",
+      "source_sha256": "30969e27e4bfd1adf19f44134d6afe0eeb21e7fc4a843b16156b399d9bacf49d",
+      "date": "959.10.31",
+      "payer": "75017",
+      "raw_variables": {
+        "cmmft_military_fixed_cost": {
+          "type": "value",
+          "identity": 1000000
+        },
+        "cmmft_military_extra_cost": {
+          "type": "value",
+          "identity": null
+        },
+        "cmmft_military_actual_expense": {
+          "type": "value",
+          "identity": 1000000
+        }
+      }
+    },
+    {
+      "source_file": "a03_extra_settled-payments.json",
+      "source_sha256": "2544e9513f3855bb605f38e638f2076157e0037cdbc69d3cc3de013b78de0340",
+      "date": "959.11.24",
+      "payer": "75017",
+      "raw_variables": {
+        "cmmft_military_fixed_cost": {
+          "type": "value",
+          "identity": 1000000
+        },
+        "cmmft_military_extra_cost": {
+          "type": "value",
+          "identity": 500000
+        },
+        "cmmft_military_actual_expense": {
+          "type": "value",
+          "identity": 1500000
+        }
+      }
+    }
+  ]
+}

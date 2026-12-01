@@ -1,0 +1,26 @@
+{
+  "source_file": "venice-verdict.json",
+  "source_sha256": "f04b10af6b4a4b6df27c2b28733bb6c767ed01b2ec5bba6dda13b3849eea2e88",
+  "record": {
+    "at": "2026-11-20T02:11:31+08:00",
+    "payer": 35274,
+    "receivers": 17,
+    "base": "35%, 2.71",
+    "draft": "40%, 3.10",
+    "cancel_readback": "35%, 2.71",
+    "enact_readback": "40%, 3.10",
+    "expected": "3.10235",
+    "actual": "3.10233",
+    "audit_delta": "-0.00002",
+    "missing_military_audit": "absent",
+    "targeted_errors": 0,
+    "prior_parser_record": "venice-committed.json retains raw unsigned identity; use signed numeric readback",
+    "native_forecast_reader": "仍显示正在读取名单。没有军费行，原读取器在等缺席的类别。",
+    "screens": [
+      "venice-current",
+      "venice-draft",
+      "venice-cancel-confirmed",
+      "venice-final"
+    ]
+  }
+}
