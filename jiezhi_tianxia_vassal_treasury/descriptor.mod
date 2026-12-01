@@ -1,4 +1,4 @@
-﻿version="0.1.3-dev"
+﻿version="0.1.4"
 name="节制天下兵马:封臣与国库管理"
 tags={ "Gameplay" "Utilities" }
 supported_version="1.21.*"

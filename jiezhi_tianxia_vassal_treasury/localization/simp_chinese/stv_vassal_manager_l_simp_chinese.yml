@@ -450,7 +450,7 @@
  STV_LVM_TREASURY_TREASURY_TT:0 "#high 国库财政#!\n显示当前国库存量、月国库收入、月净变化，以及头衔兵的低、常、目、上兵费参考。\n\n#weak 没有独立国库的角色不会显示国库兵费预算。#!"
  STV_LVM_TREASURY_CENTRAL_TT:0 "中央持续月度拨款的观察栏。后续正式操作统一使用“固定拨款”名称。"
  STV_LVM_TREASURY_BUDGET_RECEIPT_TT:0 "#high 天子国库发放#!\n左侧#high 俸 / 发 / 军 / 臣#!四项统一表示天子中央国库对该人物记账的月度支出，不等于受益者最终到账。\n\n#P 四项现均进入正式列表显示；实际到账统一放在右侧详情中单独查看。#!"
- STV_LVM_TREASURY_FIXED_GRANT_TT:0 "#high 固定拨款#!\n中央每月固定给予该封臣的持续拨款。\n\n#weak R8沿用已经验证可行的月度拨款显示链；正式编辑按钮在后续阶段接入。#!"
+ STV_LVM_TREASURY_FIXED_GRANT_TT:0 "#high 固定拨款#!\n中央每月固定给予该封臣的持续拨款。\n\n#weak 选中封臣后，在「财政」中打开「查看国库与拨款」即可编辑。#!"
  STV_LVM_TREASURY_SHORT_IN:0 "入"
  STV_LVM_TREASURY_SHORT_NET:0 "净"
  STV_LVM_TREASURY_SHORT_STOCK:0 "存"
